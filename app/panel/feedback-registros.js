@@ -857,7 +857,7 @@
       return es ? { es: es.trim(), ca: ca.trim(), temas: ["act"] } : null;
     },
     me_activo_yo: function (xs) {
-      var ds = xs.filter(function (x) { return x.modulo === "despues"; });
+      var ds = xs.filter(function (x) { return x.r && x.r.modulo === "despues"; });
       if (!ds.length) return { es: "me gusta que {hayas preparado|haya preparado} los focos antes de entrenar: decidir qué hacer y a qué mirar es lo que permite activarse sin esperar a que el partido lo pida.", ca: "m'agrada que {hagis preparat|hagi preparat} els focus abans d'entrenar: decidir què fer i a què mirar és el que permet activar-se sense esperar que el partit ho demani.", temas: [] };
       var r = ultimoDe(ds), p = num(r.exigencia_propia), q = num(r.demanda);
       if (p == null || q == null) return null;
@@ -865,6 +865,11 @@
       if (q <= 5 && p >= 7) { es += ": {te has activado|se ha activado} sin que el contexto lo pidiera, que es justo lo que entrenamos."; ca += ": {t'has activat|s'ha activat} sense que el context ho demanàs, que és just el que entrenam."; }
       else { es += "."; ca += "."; }
       if (r.atencion === "tarea") { es += " Además, la atención estuvo en la tarea, que es la base de todo lo demás."; ca += " A més, l'atenció va estar en la tasca, que és la base de tota la resta."; }
+      if (num(r.retos_total) > 0 && num(r.retos_cumplidos) != null) {
+        if (num(r.retos_cumplidos) > 0) { es += " En el partido {has cumplido|ha cumplido} " + r.retos_cumplidos + " de " + r.retos_total + " retos que {elegiste|eligió}: hacerse protagonista por decisión propia es justamente la autodeterminación que buscamos."; ca += " Al partit {has complert|ha complert} " + r.retos_cumplidos + " de " + r.retos_total + " reptes que {vares triar|va triar}: fer-se protagonista per decisió pròpia és justament l'autodeterminació que cercam."; }
+        else if (num(r.retos_intentos) > 0) { es += " En el partido {lo intentaste|lo intentó} " + r.retos_intentos + " " + (r.retos_intentos == 1 ? "vez" : "veces") + " en los retos que {elegiste|eligió}, aunque sin llegar al número: cada intento ya es una decisión de hacerse protagonista."; ca += " Al partit {ho vares intentar|ho va intentar} " + r.retos_intentos + " " + (r.retos_intentos == 1 ? "vegada" : "vegades") + " en els reptes que {vares triar|va triar}, encara que sense arribar al número: cada intent ja és una decisió de fer-se protagonista."; }
+        else { es += " Los retos de partido se quedaron sin intentar; vale la pena pensar juntos en qué momento del partido {podías|podía} buscarlos."; ca += " Els reptes de partit varen quedar sense intentar; val la pena pensar junts en quin moment del partit els {podies|podia} cercar."; }
+      }
       return { es: es, ca: ca, temas: [] };
     },
     recorrido_tec: function (xs, prev) {

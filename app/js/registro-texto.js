@@ -38,6 +38,7 @@
   var SIG = [
     [/la llave de paso|la clau de pas/i, "llave_de_paso", "La llave de paso"],
     [/entre punto y punto|plan de partido/i, "entre_punto_y_punto", "Entre punto y punto"],
+    [/me activo yo/i, "me_activo_yo", "Me activo yo"],
     [/mi recorrido tec/i, "recorrido_tec", "Mi recorrido"],
     [/evaluaci[óo]n de trauma|\bAP5[-\s]?\d(?:[-\s]?\d){6}/i, "evaluacion_trauma", "Evaluación de trauma"],
     [/exploradora valiente/i, "exploradora_valiente", "La exploradora valiente"],

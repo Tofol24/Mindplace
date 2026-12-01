@@ -151,6 +151,17 @@
   .col2 ul{margin-left:18px}
   .col2.si{background:var(--cesped-lt)}
   .col2.no{background:var(--fuego-lt)}
+  .reto{border:2px solid var(--linea);border-radius:14px;padding:10px 12px;margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .reto.on{border-color:var(--cesped);background:var(--cesped-lt)}
+  .reto .rt{flex:1 1 200px;min-width:0}
+  .reto .rt b{display:block;font-size:14.5px}
+  .reto .rt span{font-size:13px;color:var(--suau)}
+  .reto .tog{border:2px solid var(--cesped);background:var(--card);color:var(--cesped-d);border-radius:20px;padding:8px 12px;font-weight:700;font-size:13.5px;cursor:pointer;min-height:44px}
+  .reto.on .tog{background:var(--cesped);color:var(--sobre-cesped)}
+  .step{display:flex;align-items:center;gap:6px;font-size:14px}
+  .step button{width:44px;height:44px;border-radius:50%;border:2px solid var(--linea);background:var(--card);font-size:20px;font-weight:700;cursor:pointer}
+  .step output{min-width:2ch;text-align:center;font-family:var(--serif);font-size:22px;font-weight:700}
+  .ok{color:var(--cesped-d);font-weight:700}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   footer{text-align:center;color:var(--suau);font-size:12.5px;margin:22px 0 6px}
   @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -216,22 +227,22 @@
 
 var LS = "meactivoyo_db_v1";
 var DEF = { settings:{ nombre:"", palabra:"Conecto", dark:null, visto:false }, antes:[], despues:[] };
-var DB = cargar();
+var DB; /* se carga más abajo, cuando ya están definidos los contenidos (RETOS) que usa la normalización */
 function cargar(){
-  try{
-    var d = JSON.parse(localStorage.getItem(LS));
-    if(!d || typeof d !== "object") return clon(DEF);
-    var b = clon(DEF);
-    b.antes = (Array.isArray(d.antes) ? d.antes : []).map(normAntes).filter(Boolean);
-    b.despues = (Array.isArray(d.despues) ? d.despues : []).map(normDespues).filter(Boolean);
-    if(d.settings && typeof d.settings === "object"){
-      b.settings.nombre = txt(d.settings.nombre).slice(0, 40);
-      b.settings.palabra = txt(d.settings.palabra).slice(0, 30) || DEF.settings.palabra;
-      b.settings.dark = d.settings.dark === true ? true : d.settings.dark === false ? false : null;
-      b.settings.visto = d.settings.visto === true;
-    }
-    return b;
-  }catch(e){ return clon(DEF); }
+  try{ return normalizarDatos(JSON.parse(localStorage.getItem(LS))); }catch(e){ return clon(DEF); }
+}
+function normalizarDatos(d){
+  if(!d || typeof d !== "object") return clon(DEF);
+  var b = clon(DEF);
+  b.antes = (Array.isArray(d.antes) ? d.antes : []).map(normAntes).filter(Boolean);
+  b.despues = (Array.isArray(d.despues) ? d.despues : []).map(normDespues).filter(Boolean);
+  if(d.settings && typeof d.settings === "object"){
+    b.settings.nombre = txt(d.settings.nombre).slice(0, 40);
+    b.settings.palabra = txt(d.settings.palabra).slice(0, 30) || DEF.settings.palabra;
+    b.settings.dark = d.settings.dark === true ? true : d.settings.dark === false ? false : null;
+    b.settings.visto = d.settings.visto === true;
+  }
+  return b;
 }
 /* Normalización de registros (también los de una copia importada): solo tipos y valores esperados. */
 function txt(v){ return typeof v === "string" ? v.slice(0, 400) : ""; }
@@ -247,6 +258,12 @@ function normAntes(r){
   var o = base(r); if(!o) return null;
   o.activacion = n10(r.activacion); o.meta = n10(r.meta); if(o.meta == null) return null;
   o.focos = obj4(r.focos); o.estim = obj4(r.estim); o.lider = txt(r.lider); o.senal = txt(r.senal); o.ritual = r.ritual === true;
+  o.retos = (Array.isArray(r.retos) ? r.retos : []).slice(0, MAX_RETOS).map(function(x){
+    if(!x || typeof x !== "object") return null;
+    var k = retoDef(x.k) ? x.k : "propio", t = k === "propio" ? txt(x.t).slice(0, 80) : "", m = n10(x.meta);
+    if((k === "propio" && !t) || !m) return null;
+    return { k:k, t:t, meta:m };
+  }).filter(Boolean);
   return o;
 }
 function normDespues(r){
@@ -256,6 +273,7 @@ function normDespues(r){
   o.atencion = de(r.atencion, ["tarea","mezcla","fuera"]);
   o.exig = n10(r.exig); o.demanda = n10(r.demanda); o.conexion = n10(r.conexion); o.disfrute = n10(r.disfrute); o.liston = n10(r.liston);
   if(o.exig == null || o.demanda == null || o.conexion == null) return null;
+  o.retosHechos = (Array.isArray(r.retosHechos) ? r.retosHechos : []).slice(0, MAX_RETOS).map(function(x){ return typeof x === "number" && isFinite(x) && x >= 0 ? Math.min(30, Math.round(x)) : 0; });
   o.desconex = arrTxt(r.desconex); o.vuelta = arrTxt(r.vuelta); o.lider = de(r.lider, ["si","rato","no"]);
   o.liderTxt = txt(r.liderTxt); o.bien = txt(r.bien); o.proxima = txt(r.proxima);
   return o;
@@ -263,6 +281,27 @@ function normDespues(r){
 function guardar(){ try{ localStorage.setItem(LS, JSON.stringify(DB)); return true; }catch(e){ return false; } }
 function clon(o){ return JSON.parse(JSON.stringify(o)); }
 
+/* Registros para el aprens_db compartido (panel del psicólogo). */
+function aprensAntes(rec){
+  return { id:rec.id, date:rec.date, ts:rec.ts, param:"continuidad", modulo:"antes", tipo:tipoL(rec.tipo), exigencia_contexto_prevista:rec.pinta,
+    activacion:rec.activacion, liston:rec.meta, focos:rec.focos, estimulos:rec.estim, gesto_equipo:rec.lider, senal:rec.senal, ritual:rec.ritual,
+    retos_partido: (rec.retos || []).map(function(r){ return { reto:retoL(r), objetivo:r.meta }; }) };
+}
+function aprensDespues(rec){
+  var a = rec.antesId ? antesPorId(rec.antesId) : null, rt = a && a.retos ? a.retos : [], hh = rec.retosHechos || [];
+  return { id:rec.id, date:rec.date, ts:rec.ts, param:"continuidad", modulo:"despues", tipo:tipoL(rec.tipo), exigencia_contexto:rec.pinta,
+    liston:rec.liston, exigencia_propia:rec.exig, demanda:rec.demanda, conexion:rec.conexion, disfrute:rec.disfrute,
+    atencion:rec.atencion, focos_cumplidos:rec.cumpl,
+    retos_partido: rt.map(function(r, i){ return { reto:retoL(r), objetivo:r.meta, hechos:hh[i] || 0 }; }),
+    retos_cumplidos: rt.length ? rt.filter(function(r, i){ return (hh[i] || 0) >= r.meta; }).length : null,
+    retos_intentos: rt.length ? rt.reduce(function(t, r, i){ return t + (hh[i] || 0); }, 0) : null,
+    retos_total: rt.length, desconexion:rec.desconex, vuelta:rec.vuelta, gesto_equipo:rec.lider, hice_bien:rec.bien, proxima:rec.proxima };
+}
+/* Tras borrar o recuperar una copia, el aprens_db se rehace a partir de los datos de la herramienta. */
+function sincronizarAprens(){
+  if(!window.Aprens) return;
+  try{ Aprens.seed(DB.antes.map(aprensAntes).concat(DB.despues.map(aprensDespues)).sort(function(x, y){ return String(x.date).localeCompare(String(y.date)) || (x.ts - y.ts); })); }catch(e){}
+}
 function aprensSave(rec){ if(window.Aprens){ try{ Aprens.save(rec); }catch(e){} } }
 if(window.Aprens){ try{ Aprens.config({ toolId:"me_activo_yo", toolName:"Me activo yo", toolVersion:1 }); }catch(e){} }
 
@@ -322,6 +361,25 @@ var AREAS = [
 ];
 function opcion(area, foco){ for(var i=0;i<area.o.length;i++) if(area.o[i].f === foco) return area.o[i]; return null; }
 function estimDe(rec, k){ return (rec.estim && rec.estim[k]) || ""; }
+/* Retos de partido (autodeterminación): acciones observables y contables que el jugador
+   elige él mismo y que dependen de su voluntad de hacerse protagonista. Cuentan los
+   intentos, no el acierto: lo que se entrena es la decisión de aparecer. */
+var RETOS = [
+  { k:"tiro", e:"🥅", l:"Chutar a puerta", m:1, x:"Cuenta el intento, entre o no." },
+  { k:"pedir", e:"🙋", l:"Pedir el balón en campo rival", m:3, x:"Con la mano y con la voz, cuando estoy en zona de ataque." },
+  { k:"encarar", e:"⚡", l:"Encarar 1x1 hacia delante", m:2, x:"Ir a por el rival para superarlo, salga o no." },
+  { k:"romper", e:"🎯", l:"Pase que rompe una línea", m:2, x:"Un pase entre rivales hacia delante, no hacia atrás ni al lado." },
+  { k:"area", e:"📍", l:"Pisar el área en ataque", m:3, x:"Llegar al área en un centro o al final de una jugada." },
+  { k:"conducir", e:"🏃", l:"Conducir para superar una línea", m:2, x:"Llevar el balón hacia delante hasta pasar a un rival o una línea." },
+  { k:"ultimo", e:"🔑", l:"Intentar el último pase", m:1, x:"El pase que puede acabar en gol, aunque no salga." },
+  { k:"recuperar", e:"🛡️", l:"Recuperar balones presionando", m:3, x:"Ir a robar, no esperar a que el rival se equivoque." },
+  { k:"voz", e:"📣", l:"Dar indicaciones en voz alta", m:5, x:"Colocar, avisar, pedir ayuda: hacerme oír en el campo." },
+  { k:"parado", e:"🚩", l:"Pedir lanzar una acción a balón parado", m:1, x:"Un córner, una falta o un saque: ofrecerme para hacerlo." },
+  { k:"animar", e:"🤝", l:"Ser el primero en animar después de un gol en contra", m:1, x:"O después de un error de un compañero: dar la cara por el equipo." }
+];
+var MAX_RETOS = 3;
+function retoDef(k){ for(var i=0;i<RETOS.length;i++) if(RETOS[i].k === k) return RETOS[i]; return null; }
+function retoL(r){ var d = retoDef(r.k); return d ? d.l : r.t; }
 var LIDER = [
   "Animar a un compañero después de su error",
   "Felicitar en voz alta una buena acción",
@@ -404,14 +462,16 @@ function pintaL(k){ for(var i=0;i<PINTA.length;i++) if(PINTA[i].k === k) return 
 function contexto(r){ return tipoL(r.tipo) + (r.pinta ? " · " + pintaL(r.pinta) : ""); }
 
 /* ---------- estado de los borradores ---------- */
-function nuevoAntes(){ return { tipo:"", pinta:"", activacion:null, meta:null, focos:{ tec:"", tac:"", fis:"", act:"" }, estim:{ tec:"", tac:"", fis:"", act:"" }, lider:"", senal:"", ritual:false }; }
+function nuevoAntes(){ return { tipo:"", pinta:"", activacion:null, meta:null, focos:{ tec:"", tac:"", fis:"", act:"" }, estim:{ tec:"", tac:"", fis:"", act:"" }, lider:"", senal:"", ritual:false, retos:[], retoTxt:"" }; }
 function nuevoDespues(){
   var pend = antesPendientes();
   var a = pend[0] || null;
   return { antesId: a ? a.id : "", tipo: a ? a.tipo : "", pinta: a ? a.pinta : "",
     cumpl:{ tec:"", tac:"", fis:"", act:"" }, exig:null, demanda:null, conexion:null, disfrute:null,
+    retosHechos: a && a.retos ? a.retos.map(function(){ return 0; }) : [],
     atencion:"", desconex:[], vuelta:[], lider:"", liderTxt:"", bien:"", proxima:"" };
 }
+DB = cargar();
 var S = { A: nuevoAntes(), D: null, hechoA: null, hechoD: null };
 S.D = nuevoDespues();
 var VIEW = "inicio";
@@ -528,10 +588,12 @@ function vAntes(){
   }).join("");
   h += card(4, "Mis focos: qué hago y a qué miro", "Orientarse a la tarea es saber qué hacer y qué información del juego atender para hacerlo. Elige uno por área (mínimo dos). Cuando la atención tiene una tarea concreta en cada acción, el cuerpo se activa con ella y no hace falta que el rival te despierte.", c4);
 
-  h += card(5, "Mi gesto con el equipo", "Liderar desde la humildad: lo que haces por los compañeros dice más que lo que dices.",
+  var nA = 4;
+  if(A.tipo === "P") h += card(++nA, "Mis retos de partido", "Elige tú hasta tres acciones para hacerte protagonista y ponte un número. Cuentan los intentos, no el acierto: lo que entrenas es la decisión de aparecer, también cuando el partido es fácil.", retosAntesHTML());
+  h += card(++nA, "Mi gesto con el equipo", "Liderar desde la humildad: lo que haces por los compañeros dice más que lo que dices.",
     chips1("A.lider", LIDER) + '<label class="sr" for="li_otro">Otro gesto</label><input type="text" id="li_otro" data-bind="A.lider" data-grupo="1" placeholder="O escribe el tuyo" value="'+esc(A.lider && LIDER.indexOf(A.lider) < 0 ? A.lider : "")+'">');
 
-  h += card(6, "Mi señal para conectar", "Un gesto que haces siempre al empezar. Con el tiempo el cuerpo lo aprende y se enciende solo. Tu palabra: <b>«"+esc(palabra())+"»</b>.",
+  h += card(++nA, "Mi señal para conectar", "Un gesto que haces siempre al empezar. Con el tiempo el cuerpo lo aprende y se enciende solo. Tu palabra: <b>«"+esc(palabra())+"»</b>.",
     chips1("A.senal", SENAL)
     + '<div class="brow"><button class="btn bf" type="button" data-act="ritual">▶ Ritual de activación (30 s)</button></div>'
     + (A.ritual ? '<p class="nota verde">Ritual hecho. Ya estás dentro.</p>' : ""));
@@ -540,10 +602,38 @@ function vAntes(){
   return h;
 }
 
+function stepper(act, idx, val, etiqueta){
+  return '<div class="step" role="group" aria-label="'+esc(etiqueta)+'">'
+    + '<button type="button" data-act="'+act+'" data-v="'+idx+'" data-d="-1" aria-label="Uno menos">−</button>'
+    + '<output>'+val+'</output>'
+    + '<button type="button" data-act="'+act+'" data-v="'+idx+'" data-d="1" aria-label="Uno más">+</button></div>';
+}
+function retosAntesHTML(){
+  var A = S.A, h = "";
+  function sel(k){ for(var i=0;i<A.retos.length;i++) if(A.retos[i].k === k) return i; return -1; }
+  RETOS.forEach(function(r){
+    var i = sel(r.k), on = i >= 0;
+    h += '<div class="reto'+(on ? " on" : "")+'"><div class="rt"><b><span aria-hidden="true">'+r.e+'</span> '+esc(r.l)+'</b><span>'+esc(r.x)+'</span></div>'
+      + (on ? stepper("retoMeta", i, A.retos[i].meta, "Objetivo: "+r.l) : "")
+      + '<button type="button" class="tog" data-act="retoTog" data-v="'+r.k+'" aria-label="Elegir el reto: '+esc(r.l)+'"'+pressed(on)+'>'+(on ? "Elegido" : "Elegir")+'</button></div>';
+  });
+  A.retos.forEach(function(r, i){
+    if(retoDef(r.k)) return;
+    h += '<div class="reto on"><div class="rt"><b>✍️ '+esc(r.t)+'</b><span>Reto propio</span></div>' + stepper("retoMeta", i, r.meta, "Objetivo: "+r.t)
+      + '<button type="button" class="tog" data-act="retoQuitar" data-v="'+i+'" aria-label="Quitar el reto '+esc(r.t)+'">Quitar</button></div>';
+  });
+  h += '<label class="lbl" for="reto_txt" style="margin-top:12px">¿Otro reto tuyo?</label>'
+    + '<input type="text" id="reto_txt" data-bind="A.retoTxt" maxlength="80" placeholder="Por ejemplo: pedir el balón en la salida de balón" value="'+esc(A.retoTxt)+'">'
+    + '<div class="brow" style="margin-top:8px"><button type="button" class="btn bs" data-act="retoAdd">Añadir mi reto</button></div>'
+    + '<p class="nota azul">Llevas '+A.retos.length+' de '+MAX_RETOS+'. Mejor pocos y que dependan de ti que muchos y que no te acuerdes.</p><p class="msg" id="msgR" role="status"></p>';
+  return h;
+}
+
 function vPlan(a){
   var h = '<h1>Mi plan de hoy</h1><p class="lead">'+esc(contexto(a))+' · '+fechaCorta(a.date)+'. Si quieres, hazle una captura y míralo justo antes de salir.</p>';
   var li = AREAS.filter(function(x){ return a.focos[x.k]; }).map(function(x){ var m = estimDe(a, x.k); return '<li><b>'+x.l+':</b> '+esc(a.focos[x.k])+(m ? '<br><span class="hint" style="margin:2px 0 0">👁 Miro: '+esc(m)+'</span>' : "")+'</li>'; }).join("");
   h += '<section class="card acento"><p class="frase">Mi listón: '+a.meta+' sobre 10, pase lo que pase fuera.</p><ul class="plan">'+li
+    + (a.retos && a.retos.length ? '<li><b>Mis retos de partido:</b> '+a.retos.map(function(r){ return esc(retoL(r))+' ('+r.meta+')'; }).join(" · ")+'</li>' : "")
     + (a.lider ? '<li><b>Con el equipo:</b> '+esc(a.lider)+'</li>' : "")
     + (a.senal ? '<li><b>Mi señal:</b> '+esc(a.senal)+'</li>' : "")
     + '<li><b>Mi palabra:</b> «'+esc(palabra())+'»</li></ul></section>';
@@ -578,6 +668,14 @@ function vDespues(){
   }
 
   var n = a ? 2 : 1;
+  if(a && a.retos && a.retos.length){
+    var cr = a.retos.map(function(r, i){
+      var hechos = D.retosHechos[i] || 0, ok = hechos >= r.meta;
+      return '<div class="reto'+(ok ? " on" : "")+'"><div class="rt"><b>'+esc(retoL(r))+'</b><span>Tu objetivo: '+r.meta+(ok ? ' · <span class="ok">✓ conseguido</span>' : "")+'</span></div>'
+        + stepper("retoHecho", i, hechos, "Veces que lo hice: "+retoL(r)) + '</div>';
+    }).join("");
+    h += card(++n, "Mis retos de partido", "¿Cuántas veces lo intentaste? Cuentan los intentos, saliera o no.", cr);
+  }
   h += card(++n, "¿Dónde estuvo tu atención?", "La base de la pirámide: casi todo empieza aquí.", chips1("D.atencion", ATENCION));
   h += card(++n, "¿Cuánto te exigiste tú?", "Tu intensidad y tu concentración, lo que dependía de ti." + (a ? " Tu listón era <b>"+a.meta+"</b>." : ""),
     escala("D.exig", "Lo justo", "Todo", "Exigencia propia, de 0 a 10"));
@@ -613,6 +711,13 @@ function lectura(d){
   else out.push(["verde","Te has exigido al menos lo que te pedía el contexto. Así se construye la exigencia propia, día a día."]);
   if(d.atencion === "tarea") out.push(["verde","La base de la pirámide estuvo en su sitio: tu atención en la tarea. Desde ahí se construye todo lo demás."]);
   else if(d.atencion === "fuera") out.push(["","Hoy tu atención se fue fuera de la tarea. La próxima vez, cuando notes que te vas, vuelve al estímulo de tu foco: el balón, el espacio, el compañero libre. Volver también es entrenar."]);
+  if(a && a.retos && a.retos.length){
+    var hechosR = d.retosHechos || [], okR = a.retos.filter(function(r, i){ return (hechosR[i] || 0) >= r.meta; }).length;
+    var algun = hechosR.some(function(x){ return x > 0; });
+    if(okR === a.retos.length) out.push(["verde","Has cumplido tus "+okR+" retos de partido. Te has hecho protagonista porque lo has decidido tú, no porque el partido te obligara."]);
+    else if(algun) out.push(["verde","Has cumplido "+okR+" de "+a.retos.length+" retos de partido. Cada intento es una decisión tuya de aparecer; la próxima vez, busca antes el que se te ha quedado corto."]);
+    else out.push(["","Hoy los retos de partido se han quedado sin intentar. No pasa nada, es información: piensa en qué momento del partido podías haberlo buscado y llévalo a tu próximo Antes."]);
+  }
   if(a && a.meta != null){
     if(p >= a.meta) out.push(["azul","Te pusiste un listón de "+a.meta+" y te das un "+p+". Has cumplido lo que tú mismo decidiste."]);
     else out.push(["azul","Te pusiste un listón de "+a.meta+" y te das un "+p+". Esa distancia es lo que entrenamos, poco a poco."]);
@@ -650,6 +755,21 @@ function grupos(lista){
     Pe: m(function(d){ return d.tipo === "P" && d.pinta && d.pinta !== "facil"; })
   };
 }
+function resumenRetos(lista){
+  var r = { ok:0, total:0, partidos:0, por:{} };
+  lista.forEach(function(d){
+    var a = d.antesId ? antesPorId(d.antesId) : null;
+    if(!a || !a.retos || !a.retos.length) return;
+    r.partidos++;
+    a.retos.forEach(function(x, i){
+      var hh = (d.retosHechos || [])[i] || 0, nm = retoL(x);
+      r.total++; if(hh >= x.meta) r.ok++;
+      var p = r.por[nm] || (r.por[nm] = { veces:0, ok:0, hechos:0 });
+      p.veces++; p.hechos += hh; if(hh >= x.meta) p.ok++;
+    });
+  });
+  return r;
+}
 function vEvolucion(){
   var lista = DB.despues.filter(function(d){ return d.date >= haceDias(59); });
   var h = '<h1>Mi evolución</h1><p class="lead">Lo que miramos no es si has jugado bien, sino si tu exigencia se parece cada vez más en todos los contextos.</p>';
@@ -660,7 +780,9 @@ function vEvolucion(){
   var c = barra("Entreno con el A", g.A) + barra("Entreno con el B", g.B) + barra("Partido fácil", g.Pf, "fuego") + barra("Partido igualado o exigente", g.Pe, "fuego");
   if(g.A != null && g.B != null){
     var dist = Math.round((g.A - g.B) * 10) / 10;
-    c += '<p class="nota '+(dist <= 1 ? "verde" : "")+'">Distancia entre el A y el B: <b>'+dist+'</b>. '+(dist <= 1 ? "Te estás exigiendo parecido en los dos equipos." : "El objetivo es acortarla, entrenando el B con la misma exigencia.")+'</p>';
+    var cerca = Math.abs(dist) <= 1;
+    c += '<p class="nota '+(cerca || dist < 0 ? "verde" : "")+'">Distancia entre el A y el B: <b>'+Math.abs(dist)+'</b>. '
+      + (cerca ? "Te estás exigiendo parecido en los dos equipos." : dist < 0 ? "Con el B te estás exigiendo incluso más que con el A: la exigencia ya es tuya." : "Con el A te exiges más. El objetivo es acortar esta distancia, entrenando el B con la misma exigencia.")+'</p>';
   }
   h += card(0, "Exigencia propia por contexto (últimos 60 días)", "", '<div class="barras">'+c+'</div>');
   h += card(0, "Cómo lo vives", "", '<div class="barras">'
@@ -669,6 +791,12 @@ function vEvolucion(){
     + (function(){ var c = lista.filter(function(d){ return d.atencion; }); if(!c.length) return ""; return barra("Sesiones con la atención en la tarea (sobre 10)", Math.round(c.filter(function(d){ return d.atencion === "tarea"; }).length / c.length * 100) / 10); })()
     + '</div><span class="hint">Fíjate si cuando estás más conectado también disfrutas más.</span>');
 
+  var rs = resumenRetos(lista);
+  if(rs.total){
+    h += card(0, "Mis retos de partido", "Cuántas veces has decidido hacerte protagonista.",
+      '<div class="barras">' + barra("Retos cumplidos (sobre 10) · " + rs.ok + " de " + rs.total + " en " + rs.partidos + " partido(s)", Math.round(rs.ok / rs.total * 100) / 10, "fuego") + '</div>'
+      + '<ul class="plan">' + Object.keys(rs.por).map(function(k){ var p = rs.por[k]; return '<li>'+esc(k)+': cumplido '+p.ok+' de '+p.veces+' veces ('+p.hechos+' intentos en total)</li>'; }).join("") + '</ul>');
+  }
   var cuenta = {}; lista.forEach(function(d){ (d.desconex||[]).forEach(function(x){ cuenta[x] = (cuenta[x]||0) + 1; }); });
   var top = Object.keys(cuenta).sort(function(a,b){ return cuenta[b]-cuenta[a]; }).slice(0,3);
   if(top.length) h += card(0, "Dónde más te desconectas", "", '<ul class="plan">'+top.map(function(x){ return '<li>'+esc(x)+' ('+cuenta[x]+')</li>'; }).join("")+'</ul><span class="hint">Son los momentos para preparar en el Antes: elige un foco que te sostenga justo ahí.</span>');
@@ -761,6 +889,27 @@ document.addEventListener("click", function(e){
       var arr = (getP(p) || []).slice(), i = arr.indexOf(v);
       if(i >= 0) arr.splice(i, 1); else arr.push(v);
       setP(p, arr); render(selector(b)); break;
+    case "retoTog":
+      var ix = -1; S.A.retos.forEach(function(r, i){ if(r.k === v) ix = i; });
+      if(ix >= 0) S.A.retos.splice(ix, 1);
+      else if(S.A.retos.length >= MAX_RETOS){ msg("msgR", "Ya tienes "+MAX_RETOS+" retos. Quita uno para elegir otro."); break; }
+      else S.A.retos.push({ k:v, t:"", meta:retoDef(v).m });
+      render(selector(b)); break;
+    case "retoAdd":
+      var tx = String(S.A.retoTxt || "").trim();
+      if(!tx){ msg("msgR", "Escribe primero tu reto."); break; }
+      if(S.A.retos.length >= MAX_RETOS){ msg("msgR", "Ya tienes "+MAX_RETOS+" retos. Quita uno para añadir el tuyo."); break; }
+      S.A.retos.push({ k:"propio", t:tx.slice(0, 80), meta:1 }); S.A.retoTxt = "";
+      render("#reto_txt"); anunciar("Reto añadido"); break;
+    case "retoQuitar":
+      S.A.retos.splice(+v, 1); render("#reto_txt"); anunciar("Reto quitado"); break;
+    case "retoMeta":
+      var rm = S.A.retos[+v]; if(rm){ rm.meta = Math.max(1, Math.min(10, rm.meta + (+b.dataset.d))); }
+      render(selector(b) + '[data-d="'+b.dataset.d+'"]'); if(rm) anunciar("Objetivo: " + rm.meta); break;
+    case "retoHecho":
+      S.D.tocado = true;
+      S.D.retosHechos[+v] = Math.max(0, Math.min(30, (S.D.retosHechos[+v] || 0) + (+b.dataset.d)));
+      render(selector(b) + '[data-d="'+b.dataset.d+'"]'); anunciar("Lo hice " + S.D.retosHechos[+v] + (S.D.retosHechos[+v] === 1 ? " vez" : " veces")); break;
     case "foco":
       var ar = AREAS.filter(function(x){ return x.k === p; })[0], o = ar && ar.o[+v];
       if(o){ if(S.A.focos[p] === o.f){ S.A.focos[p] = ""; S.A.estim[p] = ""; } else { S.A.focos[p] = o.f; S.A.estim[p] = o.m; } }
@@ -771,6 +920,7 @@ document.addEventListener("click", function(e){
       var a = v ? antesPorId(v) : null;
       S.D.antesId = v || ""; S.D.tipo = a ? a.tipo : ""; S.D.pinta = a ? a.pinta : "";
       S.D.cumpl = { tec:"", tac:"", fis:"", act:"" };
+      S.D.retosHechos = a && a.retos ? a.retos.map(function(){ return 0; }) : [];
       render(selector(b)); break;
     case "ritual": abrirRitual(); break;
     case "guardarAntes": guardarAntes(); break;
@@ -780,14 +930,14 @@ document.addEventListener("click", function(e){
     case "enviarSemana": enviarWA(textoSemana()); break;
     case "copiarSemana": copiar(textoSemana(), b); break;
     case "borrarReg":
-      if(confirm("¿Borrar este registro?")){ DB.despues = DB.despues.filter(function(d){ return d.id !== v; }); guardar(); render("#app"); anunciar("Registro borrado"); }
+      if(confirm("¿Borrar este registro?")){ DB.despues = DB.despues.filter(function(d){ return d.id !== v; }); guardar(); sincronizarAprens(); render("#app"); anunciar("Registro borrado"); }
       break;
     case "tema": DB.settings.dark = !esOscuro(); guardar(); aplicarTema(); render('[data-act="tema"]'); break;
     case "exportar": exportar(); break;
     case "importar": document.getElementById("aj_imp").click(); break;
     case "borrarTodo":
       if(confirm("Se borrarán todos tus registros de este dispositivo. ¿Seguro?")){
-        DB = clon(DEF); guardar(); S.A = nuevoAntes(); S.D = nuevoDespues(); aplicarTema(); render("#app"); anunciar("Datos borrados");
+        DB = clon(DEF); guardar(); sincronizarAprens(); S.A = nuevoAntes(); S.D = nuevoDespues(); aplicarTema(); render("#app"); anunciar("Datos borrados");
       }
       break;
   }
@@ -833,13 +983,13 @@ function guardarAntes(){
     id:uid(), ts:d.getTime(), date:hoy(), tipo:A.tipo, pinta:A.pinta, activacion:A.activacion, meta:A.meta,
     focos:{ tec:A.focos.tec.trim(), tac:A.focos.tac.trim(), fis:A.focos.fis.trim(), act:A.focos.act.trim() },
     estim:{ tec:A.focos.tec.trim() ? A.estim.tec.trim() : "", tac:A.focos.tac.trim() ? A.estim.tac.trim() : "", fis:A.focos.fis.trim() ? A.estim.fis.trim() : "", act:A.focos.act.trim() ? A.estim.act.trim() : "" },
-    lider:String(A.lider||"").trim(), senal:A.senal, ritual:A.ritual
+    lider:String(A.lider||"").trim(), senal:A.senal, ritual:A.ritual,
+    retos: A.tipo === "P" ? A.retos.map(function(r){ return { k:r.k, t:r.t, meta:r.meta }; }) : []
   };
   DB.antes.push(rec);
   if(!guardar()) return msg("msgA", "No se ha podido guardar en este dispositivo.");
-  aprensSave({ id:rec.id, date:rec.date, ts:rec.ts, param:"continuidad", modulo:"antes", tipo:tipoL(rec.tipo), exigencia_contexto_prevista:rec.pinta,
-    activacion:rec.activacion, liston:rec.meta, focos:rec.focos, estimulos:rec.estim, gesto_equipo:rec.lider, senal:rec.senal, ritual:rec.ritual });
-  S.hechoA = rec; S.A = nuevoAntes(); S.D = nuevoDespues();
+  aprensSave(aprensAntes(rec));
+  S.hechoA = rec; S.A = nuevoAntes(); if(!S.D.tocado) S.D = nuevoDespues();
   render(); window.scrollTo(0, 0); anunciar("Plan guardado");
 }
 
@@ -850,15 +1000,13 @@ function guardarDespues(){
   if(D.conexion == null) return msg("msgD", "Valora cuánto rato estuviste conectado.");
   var d = new Date(), rec = {
     id:uid(), ts:d.getTime(), date:hoy(), antesId:D.antesId, tipo:D.tipo, pinta:D.pinta,
-    cumpl:clon(D.cumpl), atencion:D.atencion, exig:D.exig, demanda:D.demanda, conexion:D.conexion, disfrute:D.disfrute,
+    cumpl:clon(D.cumpl), retosHechos: a && a.retos ? a.retos.map(function(r, i){ return D.retosHechos[i] || 0; }) : [], atencion:D.atencion, exig:D.exig, demanda:D.demanda, conexion:D.conexion, disfrute:D.disfrute,
     desconex:D.desconex.slice(), vuelta:D.vuelta.slice(), lider:D.lider, liderTxt:D.liderTxt.trim(),
     bien:D.bien.trim(), proxima:D.proxima.trim(), liston: a ? a.meta : null
   };
   DB.despues.push(rec);
   if(!guardar()) return msg("msgD", "No se ha podido guardar en este dispositivo.");
-  aprensSave({ id:rec.id, date:rec.date, ts:rec.ts, param:"continuidad", modulo:"despues", tipo:tipoL(rec.tipo), exigencia_contexto:rec.pinta,
-    liston:rec.liston, exigencia_propia:rec.exig, demanda:rec.demanda, conexion:rec.conexion, disfrute:rec.disfrute,
-    atencion:rec.atencion, focos_cumplidos:rec.cumpl, desconexion:rec.desconex, vuelta:rec.vuelta, gesto_equipo:rec.lider, hice_bien:rec.bien, proxima:rec.proxima });
+  aprensSave(aprensDespues(rec));
   S.hechoD = rec; S.D = nuevoDespues();
   render(); window.scrollTo(0, 0); anunciar("Registro guardado");
 }
@@ -875,6 +1023,7 @@ function textoDespues(d){
     L.push("Antes: activación " + (a.activacion == null ? "-" : a.activacion) + "/10 · listón " + a.meta + "/10" + (a.ritual ? " · ritual hecho" : ""));
     AREAS.forEach(function(x){ if(a.focos[x.k]){ var m = opcion(x, a.focos[x.k]) ? "" : estimDe(a, x.k); L.push("· " + x.l + ": " + a.focos[x.k] + (m ? " (miro: " + m + ")" : "") + " → " + cumplL(d.cumpl[x.k])); } });
   } else L.push("Sin registro previo (Antes).");
+  if(a && a.retos && a.retos.length) L.push("Retos de partido: " + a.retos.map(function(r, i){ var hh = (d.retosHechos || [])[i] || 0; return retoL(r) + " " + hh + "/" + r.meta + (hh >= r.meta ? " ✓" : ""); }).join("; "));
   if(d.atencion) L.push("Atención: " + atencionL(d.atencion));
   L.push("Me exigí: " + d.exig + "/10 · me exigió el contexto: " + d.demanda + "/10");
   L.push("Conectado: " + d.conexion + "/10 · disfrute: " + (d.disfrute == null ? "-" : d.disfrute) + "/10");
@@ -893,8 +1042,10 @@ function textoSemana(){
   if(!lista.length){ L.push("Sin registros esta semana."); return L.join("\n"); }
   var g = grupos(lista);
   L.push("Registros: " + lista.length + " (Antes hechos: " + lista.filter(function(d){ return d.antesId; }).length + ")");
-  L.push("Exigencia propia media · A: " + nv(g.A) + " · B: " + nv(g.B) + " · partido fácil: " + nv(g.Pf) + " · partido exigente: " + nv(g.Pe));
+  L.push("Exigencia propia media · A: " + nv(g.A) + " · B: " + nv(g.B) + " · partido fácil: " + nv(g.Pf) + " · partido igualado o exigente: " + nv(g.Pe));
   L.push("Conectado medio: " + nv(media(lista.map(function(d){ return d.conexion; }))) + " · disfrute medio: " + nv(media(lista.map(function(d){ return d.disfrute; }))));
+  var rs = resumenRetos(lista);
+  if(rs.total) L.push("Retos de partido cumplidos: " + rs.ok + "/" + rs.total + " en " + rs.partidos + " partido(s)");
   var conAt = lista.filter(function(d){ return d.atencion; });
   if(conAt.length) L.push("Atención en la tarea: " + conAt.filter(function(d){ return d.atencion === "tarea"; }).length + "/" + conAt.length + " (fuera: " + conAt.filter(function(d){ return d.atencion === "fuera"; }).length + ")");
   var f = lista.filter(function(d){ return d.demanda <= 5; });
@@ -925,8 +1076,10 @@ function importar(file, input){
       if(!d || !Array.isArray(d.antes) || !Array.isArray(d.despues)) throw 0;
       input.value = "";
       if(!confirm("Se sustituirán los datos de este dispositivo por los de la copia. ¿Seguir?")) return;
-      localStorage.setItem(LS, JSON.stringify(d)); DB = cargar(); guardar(); S.A = nuevoAntes(); S.D = nuevoDespues();
-      aplicarTema(); render('[data-act="importar"]'); msg("msgAj", "Copia recuperada.");
+      DB = normalizarDatos(d); S.A = nuevoAntes(); S.D = nuevoDespues();
+      var ok = guardar(); sincronizarAprens();
+      aplicarTema(); render('[data-act="importar"]');
+      msg("msgAj", ok ? "Copia recuperada." : "La copia se ha leído, pero este dispositivo no permite guardarla (memoria llena o navegación privada).");
     }catch(e){ msg("msgAj", "Este archivo no es una copia de «Me activo yo»."); }
     input.value = "";
   };
