@@ -102,7 +102,7 @@ window.APRENS_TOOLS = [
     migrada:true, iframe:"mision-barrio/index.html" },
 
   { id:"escudo_ironia", emoji:"🛡️", nombre:"El escudo de la ironía",
-    desc:"Para chicos y chicas de 9 a 12 años a los que los compañeros pican (ruidos, mentiras para que corrijan, comentarios): 15 situaciones de clase, patio, amigos y comedor para entrenar la pausa, una frase irónica amable y la mirada al grupo, viendo hacia dónde deriva cada respuesta. Semáforo (rojo = adulto), colección de frases, registro de usos reales con aliados y pautas para la familia.",
+    desc:"Para chicos y chicas de 9 a 12 años a los que los compañeros pican (ruidos, mentiras para que corrijan, comentarios): 15 situaciones de clase, patio, amigos y comedor para entrenar la pausa, una frase irónica amable y la mirada al grupo, viendo hacia dónde deriva cada respuesta. Semáforo (rojo = adulto), colección de frases, registro de usos reales con aliados y pautas para la familia. En castellano o catalán (selector ES/CA; enlace directo en catalán: #/tool/escudo_ironia/ca).",
     migrada:true, iframe:"escudo-ironia/index.html" },
 
   { id:"escalera_comidas", emoji:"🍽️", nombre:"La escalera de las comidas",

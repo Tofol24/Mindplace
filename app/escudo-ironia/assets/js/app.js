@@ -16,9 +16,27 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   var TOOL = "escudo_ironia";
-  var ESCENAS = window.ESCUDO_ESCENAS || [];
-  var LUGARES = window.ESCUDO_LUGARES || {};
-  var MIRADAS = window.ESCUDO_MIRADAS || [];
+  var EI = window.EI || { lang: "es", L: function (es) { return es; }, onChange: function () {} };
+  var L = EI.L;
+  /* Las situaciones se escriben en castellano (escenas.js); en catalán se toman
+     los textos de escenas-ca.js y se conservan res/best/semáforo del castellano. */
+  var ES_ESC = window.ESCUDO_ESCENAS || [], ES_LUG = window.ESCUDO_LUGARES || {}, ES_MIR = window.ESCUDO_MIRADAS || [];
+  var CA = window.ESCUDO_CA || { escenas: {}, lugares: {}, miradas: {} };
+  var ESCENAS, LUGARES, MIRADAS;
+  function localizar() {
+    var ca = EI.lang === "ca";
+    ESCENAS = ES_ESC.map(function (e) {
+      var t = ca && CA.escenas[e.id];
+      if (!t) return e;
+      return { id: e.id, lugar: e.lugar, emoji: e.emoji, semaforo: e.semaforo,
+        titulo: t.titulo, situacion: t.situacion, pica: t.pica, aprende: t.aprende, frases: t.frases || [],
+        opciones: e.opciones.map(function (o, i) { var c = t.opciones[i] || {}; return { t: c.t || o.t, deriva: c.deriva || o.deriva, res: o.res, best: o.best }; }) };
+    });
+    LUGARES = {};
+    Object.keys(ES_LUG).forEach(function (k) { LUGARES[k] = { emoji: ES_LUG[k].emoji, nombre: (ca && CA.lugares[k]) || ES_LUG[k].nombre }; });
+    MIRADAS = ES_MIR.map(function (m) { var c = ca && CA.miradas[m.id]; return c ? { id: m.id, ok: m.ok, t: c.t, deriva: c.deriva } : m; });
+  }
+  localizar();
   if (window.Aprens) Aprens.config({ toolId: TOOL, toolName: "El escudo de la ironía", toolVersion: 1 });
 
   function ymd() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
@@ -26,6 +44,7 @@
   var _uidc = 0;
   function uid(pre) { _uidc++; return pre + Date.now() + "_" + _uidc; }
   function barajar(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function escenaEs(id) { for (var i = 0; i < ES_ESC.length; i++) if (ES_ESC[i].id === id) return ES_ESC[i]; return null; }
   function escenaPorId(id) { for (var i = 0; i < ESCENAS.length; i++) if (ESCENAS[i].id === id) return ESCENAS[i]; return null; }
 
   /* ---------- almacenamiento ---------- */
@@ -66,12 +85,13 @@
 
   /* ---------- puntos y rangos (nunca se restan) ---------- */
   var RANGOS = [
-    { min: 0, n: "Aprendiz del escudo", e: "🌱" },
-    { min: 40, n: "Escudero tranquilo", e: "🛡️" },
-    { min: 110, n: "Caballero de la calma", e: "🐢" },
-    { min: 220, n: "Maestro de la ironía", e: "🎩" },
-    { min: 380, n: "Leyenda del estilo", e: "👑" }
+    { min: 0, n: ["Aprendiz del escudo", "Aprenent de l'escut"], e: "🌱" },
+    { min: 40, n: ["Escudero tranquilo", "Escuder tranquil"], e: "🛡️" },
+    { min: 110, n: ["Caballero de la calma", "Cavaller de la calma"], e: "🐢" },
+    { min: 220, n: ["Maestro de la ironía", "Mestre de la ironia"], e: "🎩" },
+    { min: 380, n: ["Leyenda del estilo", "Llegenda de l'estil"], e: "👑" }
   ];
+  function nomRango(r) { return L(r.n[0], r.n[1]); }
   function puntos() {
     var p = 0;
     byKind("practica").forEach(function (r) { p += Number(r.pts) || 0; });
@@ -87,11 +107,12 @@
     var pct = s ? Math.round((p - r.min) / (s.min - r.min) * 100) : 100;
     var nPract = Object.keys(practicadas()).length, nReal = byKind("real").length;
     $("#player").innerHTML =
-      '<div class="pl-rango"><span class="pl-emoji" aria-hidden="true">' + r.e + '</span><div><b>' + esc(r.n) + '</b>' +
+      '<div class="pl-rango"><span class="pl-emoji" aria-hidden="true">' + r.e + '</span><div><b>' + esc(nomRango(r)) + '</b>' +
       '<span class="pl-pts">' + p + ' ⭐</span></div></div>' +
-      '<div class="pl-barra" role="progressbar" aria-label="Progreso hasta el siguiente rango" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></div>' +
-      '<p class="pl-sig">' + (s ? "Siguiente: " + s.e + " " + esc(s.n) + " (" + s.min + " ⭐)" : "¡Rango máximo!") +
-      ' · ' + nPract + "/" + ESCENAS.length + " situaciones · " + nReal + (nReal === 1 ? " vez" : " veces") + " de verdad</p>";
+      '<div class="pl-barra" role="progressbar" aria-label="' + L("Progreso hasta el siguiente rango", "Progrés fins al rang següent") + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></div>' +
+      '<p class="pl-sig">' + (s ? L("Siguiente: ", "Següent: ") + s.e + " " + esc(nomRango(s)) + " (" + s.min + " ⭐)" : L("¡Rango máximo!", "Rang màxim!")) +
+      ' · ' + nPract + "/" + ESCENAS.length + L(" situaciones · ", " situacions · ") + nReal +
+      (nReal === 1 ? L(" vez de verdad", " vegada de veres") : L(" veces de verdad", " vegades de veres")) + "</p>";
   }
 
   var toastT;
@@ -134,7 +155,7 @@
   /* ============================================================
      LISTA DE SITUACIONES
      ============================================================ */
-  var SEM_TXT = { verde: "Verde", amarillo: "Amarillo", rojo: "Rojo" };
+  function semTxt(k) { return L("Semáforo ", "Semàfor ") + ({ verde: L("verde", "verd"), amarillo: L("amarillo", "groc"), rojo: L("rojo", "vermell") })[k]; }
   function renderLista() {
     var hechas = practicadas();
     var html = "";
@@ -147,8 +168,8 @@
         html += '<button type="button" class="esc-card' + (n ? " hecha" : "") + '" data-esc="' + e.id + '">' +
           '<span class="esc-emoji" aria-hidden="true">' + e.emoji + '</span>' +
           '<span class="esc-t">' + esc(e.titulo) + '</span>' +
-          '<span class="sem sem-' + e.semaforo + '"><span class="luz" aria-hidden="true"></span>Semáforo ' + SEM_TXT[e.semaforo] + '</span>' +
-          (n ? '<span class="esc-ok">✓ ' + (n === 1 ? "hecha" : "hecha " + n + " veces") + '</span>' : "") +
+          '<span class="sem sem-' + e.semaforo + '"><span class="luz" aria-hidden="true"></span>' + semTxt(e.semaforo) + '</span>' +
+          (n ? '<span class="esc-ok">✓ ' + (n === 1 ? L("hecha", "feta") : L("hecha " + n + " veces", "feta " + n + " vegades")) + '</span>' : "") +
           '</button>';
       });
       html += "</div>";
@@ -170,10 +191,10 @@
      ============================================================ */
   var runState = null;
   var RES = {
-    sube: { c: "fb-sube", t: "🔴 El conflicto sube" },
-    medio: { c: "fb-medio", t: "🟡 Se apaga a medias" },
-    estilo: { c: "fb-estilo", t: "🟢 ¡Escudo activado!" },
-    ayuda: { c: "fb-ayuda", t: "🔵 Te cuidas: bien hecho" }
+    sube: { c: "fb-sube", t: ["🔴 El conflicto sube", "🔴 El conflicte puja"] },
+    medio: { c: "fb-medio", t: ["🟡 Se apaga a medias", "🟡 S'apaga a mitges"] },
+    estilo: { c: "fb-estilo", t: ["🟢 ¡Escudo activado!", "🟢 Escut activat!"] },
+    ayuda: { c: "fb-ayuda", t: ["🔵 Te cuidas: bien hecho", "🔵 Et cuides: ben fet"] }
   };
 
   var respiraT = [];
@@ -200,27 +221,27 @@
   }
 
   function cabecera(e) {
-    return '<button type="button" class="volver" id="btnVolver">← Situaciones</button>' +
+    return '<button type="button" class="volver" id="btnVolver">' + L("← Situaciones", "← Situacions") + '</button>' +
       '<p class="esc-meta">' + LUGARES[e.lugar].emoji + " " + esc(LUGARES[e.lugar].nombre) +
-      ' · <span class="sem sem-' + e.semaforo + '"><span class="luz" aria-hidden="true"></span>Semáforo ' + SEM_TXT[e.semaforo] + "</span></p>" +
+      ' · <span class="sem sem-' + e.semaforo + '"><span class="luz" aria-hidden="true"></span>' + semTxt(e.semaforo) + "</span></p>" +
       '<h2 id="escTitulo" tabindex="-1">' + e.emoji + " " + esc(e.titulo) + "</h2>" +
       '<p class="situ">' + esc(e.situacion) + "</p>" +
-      '<div class="bocadillo"><span class="sr">Lo que te dicen o hacen: </span>' + esc(e.pica) + "</div>";
+      '<div class="bocadillo"><span class="sr">' + L("Lo que te dicen o hacen: ", "El que et diuen o fan: ") + '</span>' + esc(e.pica) + "</div>";
   }
 
   function pintarEscena() {
     var s = runState, e = s.e, html = cabecera(e);
 
     if (s.paso === "pausa") {
-      html += '<div class="paso"><h3>Paso 1 · La pausa</h3>' +
-        '<div class="termo"><label for="termo">¿Cuánto te picaría esto por dentro?</label> <output id="oTermo" for="termo">' + s.termo + '</output>/10' +
+      html += '<div class="paso"><h3>' + L("Paso 1 · La pausa", "Pas 1 · La pausa") + '</h3>' +
+        '<div class="termo"><label for="termo">' + L("¿Cuánto te picaría esto por dentro?", "Quant et picaria això per dins?") + '</label> <output id="oTermo" for="termo">' + s.termo + '</output>/10' +
         '<input type="range" id="termo" min="0" max="10" value="' + s.termo + '"></div>' +
-        '<p>Antes de contestar, una respiración: hombros abajo, aire por la nariz y lo sueltas despacio.</p>' +
+        '<p>' + L("Antes de contestar, una respiración: hombros abajo, aire por la nariz y lo sueltas despacio.", "Abans de contestar, una respiració: espatlles avall, aire pel nas i el deixes anar a poc a poc.") + '</p>' +
         '<div class="respira" id="respira" aria-hidden="true"><span></span></div>' +
         '<p class="respira-txt" id="respiraTxt" role="status"></p>' +
-        '<button type="button" class="cta" id="btnPausa">Hago la pausa 🫁</button></div>';
+        '<button type="button" class="cta" id="btnPausa">' + L("Hago la pausa 🫁", "Faig la pausa 🫁") + '</button></div>';
     } else {
-      html += '<div class="paso"><h3>Paso 2 · ¿Qué contestas?</h3><div class="opciones" id="opciones">';
+      html += '<div class="paso"><h3>' + L("Paso 2 · ¿Qué contestas?", "Pas 2 · Què contestes?") + '</h3><div class="opciones" id="opciones">';
       s.orden.forEach(function (i) {
         var o = e.opciones[i], ya = s.elegidas.indexOf(i) >= 0;
         html += '<button type="button" class="opcion' + (ya ? " elegida " + RES[o.res].c : "") + '" data-op="' + i + '"' +
@@ -230,16 +251,16 @@
       var ult = s.elegidas[s.elegidas.length - 1];
       if (ult != null) {
         var oo = e.opciones[ult];
-        html += '<div class="fb ' + RES[oo.res].c + '" id="fbOp" tabindex="-1"><h4>' + RES[oo.res].t + "</h4>" +
-          "<p><b>Hacia dónde va:</b> " + esc(oo.deriva) + "</p>";
-        if (!oo.best) html += '<button type="button" class="btn" id="btnOtra">Probar otra respuesta</button>';
-        else if (s.paso === "opcion") html += '<button type="button" class="cta" id="btnSeguir">' + (e.semaforo === "rojo" ? "Terminar" : "Siguiente: la mirada 👀") + "</button>";
+        html += '<div class="fb ' + RES[oo.res].c + '" id="fbOp" tabindex="-1"><h4>' + L(RES[oo.res].t[0], RES[oo.res].t[1]) + "</h4>" +
+          "<p><b>" + L("Hacia dónde va:", "Cap a on va:") + "</b> " + esc(oo.deriva) + "</p>";
+        if (!oo.best) html += '<button type="button" class="btn" id="btnOtra">' + L("Probar otra respuesta", "Provar una altra resposta") + '</button>';
+        else if (s.paso === "opcion") html += '<button type="button" class="cta" id="btnSeguir">' + (e.semaforo === "rojo" ? L("Terminar", "Acabar") : L("Siguiente: la mirada 👀", "Següent: la mirada 👀")) + "</button>";
         html += "</div>";
       }
       html += "</div>";
 
       if (s.paso === "mirada" || (s.paso === "final" && e.semaforo !== "rojo")) {
-        html += '<div class="paso"><h3 id="hMirada" tabindex="-1">Paso 3 · Dices tu frase. ¿A dónde miras?</h3><div class="opciones" id="miradas">';
+        html += '<div class="paso"><h3 id="hMirada" tabindex="-1">' + L("Paso 3 · Dices tu frase. ¿A dónde miras?", "Pas 3 · Dius la teva frase. On mires?") + '</h3><div class="opciones" id="miradas">';
         s.ordenMir.forEach(function (i) {
           var m = MIRADAS[i], sel = s.mirada === m.id;
           html += '<button type="button" class="opcion' + (sel ? " elegida " + (m.ok ? "fb-estilo" : "fb-sube") : "") + '" data-mir="' + i + '"' +
@@ -248,24 +269,24 @@
         html += "</div>";
         if (s.mirada) {
           var mm = MIRADAS.filter(function (x) { return x.id === s.mirada; })[0];
-          html += '<div class="fb ' + (mm.ok ? "fb-estilo" : "fb-sube") + '" id="fbMir" tabindex="-1"><h4>' + (mm.ok ? "🟢 Mirada de escudo" : "🔴 Así pierde fuerza") + "</h4><p>" + esc(mm.deriva) + "</p>" +
-            (mm.ok ? "" : '<p class="sub">Prueba otra.</p>') + "</div>";
+          html += '<div class="fb ' + (mm.ok ? "fb-estilo" : "fb-sube") + '" id="fbMir" tabindex="-1"><h4>' + (mm.ok ? L("🟢 Mirada de escudo", "🟢 Mirada d'escut") : L("🔴 Así pierde fuerza", "🔴 Així perd força")) + "</h4><p>" + esc(mm.deriva) + "</p>" +
+            (mm.ok ? "" : '<p class="sub">' + L("Prueba otra.", "Prova'n una altra.") + '</p>') + "</div>";
         }
         html += "</div>";
       }
 
       if (s.paso === "final") {
-        html += '<div class="paso final"><h3 id="hFinal" tabindex="-1">🏅 Situación superada · +' + s.pts + " ⭐</h3>" +
+        html += '<div class="paso final"><h3 id="hFinal" tabindex="-1">' + L("🏅 Situación superada · +", "🏅 Situació superada · +") + s.pts + " ⭐</h3>" +
           '<p class="aprende">' + esc(e.aprende) + "</p>";
         if (e.frases && e.frases.length) {
-          html += "<h4>Frases para tu colección</h4><ul class='frases-lista'>";
+          html += "<h4>" + L("Frases para tu colección", "Frases per a la teva col·lecció") + "</h4><ul class='frases-lista'>";
           e.frases.forEach(function (f) { html += liFrase(f, e.id); });
           html += "</ul>";
-          html += '<form id="formPropia" class="fila-form"><label for="propia">¿Cómo lo dirías tú, con tus palabras?</label>' +
-            '<input id="propia" maxlength="120" autocomplete="off" placeholder="Mi frase…"><button type="submit" class="btn">Guardar (+5 ⭐)</button></form>';
+          html += '<form id="formPropia" class="fila-form"><label for="propia">' + L("¿Cómo lo dirías tú, con tus palabras?", "Com ho diries tu, amb les teves paraules?") + '</label>' +
+            '<input id="propia" maxlength="120" autocomplete="off" placeholder="' + L("Mi frase…", "La meva frase…") + '"><button type="submit" class="btn">Guardar (+5 ⭐)</button></form>';
         }
-        html += '<div class="botones"><button type="button" class="cta" id="btnSig">Otra situación 🎲</button>' +
-          '<button type="button" class="btn" id="btnLista">Volver a la lista</button></div></div>';
+        html += '<div class="botones"><button type="button" class="cta" id="btnSig">' + L("Otra situación 🎲", "Una altra situació 🎲") + '</button>' +
+          '<button type="button" class="btn" id="btnLista">' + L("Volver a la lista", "Tornar a la llista") + '</button></div></div>';
       }
     }
 
@@ -275,7 +296,7 @@
 
   function liFrase(texto, origen) {
     var g = fraseGuardada(texto);
-    return '<li><span>«' + esc(texto) + '»</span><button type="button" class="estrella" data-frase="' + esc(texto) + '" data-origen="' + esc(origen) + '" aria-pressed="' + (g ? "true" : "false") + '" aria-label="' + (g ? "Quitar de mi colección" : "Guardar en mi colección") + ": " + esc(texto) + '">' + (g ? "★" : "☆") + "</button></li>";
+    return '<li><span>«' + esc(texto) + '»</span><button type="button" class="estrella" data-frase="' + esc(texto) + '" data-origen="' + esc(origen) + '" aria-pressed="' + (g ? "true" : "false") + '" aria-label="' + (g ? L("Quitar de mi colección", "Llevar de la meva col·lecció") : L("Guardar en mi colección", "Guardar a la meva col·lecció")) + ": " + esc(texto) + '">' + (g ? "★" : "☆") + "</button></li>";
   }
   function enlazarEstrellas(raiz, despues) {
     $$(".estrella", raiz).forEach(function (b) {
@@ -285,7 +306,7 @@
         else saveRec({ id: uid("fr_"), kind: "frase", ts: Date.now(), date: ymd(), texto: t, origen: b.getAttribute("data-origen") || "idea" });
         var on = !g;
         b.setAttribute("aria-pressed", on ? "true" : "false");
-        b.setAttribute("aria-label", (on ? "Quitar de mi colección" : "Guardar en mi colección") + ": " + t);
+        b.setAttribute("aria-label", (on ? L("Quitar de mi colección", "Llevar de la meva col·lecció") : L("Guardar en mi colección", "Guardar a la meva col·lecció")) + ": " + t);
         b.textContent = on ? "★" : "☆";
         if (despues) despues();
       });
@@ -304,10 +325,10 @@
       bp.disabled = true;
       var r = $("#respira"), txt = $("#respiraTxt");
       r.classList.add("on");
-      txt.textContent = "Coge aire por la nariz…";
+      txt.textContent = L("Coge aire por la nariz…", "Agafa aire pel nas…");
       pararRespira();
       respiraT = [
-        setTimeout(function () { txt.textContent = "…y suéltalo despacio. Hombros abajo."; }, 2500),
+        setTimeout(function () { txt.textContent = L("…y suéltalo despacio. Hombros abajo.", "…i deixa'l anar a poc a poc. Espatlles avall."); }, 2500),
         setTimeout(function () { if (runState !== s) return; s.paso = "opcion"; pintarEscena(); var o = $(".opcion", $("#opciones")); if (o) o.focus(); }, 5500)
       ];
     });
@@ -347,8 +368,8 @@
     if (fp) fp.addEventListener("submit", function (ev) {
       ev.preventDefault();
       var v = ($("#propia").value || "").trim(); if (!v) return;
-      if (!fraseGuardada(v)) { toast(nuevaPropia(v, e.id) ? "Frase guardada · +5 ⭐" : "Frase guardada"); }
-      else toast("Esa frase ya está en tu colección");
+      if (!fraseGuardada(v)) { toast(nuevaPropia(v, e.id) ? L("Frase guardada · +5 ⭐", "Frase guardada · +5 ⭐") : L("Frase guardada", "Frase guardada")); }
+      else toast(L("Esa frase ya está en tu colección", "Aquesta frase ja és a la teva col·lecció"));
       if (s.registro) { s.registro.frasePropia = v; saveRec(s.registro); }
       $("#propia").value = "";
       renderPlayer();
@@ -372,7 +393,7 @@
     s.paso = "final";
     if (!s.guardado) {
       s.guardado = true;
-      s.registro = saveRec({ id: uid("pr_"), kind: "practica", ts: Date.now(), date: ymd(), escenaId: s.e.id, escena: s.e.titulo,
+      s.registro = saveRec({ id: uid("pr_"), kind: "practica", ts: Date.now(), date: ymd(), escenaId: s.e.id, escena: (escenaEs(s.e.id) || s.e).titulo, idioma: EI.lang,
         lugar: s.e.lugar, semaforo: s.e.semaforo, termometro: s.termo, primeraRespuesta: s.primera, intentos: s.intentos,
         mirada: s.e.semaforo === "rojo" ? "" : s.mirada, intentosMirada: s.miradaIntentos, pts: s.pts });
       renderPlayer();
@@ -389,10 +410,10 @@
     var mias = getFrases();
     $("#misFrases").innerHTML = mias.length
       ? "<ul class='frases-lista mias'>" + mias.map(function (f) {
-          return '<li><span>«' + esc(f.texto) + '»' + (f.origen === "propia" ? ' <small class="propia">mía</small>' : "") + '</span>' +
-            '<button type="button" class="quitar" data-quitar="' + esc(f.id) + '" aria-label="Quitar: ' + esc(f.texto) + '">✕</button></li>';
+          return '<li><span>«' + esc(f.texto) + '»' + (f.origen === "propia" ? ' <small class="propia">' + L("mía", "meva") + '</small>' : "") + '</span>' +
+            '<button type="button" class="quitar" data-quitar="' + esc(f.id) + '" aria-label="' + L("Quitar: ", "Llevar: ") + esc(f.texto) + '">✕</button></li>';
         }).join("") + "</ul>"
-      : '<p class="vacio">Todavía no tienes frases. Coge alguna de abajo o escribe la tuya.</p>';
+      : '<p class="vacio">' + L("Todavía no tienes frases. Coge alguna de abajo o escribe la tuya.", "Encara no tens frases. Agafa'n qualcuna de baix o escriu la teva.") + '</p>';
     $$("[data-quitar]", $("#misFrases")).forEach(function (b) {
       b.addEventListener("click", function () { removeRecord(b.getAttribute("data-quitar")); renderFrases(); renderPlayer(); });
     });
@@ -404,8 +425,8 @@
   $("#formFrase").addEventListener("submit", function (ev) {
     ev.preventDefault();
     var v = ($("#nuevaFrase").value || "").trim(); if (!v) return;
-    if (!fraseGuardada(v)) { toast(nuevaPropia(v, "") ? "Frase guardada · +5 ⭐" : "Frase guardada"); }
-    else toast("Esa frase ya está en tu colección");
+    if (!fraseGuardada(v)) { toast(nuevaPropia(v, "") ? L("Frase guardada · +5 ⭐", "Frase guardada · +5 ⭐") : L("Frase guardada", "Frase guardada")); }
+    else toast(L("Esa frase ya está en tu colección", "Aquesta frase ja és a la teva col·lecció"));
     $("#nuevaFrase").value = "";
     renderFrases(); renderPlayer();
     $("#nuevaFrase").focus();
@@ -414,9 +435,9 @@
   /* ============================================================
      LO USÉ DE VERDAD
      ============================================================ */
-  var FINAL_TXT = { apago: "🟢 Se apagó", igual: "🟡 Más o menos igual", subio: "🔴 Subió", adulto: "🔵 Pedí ayuda" };
-  var MIR_TXT = { grupo: "a los demás", ojos: "a él", suelo: "al suelo", nose: "no me acuerdo" };
-  var PAUSA_TXT = { si: "sí", un_poco: "un poco", no: "no" };
+  function finalTxt(k) { return ({ apago: L("🟢 Se apagó", "🟢 Es va apagar"), igual: L("🟡 Más o menos igual", "🟡 Més o menys igual"), subio: L("🔴 Subió", "🔴 Va pujar"), adulto: L("🔵 Pedí ayuda", "🔵 Vaig demanar ajuda") })[k] || ""; }
+  function mirTxt(k) { return ({ grupo: L("a los demás", "els altres"), ojos: L("a él", "a ell"), suelo: L("al suelo", "a terra"), nose: L("no me acuerdo", "no me'n record") })[k] || ""; }
+  function pausaTxt(k) { return ({ si: "sí", un_poco: L("un poco", "un poc"), no: "no" })[k] || ""; }
   ["rAntes", "rDespues"].forEach(function (id) {
     var r = $("#" + id), o = $("#o" + id.slice(1));
     r.addEventListener("input", function () { o.textContent = r.value; });
@@ -430,25 +451,26 @@
       antes: Number($("#rAntes").value), despues: Number($("#rDespues").value), aliado: $("#rAliado").value.trim() };
     saveRec(rec);
     ev.target.reset(); $("#oAntes").textContent = "5"; $("#oDespues").textContent = "5";
-    var msg = "Guardado · +15 ⭐. ";
-    if (rec.final === "apago") msg += "¡Tu escudo funcionó!";
-    else if (rec.final === "adulto") msg += "Pedir ayuda también es de valientes.";
-    else msg += "Probarlo ya es un paso. Cada vez saldrá más fácil.";
-    if (rec.aliado) msg += " Y tienes un aliado: " + rec.aliado + ".";
+    var msg = L("Guardado · +15 ⭐. ", "Guardat · +15 ⭐. ");
+    if (rec.final === "apago") msg += L("¡Tu escudo funcionó!", "El teu escut ha funcionat!");
+    else if (rec.final === "adulto") msg += L("Pedir ayuda también es de valientes.", "Demanar ajuda també és de valents.");
+    else msg += L("Probarlo ya es un paso. Cada vez saldrá más fácil.", "Provar-ho ja és un pas. Cada vegada sortirà més fàcil.");
+    if (rec.aliado) msg += L(" Y tienes un aliado: ", " I tens un aliat: ") + rec.aliado + ".";
     $("#realOk").textContent = msg;
     renderReal(); renderPlayer();
   });
   function renderReal() {
     var r = byKind("real").sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
-    if (!r.length) { $("#listaReal").innerHTML = '<p class="vacio">Aún no has apuntado ninguna. La primera vez es la más difícil.</p>'; return; }
+    if (!r.length) { $("#listaReal").innerHTML = '<p class="vacio">' + L("Aún no has apuntado ninguna. La primera vez es la más difícil.", "Encara no n'has apuntada cap. La primera vegada és la més difícil.") + '</p>'; return; }
     var aliados = [];
     r.forEach(function (x) { if (x.aliado && aliados.indexOf(x.aliado) < 0) aliados.push(x.aliado); });
-    var html = aliados.length ? '<p class="aliados"><b>Mis aliados:</b> ' + aliados.map(esc).join(", ") + "</p>" : "";
+    var html = aliados.length ? '<p class="aliados"><b>' + L("Mis aliados:", "Els meus aliats:") + '</b> ' + aliados.map(esc).join(", ") + "</p>" : "";
     html += "<ul class='lista-real'>" + r.map(function (x) {
-      var l = LUGARES[x.lugar] ? LUGARES[x.lugar].emoji + " " + LUGARES[x.lugar].nombre : "En otro sitio";
-      return "<li><p class='lr-top'><b>" + esc(x.date) + "</b> · " + esc(l) + " · " + esc(FINAL_TXT[x.final] || "") + "</p>" +
-        "<p>Me hicieron: " + esc(x.pica) + "</p><p>Dije: «" + esc(x.dije) + "»</p>" +
-        "<p class='sub'>Pausa: " + esc(PAUSA_TXT[x.pausa] || "") + " · Miré " + esc(MIR_TXT[x.mirada] || "") + " · Me picó " + x.antes + "/10 → después " + x.despues + "/10</p></li>";
+      var l = LUGARES[x.lugar] ? LUGARES[x.lugar].emoji + " " + LUGARES[x.lugar].nombre : L("En otro sitio", "A un altre lloc");
+      return "<li><p class='lr-top'><b>" + esc(x.date) + "</b> · " + esc(l) + " · " + esc(finalTxt(x.final)) + "</p>" +
+        "<p>" + L("Me hicieron: ", "Em varen fer: ") + esc(x.pica) + "</p><p>" + L("Dije: «", "Vaig dir: «") + esc(x.dije) + "»</p>" +
+        "<p class='sub'>Pausa: " + esc(pausaTxt(x.pausa)) + L(" · Miré ", " · Vaig mirar ") + esc(mirTxt(x.mirada)) +
+        L(" · Me picó ", " · Em va picar ") + x.antes + L("/10 → después ", "/10 → després ") + x.despues + "/10</p></li>";
     }).join("") + "</ul>";
     $("#listaReal").innerHTML = html;
   }
@@ -457,8 +479,22 @@
      RESET + INIT
      ============================================================ */
   $("#btnReset").addEventListener("click", function () {
-    if (confirm("¿Borrar todo el progreso de esta herramienta en este dispositivo? No se puede deshacer.")) {
-      borrarTodo(); renderPlayer(); renderLista(); renderFrases(); renderReal(); toast("Progreso borrado");
+    if (confirm(L("¿Borrar todo el progreso de esta herramienta en este dispositivo? No se puede deshacer.", "Vols esborrar tot el progrés d'aquesta eina en aquest dispositiu? No es pot desfer."))) {
+      borrarTodo(); renderPlayer(); renderLista(); renderFrases(); renderReal(); toast(L("Progreso borrado", "Progrés esborrat"));
+    }
+  });
+
+  /* Al cambiar de idioma: se repinta todo. Una situación abierta sigue en el mismo
+     punto (las opciones tienen el mismo orden en los dos idiomas); si estaba en la
+     respiración, vuelve al inicio de la pausa. */
+  EI.onChange(function () {
+    localizar();
+    $("#realOk").textContent = "";
+    renderPlayer(); renderLista(); renderFrases(); renderReal();
+    if (runState) {
+      runState.e = escenaPorId(runState.e.id);
+      if (runState.paso === "pausa") pararRespira();
+      pintarEscena();
     }
   });
 
