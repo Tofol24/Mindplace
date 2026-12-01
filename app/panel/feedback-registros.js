@@ -105,7 +105,7 @@
   function spanDe(xs) { return xs.length ? dias(xs[0].d, xs[xs.length - 1].d) + 1 : 7; }
 
   /* Herramientas pensadas para niños (las rellenan con la familia). */
-  var INFANTILES = { cuento_familia: 1, tiempo_limite: 1, exploradora_valiente: 1, mision_barrio: 1, rincon_calma: 1,
+  var INFANTILES = { cuento_familia: 1, tiempo_limite: 1, exploradora_valiente: 1, mision_barrio: 1, escudo_ironia: 1, rincon_calma: 1,
     ritual_calma: 1, la_manada: 1, fondos_frases: 1, escalera_comidas: 1 };
   /* Edad: el código de paciente son las iniciales seguidas de la edad (DFG22). */
   function edadDe(codigo) { var m = /(\d{1,2})$/.exec(String(codigo || "")); var e = m ? +m[1] : null; return e && e >= 3 && e <= 99 ? e : null; }
@@ -648,7 +648,7 @@
     honestidad_emocional: "Honestedat emocional", la_manada: "La manada (el perquè)",
     estoy_aqui_conmigo: "Som aquí amb mi", toco_desde_dentro: "Toc des de dins", pedalea_desde_dentro: "Pedala des de dins",
     cuento_familia: "La família d'en Koa (conte)", tiempo_limite: "El temps límit (petits)", fondos_frases: "Fons de frases",
-    escalera_exposicion: "L'escala (exposició)", escalera_exposicion_ar: "L'escala · conduir (àrab)", exploradora_valiente: "L'exploradora valenta", mision_barrio: "Missió Barri",
+    escalera_exposicion: "L'escala (exposició)", escalera_exposicion_ar: "L'escala · conduir (àrab)", exploradora_valiente: "L'exploradora valenta", mision_barrio: "Missió Barri", escudo_ironia: "L'escut de la ironia",
     escalera_comidas: "L'escala dels menjars", ritual_calma: "Ritual diari · calma", rincon_calma: "Racó de calma",
     cuerpo_en_alerta: "Quan el cos continua en alerta", microaccion_valor: "Microacció amb valor",
     registro_texto: "Registre", autorregistro_hospital: "Autorregistre de l'hospital",
@@ -927,6 +927,30 @@
       if (r.frase_campeon) { es += " Me encanta su frase de campeón: «" + textoCorto(r.frase_campeon, 50) + "»."; ca += " M'encanta la seva frase de campió: «" + textoCorto(r.frase_campeon, 50) + "»."; }
       if (r.final === "no") { es += " Cuando cuesta, conviene bajar un nivel y volver a probar sin presión."; ca += " Quan costa, convé baixar un nivell i tornar-ho a provar sense pressió."; }
       return { es: es, ca: ca, temas: ["act", r.final === "si" ? "valiosa" : ""] };
+    },
+    escudo_ironia: function (xs) {
+      var pr = xs.filter(function (x) { return x.r.kind === "practica"; }), re = xs.filter(function (x) { return x.r.kind === "real"; });
+      if (!pr.length && !re.length) return null;
+      var es = "", ca = "";
+      if (pr.length) {
+        var calma = pr.filter(function (x) { return x.r.primeraRespuesta === "estilo" || x.r.primeraRespuesta === "ayuda"; }).length;
+        es = "ha entrenado " + pr.length + (pr.length === 1 ? " situación" : " situaciones") + " del escudo de la ironía, y en " + calma + " eligió a la primera la respuesta tranquila";
+        ca = "ha entrenat " + pr.length + (pr.length === 1 ? " situació" : " situacions") + " de l'escut de la ironia, i a " + calma + " va triar a la primera la resposta tranquil·la";
+      }
+      if (re.length) {
+        var r = re[re.length - 1].r;
+        var fEs = { apago: "y se apagó", adulto: "y pidió ayuda a un adulto", igual: "y, aunque no se apagó del todo, haberlo intentado ya cuenta", subio: "y esta vez subió, que también nos sirve para ver qué ajustar" }[r.final] || "";
+        var fCa = { apago: "i es va apagar", adulto: "i va demanar ajuda a un adult", igual: "i, encara que no es va apagar del tot, haver-ho intentat ja compta", subio: "i aquesta vegada va pujar, que també ens serveix per veure què ajustar" }[r.final] || "";
+        es += (es ? ". Además, " : "") + "lo ha probado de verdad en el colegio" + (re.length > 1 ? " (" + re.length + " veces)" : "") + (fEs ? " " + fEs : "");
+        ca += (ca ? ". A més, " : "") + "ho ha provat de veres a l'escola" + (re.length > 1 ? " (" + re.length + " vegades)" : "") + (fCa ? " " + fCa : "");
+        if (num(r.antes) != null && num(r.despues) != null) { es += "; le picó " + r.antes + " y se quedó en " + r.despues; ca += "; li va picar " + r.antes + " i es va quedar a " + r.despues; }
+        if (r.mirada === "grupo") { es += ", mirando al grupo"; ca += ", mirant el grup"; }
+        es += "."; ca += ".";
+        if (r.aliado) { es += " Me alegra que identifique a un aliado, «" + textoCorto(r.aliado, 30) + "»: sentir que hay alguien con él es tan importante como la frase."; ca += " M'alegra que identifiqui un aliat, «" + textoCorto(r.aliado, 30) + "»: sentir que hi ha algú amb ell és tan important com la frase."; }
+      } else { es += "."; ca += "."; }
+      es += " Cada vez que hace la pausa antes de responder, su enfado deja de ser el espectáculo y la provocación pierde sentido.";
+      ca += " Cada vegada que fa la pausa abans de respondre, la seva enrabiada deixa de ser l'espectacle i la provocació perd sentit.";
+      return { es: es, ca: ca, temas: ["act", re.length ? "valiosa" : ""] };
     },
     ritual_calma: function (xs) {
       var hechos = xs.filter(function (x) { return x.r.audio === "conmigo"; }).length, resp = xs.filter(function (x) { return x.r.respeto === 1; }).length;
