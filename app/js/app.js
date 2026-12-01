@@ -35,7 +35,7 @@
     { emoji:"💼", label:"Trabajo", desc:"Sostener el día laboral sin arrastrar el cuerpo.",
       ids:["retorno_trabajo","toco_desde_dentro","llave_de_paso"] },
     { emoji:"🚵", label:"Deporte", desc:"Rendir acompañando el cuerpo, no castigándolo. También para clubes, familias y entrenadores del deporte base.",
-      ids:["pedalea_desde_dentro","entre_punto_y_punto","pares_tambien_juegan"],
+      ids:["pedalea_desde_dentro","entre_punto_y_punto","me_activo_yo","pares_tambien_juegan"],
       pdfs:[
         { emoji:"📘", nombre:"Guía para clubes de deporte base", desc:"«Deporte base: salud y rendimiento». Guía de trabajo psicológico con clubes: familias, entrenadores, jugadores y club.", url:"assets/pdf/guia-clubs-esport-aprens-es.pdf" },
         { emoji:"📗", nombre:"Guia per a clubs (català)", desc:"«Esport de base: salut i rendiment». La mateixa guia, en català.", url:"assets/pdf/guia-clubs-esport-aprens.pdf" },
