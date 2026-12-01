@@ -1,0 +1,177 @@
+/* ============================================================================
+   EL ESCUDO DE LA IRONÍA · APRENS (TEC · AIS)
+   Dirección artística propia: cómic luminoso (crema, índigo y oro) con
+   bocadillos y semáforo. Para 9–12 años, con sección para la familia.
+   Sin fotos, sin fuentes remotas (RGPD/offline).
+   ============================================================================ */
+:root{
+  --fondo:#FFF8EC;--papel:#FFFFFF;--tinta:#1E2040;--mute:#55587A;--borde:#E4DCCB;
+  --indigo:#3B3FB6;--indigo-osc:#22256E;--indigo-cl:#E8E9FB;--oro:#FFC94A;
+  --verde:#1F7A45;--verde-cl:#DDF4E6;--rojo:#B23A26;--rojo-cl:#FFE3DD;
+  --ambar:#8A5A00;--ambar-cl:#FFF0C7;--azul:#1F5AA6;--azul-cl:#DFEBFB;
+  --radio:18px;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);background:var(--fondo);color:var(--tinta);line-height:1.55;-webkit-text-size-adjust:100%;padding-bottom:env(safe-area-inset-bottom)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+button{font-family:inherit;font-size:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+h2{font-size:24px;line-height:1.2;margin:28px 0 10px}
+h3{font-size:19px;margin:24px 0 8px}
+h4{font-size:17px;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 12px}
+.nota{background:var(--indigo-cl);border-radius:12px;padding:12px 14px;font-weight:600}
+
+.brandbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:var(--fondo);border-bottom:1px solid var(--borde);position:sticky;top:0;z-index:50}
+.brand{font-size:13px;letter-spacing:.08em}
+.brand .tec{margin-left:8px;font-size:11px;color:var(--mute)}
+.brand-2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--indigo);font-weight:800;text-align:right}
+
+/* ---------- portada ---------- */
+.hero{background:radial-gradient(circle at 85% 0%,#FFE7A8 0,transparent 55%),var(--fondo);padding:28px 0 8px}
+.hero-in{display:flex;gap:18px;align-items:center}
+.hero-shield{width:96px;flex:0 0 96px;filter:drop-shadow(0 6px 0 rgba(34,37,110,.18))}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:800;color:var(--indigo);margin:0 0 6px}
+h1{font-size:clamp(36px,9vw,58px);line-height:1;margin:0 0 12px;font-weight:900;letter-spacing:-.02em}
+h1 .acc{color:var(--indigo);background:linear-gradient(transparent 62%,var(--oro) 62%)}
+.hero-tag{font-size:17px;max-width:38ch;margin:0 0 14px}
+@media (max-width:480px){.hero-in{flex-direction:column;align-items:flex-start}.hero-shield{width:72px;flex-basis:auto}}
+
+.player{background:var(--papel);border:2px solid var(--tinta);border-radius:var(--radio);padding:12px 14px;box-shadow:4px 4px 0 var(--tinta);margin:6px 0 10px}
+.pl-rango{display:flex;align-items:center;gap:10px}
+.pl-rango b{display:block;font-size:17px}
+.pl-emoji{font-size:30px}
+.pl-pts{font-weight:800;color:var(--indigo)}
+.pl-barra{height:10px;background:var(--indigo-cl);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.pl-barra span{display:block;height:100%;background:linear-gradient(90deg,var(--indigo),#7A7FF0);border-radius:99px;transition:width .5s}
+.pl-sig{margin:0;font-size:14px;color:var(--mute)}
+
+/* ---------- pestañas ---------- */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;position:sticky;top:45px;z-index:40;background:var(--fondo);scrollbar-width:thin}
+.tabs [role=tab]{flex:0 0 auto;border:2px solid var(--tinta);background:var(--papel);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer;min-height:44px}
+.tabs [role=tab][aria-selected=true]{background:var(--tinta);color:#fff}
+.panel{padding-bottom:40px}
+
+/* ---------- cómo funciona ---------- */
+.triangulo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:540px){.triangulo{grid-template-columns:1fr}}
+.tri-col{margin:0;background:var(--papel);border:2px solid var(--borde);border-radius:var(--radio);padding:10px}
+.tri-col figcaption{font-weight:800;margin-bottom:4px}
+.tri-mal figcaption{color:var(--rojo)}
+.tri-bien figcaption{color:var(--verde)}
+.tri-col svg{width:100%;height:auto;display:block}
+.claves{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.claves li{display:flex;gap:12px;align-items:flex-start;background:var(--papel);border:2px solid var(--tinta);border-radius:var(--radio);padding:12px 14px;box-shadow:3px 3px 0 var(--tinta)}
+.clave-n{flex:0 0 36px;height:36px;border-radius:50%;background:var(--oro);display:grid;place-items:center;font-weight:900;font-size:18px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:540px){.dos{grid-template-columns:1fr}}
+.caja{border-radius:var(--radio);padding:12px 14px}
+.caja p{margin:6px 0 0}
+.caja-ok{background:var(--verde-cl)}
+.caja-no{background:var(--rojo-cl)}
+.semaforo{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.semaforo li{display:flex;gap:12px;align-items:flex-start;background:var(--papel);border:2px solid var(--borde);border-radius:14px;padding:10px 12px}
+.semaforo .luz{flex:0 0 22px;height:22px;margin-top:2px}
+.luz{display:inline-block;width:12px;height:12px;border-radius:50%;background:currentColor;vertical-align:-1px;margin-right:6px;box-shadow:0 0 0 2px rgba(0,0,0,.12) inset}
+.sem-verde .luz{background:#2BB463}
+.sem-amarillo .luz{background:#F2B61D}
+.sem-rojo .luz{background:#E0442A}
+.cta-wrap{margin:22px 0}
+
+/* ---------- botones ---------- */
+.cta{display:inline-block;border:2px solid var(--tinta);background:var(--oro);color:var(--tinta);font-weight:800;padding:12px 20px;border-radius:999px;box-shadow:0 5px 0 var(--tinta);cursor:pointer;min-height:48px}
+.cta:active{transform:translateY(3px);box-shadow:0 2px 0 var(--tinta)}
+.cta:disabled{opacity:.6;cursor:default}
+.cta-sec{background:var(--papel)}
+.btn{border:2px solid var(--tinta);background:var(--papel);border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;min-height:44px}
+.btn-peligro{border-color:var(--rojo);color:var(--rojo)}
+.botones{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+/* ---------- lista de situaciones ---------- */
+.lugar-h{margin-top:22px}
+.grid-esc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.esc-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--papel);border:2px solid var(--tinta);border-radius:var(--radio);padding:12px;cursor:pointer;box-shadow:3px 3px 0 var(--tinta);min-height:110px}
+.esc-card:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--tinta)}
+.esc-card.hecha{background:#F6FBF8}
+.esc-emoji{font-size:28px}
+.esc-t{font-weight:800;font-size:16px}
+.sem{font-size:13px;color:var(--mute);font-weight:600}
+.esc-ok{font-size:13px;font-weight:800;color:var(--verde)}
+
+/* ---------- situación ---------- */
+.volver{background:none;border:0;color:var(--indigo);font-weight:800;padding:10px 0;cursor:pointer;min-height:44px}
+.esc-meta{margin:4px 0 0;color:var(--mute);font-weight:600;font-size:14px}
+#escTitulo{margin-top:6px}
+.situ{font-size:17px}
+.bocadillo{position:relative;background:var(--papel);border:2px solid var(--tinta);border-radius:20px;padding:14px 16px;font-size:19px;font-weight:800;margin:16px 0 22px;max-width:520px}
+.bocadillo::after{content:"";position:absolute;left:28px;bottom:-14px;width:22px;height:22px;background:var(--papel);border-right:2px solid var(--tinta);border-bottom:2px solid var(--tinta);transform:rotate(45deg) skew(10deg,10deg)}
+.paso{background:var(--papel);border:2px solid var(--borde);border-radius:var(--radio);padding:14px 16px;margin:14px 0}
+.paso h3{margin-top:0}
+.termo{display:block;font-weight:700;margin-bottom:10px}
+input[type=range]{width:100%;accent-color:var(--indigo);min-height:32px}
+.respira{width:90px;height:90px;margin:6px auto;border-radius:50%;display:grid;place-items:center;background:var(--indigo-cl)}
+.respira span{display:block;width:40px;height:40px;border-radius:50%;background:var(--indigo);opacity:.85}
+.respira.on span{animation:respira 5.5s ease-in-out forwards}
+@keyframes respira{0%{transform:scale(1)}45%{transform:scale(2)}100%{transform:scale(1)}}
+.respira-txt{text-align:center;font-weight:700;min-height:1.6em;margin:4px 0 10px}
+.opciones{display:grid;gap:8px}
+.opcion{text-align:left;background:var(--fondo);border:2px solid var(--tinta);border-radius:14px;padding:12px 14px;cursor:pointer;font-size:16px;min-height:48px}
+.opcion:hover:not(:disabled){background:var(--indigo-cl)}
+.opcion:disabled{cursor:default;opacity:.75}
+.opcion.elegida{opacity:1}
+.opcion.fb-sube{background:var(--rojo-cl);border-color:var(--rojo)}
+.opcion.fb-medio{background:var(--ambar-cl);border-color:var(--ambar)}
+.opcion.fb-estilo{background:var(--verde-cl);border-color:var(--verde)}
+.opcion.fb-ayuda{background:var(--azul-cl);border-color:var(--azul)}
+.fb{border-radius:14px;padding:12px 14px;margin-top:12px;border-left:6px solid}
+.fb p{margin:4px 0 10px}
+.fb.fb-sube{background:var(--rojo-cl);border-color:var(--rojo)}
+.fb.fb-sube h4{color:var(--rojo)}
+.fb.fb-medio{background:var(--ambar-cl);border-color:var(--ambar)}
+.fb.fb-medio h4{color:var(--ambar)}
+.fb.fb-estilo{background:var(--verde-cl);border-color:var(--verde)}
+.fb.fb-estilo h4{color:var(--verde)}
+.fb.fb-ayuda{background:var(--azul-cl);border-color:var(--azul)}
+.fb.fb-ayuda h4{color:var(--azul)}
+.final{border-color:var(--oro);background:#FFFBEF}
+.aprende{font-size:18px;font-weight:700;background:var(--oro);border-radius:12px;padding:10px 14px}
+
+/* ---------- frases ---------- */
+.fila-form{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 14px}
+.fila-form label{flex:1 1 100%;font-weight:700}
+.fila-form input{flex:1 1 220px}
+input[type=text],input:not([type]),select{font:inherit;color:var(--tinta);background:var(--papel);border:2px solid var(--tinta);border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
+.fila-form input{width:auto}
+.frases-lista{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.frases-lista li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--papel);border:2px solid var(--borde);border-radius:12px;padding:8px 8px 8px 12px}
+.estrella,.quitar{flex:0 0 44px;height:44px;border:0;background:none;font-size:24px;cursor:pointer;color:var(--ambar);border-radius:10px}
+.quitar{font-size:18px;color:var(--mute)}
+.propia{background:var(--indigo-cl);color:var(--indigo);border-radius:99px;padding:1px 8px;font-weight:700}
+.vacio{color:var(--mute);font-style:italic}
+
+/* ---------- registro real ---------- */
+.form-real{display:grid;gap:14px;background:var(--papel);border:2px solid var(--tinta);border-radius:var(--radio);padding:16px;box-shadow:3px 3px 0 var(--tinta)}
+.form-real>label{font-weight:700;display:grid;gap:6px}
+.rango{font-weight:700}
+.rango output{color:var(--indigo)}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+legend{font-weight:700;margin-bottom:6px;padding:0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--borde);border-radius:999px;padding:8px 12px;cursor:pointer;min-height:44px;background:var(--fondo)}
+.chip:has(input:checked){border-color:var(--indigo);background:var(--indigo-cl);font-weight:700}
+.chip input{accent-color:var(--indigo)}
+.ok-msg{margin:0;font-weight:700;color:var(--verde)}
+.aliados{background:var(--verde-cl);border-radius:12px;padding:10px 14px}
+.lista-real{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.lista-real li{background:var(--papel);border:2px solid var(--borde);border-radius:14px;padding:10px 14px}
+.lista-real p{margin:2px 0}
+.lr-top{font-size:14px}
+
+/* ---------- familia ---------- */
+.familia{background:var(--papel);border:2px solid var(--borde);border-radius:var(--radio);padding:6px 18px 10px}
+.familia h3{font-size:17px}
+
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--tinta);color:#fff;font-weight:800;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:10000;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}

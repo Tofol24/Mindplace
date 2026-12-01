@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFF8EC">
+<meta name="description" content="El escudo de la ironía · APRENS (TEC · AIS). Para chicos y chicas de 9 a 12 años: entrenar respuestas tranquilas y con humor cuando los compañeros te pican, para que dejen de hacerlo.">
+<title>El escudo de la ironía · APRENS</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+<script src="../js/descarga-segura.js"></script>
+</head>
+<body>
+
+<header class="brandbar">
+  <span class="brand"><b>APRENS</b><span class="tec">TEC · AIS</span></span>
+  <span class="brand-2">El escudo de la ironía</span>
+</header>
+
+<main>
+
+  <!-- ═══════════ PORTADA ═══════════ -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <svg class="hero-shield" viewBox="0 0 120 140" aria-hidden="true" focusable="false">
+        <path d="M60 6 L110 24 V66 C110 100 88 122 60 134 C32 122 10 100 10 66 V24 Z" fill="#3B3FB6" stroke="#22256E" stroke-width="5"/>
+        <path d="M60 20 L96 33 V66 C96 92 80 109 60 119 C40 109 24 92 24 66 V33 Z" fill="#5B60E0"/>
+        <circle cx="47" cy="62" r="5" fill="#FFF8EC"/><circle cx="73" cy="62" r="5" fill="#FFF8EC"/>
+        <path d="M44 82 C52 92 70 92 78 80" fill="none" stroke="#FFC94A" stroke-width="6" stroke-linecap="round"/>
+        <path d="M70 57 l10 -5" stroke="#FFF8EC" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <p class="eyebrow">Entrenamiento de respuestas</p>
+        <h1>El escudo<br>de la <span class="acc">ironía</span></h1>
+        <p class="hero-tag">Cuando te pican, buscan una cosa: verte enfadado. Aquí entrenas a no dársela, con calma, con humor y con estilo.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="player" id="player" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ PESTAÑAS ═══════════ -->
+  <nav class="tabs wrap" role="tablist" aria-label="Secciones">
+    <button type="button" role="tab" id="tab-como" aria-controls="p-como" aria-selected="true">🛡️ Cómo funciona</button>
+    <button type="button" role="tab" id="tab-entrenar" aria-controls="p-entrenar" aria-selected="false" tabindex="-1">🎯 Entrenar</button>
+    <button type="button" role="tab" id="tab-frases" aria-controls="p-frases" aria-selected="false" tabindex="-1">💬 Mis frases</button>
+    <button type="button" role="tab" id="tab-real" aria-controls="p-real" aria-selected="false" tabindex="-1">📓 Lo usé de verdad</button>
+    <button type="button" role="tab" id="tab-familia" aria-controls="p-familia" aria-selected="false" tabindex="-1">👪 Familia</button>
+  </nav>
+
+  <!-- ═══════════ CÓMO FUNCIONA ═══════════ -->
+  <section class="panel wrap" id="p-como" role="tabpanel" aria-labelledby="tab-como">
+
+    <h2>¿Por qué te pican?</h2>
+    <p>Cuando alguien te pica (un ruido, una mentira para que le corrijas, un comentario), no lo hace por ti. Lo hace por <b>el público</b>. Funciona como un triángulo:</p>
+
+    <div class="triangulo">
+      <figure class="tri-col tri-mal">
+        <figcaption>Si te enfadas o corriges</figcaption>
+        <svg viewBox="0 0 220 180" role="img" aria-labelledby="triMalT">
+          <title id="triMalT">El que pica pica, tú te enfadas, el público se ríe de ti y el que pica gana puntos y lo repite.</title>
+          <g font-family="system-ui,sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+            <circle cx="110" cy="30" r="24" fill="#FFD9D2"/><text x="110" y="34" fill="#7A1F12">Pica</text>
+            <circle cx="40" cy="140" r="24" fill="#FFD9D2"/><text x="40" y="138" fill="#7A1F12">Tú</text><text x="40" y="152" fill="#7A1F12">😠</text>
+            <circle cx="180" cy="140" r="24" fill="#FFD9D2"/><text x="180" y="138" fill="#7A1F12">Público</text><text x="180" y="152" fill="#7A1F12">😂</text>
+          </g>
+          <g stroke="#C2412C" stroke-width="3" fill="none" stroke-linecap="round">
+            <path d="M92 48 L56 118"/><path d="M66 140 L154 140"/><path d="M168 118 L128 48"/>
+          </g>
+          <text x="110" y="100" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#7A1F12">gana puntos y lo repite</text>
+        </svg>
+      </figure>
+      <figure class="tri-col tri-bien">
+        <figcaption>Si respondes con calma e ironía</figcaption>
+        <svg viewBox="0 0 220 180" role="img" aria-labelledby="triBienT">
+          <title id="triBienT">Tú respondes tranquilo mirando al público, el público se ríe contigo y el que pica se queda solo.</title>
+          <g font-family="system-ui,sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+            <circle cx="110" cy="30" r="24" fill="#E3E4F0"/><text x="110" y="34" fill="#3A3C55">Pica</text>
+            <circle cx="40" cy="140" r="24" fill="#D3F2DE"/><text x="40" y="138" fill="#0F4F2A">Tú</text><text x="40" y="152" fill="#0F4F2A">😏</text>
+            <circle cx="180" cy="140" r="24" fill="#D3F2DE"/><text x="180" y="138" fill="#0F4F2A">Público</text><text x="180" y="152" fill="#0F4F2A">😄</text>
+          </g>
+          <path d="M66 140 L154 140" stroke="#1F8A4C" stroke-width="5" stroke-linecap="round"/>
+          <text x="110" y="128" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#0F4F2A">os reís juntos</text>
+          <text x="110" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#3A3C55">se queda solo</text>
+        </svg>
+      </figure>
+    </div>
+    <p class="nota">Sin enfado no hay espectáculo. Y sin espectáculo, picarte deja de ser divertido.</p>
+
+    <h2>Las 3 claves del escudo</h2>
+    <ol class="claves">
+      <li><span class="clave-n">1</span><div><b>Pausa.</b> Una respiración. Hombros abajo, aire por la nariz y lo sueltas despacio. Primero te calmas tú; si no, la frase sale con rabia.</div></li>
+      <li><span class="clave-n">2</span><div><b>Frase corta e irónica.</b> Dices lo contrario de lo que piensas, tranquilo y con media sonrisa: «Uy, cómo me encanta este ruido», «Ah, yo también te quiero», «Eres el rey del humor».</div></li>
+      <li><span class="clave-n">3</span><div><b>Mirada al grupo.</b> No le miras a él a los ojos: miras a los demás, como diciendo «vaya cosa, ¿eh?». Así ellos se ríen contigo y él se queda solo. Y vuelves a lo tuyo.</div></li>
+    </ol>
+
+    <h2>Ironía con estilo, no ironía que hiere</h2>
+    <div class="dos">
+      <div class="caja caja-ok"><b>✅ Con estilo</b><p>Corta, tranquila, un poco absurda. Hace gracia a todos y no insulta. Ejemplo: «Qué canción tan bonita, ¿la has compuesto tú?».</p></div>
+      <div class="caja caja-no"><b>❌ Que hiere</b><p>Se burla de cómo es el otro (su cara, su cuerpo, su familia) o lleva rabia dentro. Entonces el que ataca pasas a ser tú, y la cosa sube.</p></div>
+    </div>
+
+    <h2>El semáforo</h2>
+    <ul class="semaforo">
+      <li class="sem-verde"><span class="luz" aria-hidden="true"></span><div><b>Verde: te pican.</b> Ruidos, mentiras para que corrijas, motes, risitas. Escudo de ironía.</div></li>
+      <li class="sem-amarillo"><span class="luz" aria-hidden="true"></span><div><b>Amarillo: tocan tus cosas o insisten mucho.</b> Primero calma y frase; si no para, te alejas o lo dices a un adulto.</div></li>
+      <li class="sem-rojo"><span class="luz" aria-hidden="true"></span><div><b>Rojo: no es una broma.</b> Te empujan, te pegan, te amenazan o pasa cada día. La ironía no sirve: se lo cuentas a un adulto. Eso no es chivarse, es pedir ayuda.</div></li>
+    </ul>
+
+    <p class="cta-wrap"><button type="button" class="cta" data-ir="entrenar">Empezar a entrenar 🎯</button></p>
+  </section>
+
+  <!-- ═══════════ ENTRENAR ═══════════ -->
+  <section class="panel wrap" id="p-entrenar" role="tabpanel" aria-labelledby="tab-entrenar" hidden>
+    <div id="lista">
+      <h2>Elige una situación</h2>
+      <p class="sub">Cada situación tiene varias respuestas. Verás hacia dónde va cada una. Puedes probar todas las que quieras.</p>
+      <p class="cta-wrap"><button type="button" class="cta cta-sec" id="btnAzar">🎲 Una al azar</button></p>
+      <div id="listaEscenas"></div>
+    </div>
+    <div id="escena" hidden></div>
+  </section>
+
+  <!-- ═══════════ MIS FRASES ═══════════ -->
+  <section class="panel wrap" id="p-frases" role="tabpanel" aria-labelledby="tab-frases" hidden>
+    <h2>Mi colección de frases</h2>
+    <p class="sub">Las frases que te gustan, para tenerlas a punto. Las que más te salgan con naturalidad son las mejores. Repásalas antes de ir al cole.</p>
+    <form id="formFrase" class="fila-form">
+      <label for="nuevaFrase" class="sr">Escribe tu propia frase</label>
+      <input id="nuevaFrase" maxlength="120" placeholder="Escribe tu propia frase…" autocomplete="off">
+      <button type="submit" class="btn">Guardar</button>
+    </form>
+    <div id="misFrases"></div>
+    <h3>Ideas para coger</h3>
+    <p class="sub">Toca la estrella ☆ para pasarlas a tu colección.</p>
+    <div id="ideasFrases"></div>
+  </section>
+
+  <!-- ═══════════ LO USÉ DE VERDAD ═══════════ -->
+  <section class="panel wrap" id="p-real" role="tabpanel" aria-labelledby="tab-real" hidden>
+    <h2>Lo usé de verdad</h2>
+    <p class="sub">Cuando uses tu escudo en el cole, apúntalo aquí. Aunque no salga perfecto: probarlo ya cuenta (y da más puntos que entrenar).</p>
+    <form id="formReal" class="form-real">
+      <label>¿Dónde pasó?
+        <select id="rLugar">
+          <option value="aula">En clase</option><option value="patio">En el patio</option>
+          <option value="amigos">Con amigos</option><option value="comedor">En el comedor</option><option value="otro">En otro sitio</option>
+        </select>
+      </label>
+      <label>¿Qué hicieron o dijeron?
+        <input id="rPica" maxlength="160" autocomplete="off" required>
+      </label>
+      <label>¿Qué contestaste tú?
+        <input id="rDije" maxlength="160" autocomplete="off" required>
+      </label>
+      <fieldset>
+        <legend>¿Hiciste la pausa antes?</legend>
+        <label class="chip"><input type="radio" name="rPausa" value="si" required> Sí</label>
+        <label class="chip"><input type="radio" name="rPausa" value="un_poco"> Un poco</label>
+        <label class="chip"><input type="radio" name="rPausa" value="no"> No</label>
+      </fieldset>
+      <fieldset>
+        <legend>¿A quién miraste?</legend>
+        <label class="chip"><input type="radio" name="rMirada" value="grupo" required> A los demás</label>
+        <label class="chip"><input type="radio" name="rMirada" value="ojos"> A él</label>
+        <label class="chip"><input type="radio" name="rMirada" value="suelo"> Al suelo</label>
+        <label class="chip"><input type="radio" name="rMirada" value="nose"> No me acuerdo</label>
+      </fieldset>
+      <fieldset>
+        <legend>¿Cómo acabó?</legend>
+        <label class="chip"><input type="radio" name="rFinal" value="apago" required> Se apagó 🟢</label>
+        <label class="chip"><input type="radio" name="rFinal" value="igual"> Más o menos igual 🟡</label>
+        <label class="chip"><input type="radio" name="rFinal" value="subio"> Subió 🔴</label>
+        <label class="chip"><input type="radio" name="rFinal" value="adulto"> Pedí ayuda a un adulto 🔵</label>
+      </fieldset>
+      <div class="rango"><label for="rAntes">¿Cuánto te picó por dentro?</label> <output id="oAntes" for="rAntes">5</output>/10
+        <input type="range" id="rAntes" min="0" max="10" value="5">
+      </div>
+      <div class="rango"><label for="rDespues">¿Y cómo te quedaste después? (0 = muy tranquilo, 10 = muy enfadado)</label> <output id="oDespues" for="rDespues">5</output>/10
+        <input type="range" id="rDespues" min="0" max="10" value="5">
+      </div>
+      <label>¿Alguien se rió contigo o te ayudó? (tus aliados)
+        <input id="rAliado" maxlength="80" autocomplete="off" placeholder="Opcional">
+      </label>
+      <button type="submit" class="cta">Guardar (+15 ⭐)</button>
+      <p class="ok-msg" id="realOk" role="status"></p>
+    </form>
+    <h3>Mis veces de verdad</h3>
+    <div id="listaReal"></div>
+  </section>
+
+  <!-- ═══════════ FAMILIA ═══════════ -->
+  <section class="panel wrap" id="p-familia" role="tabpanel" aria-labelledby="tab-familia" hidden>
+    <h2>Para la familia</h2>
+    <div class="familia">
+      <p>Esta herramienta sirve para que vuestro hijo pueda practicar, en un lugar tranquilo, situaciones que en el colegio vive con mucha activación, y así ir construyendo respuestas que luego le salgan con más naturalidad en el día a día.</p>
+      <p>La idea de fondo es sencilla. Muchas de las provocaciones entre iguales se mantienen porque la reacción del niño (enfadarse, corregir, explicar que es injusto) hace reír al grupo y da protagonismo al que provoca. Cuando la respuesta es tranquila, breve y con un punto de humor, y además dirige la mirada al resto del grupo y no al que provoca, el grupo tiende a reírse con él, el que provoca se queda sin público y la conducta pierde sentido.</p>
+      <p>Por eso entrenamos tres cosas: una pausa para bajar la activación antes de responder, una frase irónica amable (nunca hiriente) y la mirada hacia el grupo.</p>
+      <h3>Cómo podéis acompañar</h3>
+      <ul>
+        <li>Practicad alguna situación juntos, de vez en cuando, haciendo vosotros de compañero que provoca, con tono de juego.</li>
+        <li>Cuando os cuente algo del colegio, valorad el intento más que el resultado: «Hiciste la pausa, eso ya es mucho».</li>
+        <li>Conviene prestar atención a que la ironía no se convierta en una manera de herir; si notáis rabia en las frases, volved a la pausa.</li>
+        <li>Ayudadle a fijarse en quién se ríe con él o le ayuda. Esos son sus aliados, y es importante que también los vea.</li>
+      </ul>
+      <h3>Lo que esta herramienta no sustituye</h3>
+      <p>Si hay agresiones físicas, amenazas, exclusión sistemática o la situación se repite cada día, ya no hablamos de algo que el niño tenga que resolver solo con recursos propios. En ese caso es necesario comunicarlo al tutor o tutora y al centro, que tienen la responsabilidad de intervenir. En la app esto aparece como el «semáforo rojo».</p>
+      <p>Cualquier duda o cualquier cosa que observéis en casa, me la podéis comentar en consulta.</p>
+    </div>
+    <h3>Reiniciar</h3>
+    <p class="sub">Borra el progreso de esta herramienta en este dispositivo (puntos, frases y registros).</p>
+    <button type="button" class="btn btn-peligro" id="btnReset">Borrar progreso</button>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/aprens-core.js"></script>
+<script src="assets/js/escenas.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
