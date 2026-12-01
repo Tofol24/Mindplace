@@ -101,6 +101,10 @@ window.APRENS_TOOLS = [
     desc:"Para chicos y chicas de 9 a 12 años con miedo a salir solos: volver a salir con los amigos nivel a nivel. Mapa de niveles desbloqueables, superpoderes (balón, radar, comentarista, detective), predicción de la alarma y comprobación al volver, XP, cromos y tienda de premios pactados, con pautas para la familia. En castellano o catalán (selector ES/CA; enlace directo en catalán: #/tool/mision_barrio/ca).",
     migrada:true, iframe:"mision-barrio/index.html" },
 
+  { id:"escudo_ironia", emoji:"🛡️", nombre:"El escudo de la ironía",
+    desc:"Para chicos y chicas de 9 a 12 años a los que los compañeros pican (ruidos, mentiras para que corrijan, comentarios): 15 situaciones de clase, patio, amigos y comedor para entrenar la pausa, una frase irónica amable y la mirada al grupo, viendo hacia dónde deriva cada respuesta. Semáforo (rojo = adulto), colección de frases, registro de usos reales con aliados y pautas para la familia. En castellano o catalán (selector ES/CA; enlace directo en catalán: #/tool/escudo_ironia/ca).",
+    migrada:true, iframe:"escudo-ironia/index.html" },
+
   { id:"escalera_comidas", emoji:"🍽️", nombre:"La escalera de las comidas",
     desc:"Para peques y familias: probar alimentos nuevos poco a poco. Escalera visual de alimento × porción (de lo que menos cuesta en porción pequeña a la ración de siempre), trato claro con el postre u otro refuerzo, purpurina y copas al conseguirlo, pauta compasiva y firme para mamá o papá y registro para el psicólogo/a.",
     migrada:true, iframe:"tools-standalone/escalera-comidas.html" },
