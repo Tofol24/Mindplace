@@ -161,6 +161,25 @@
         if (k && rec[k] === undefined && !/^(l|d|c|id|date|fuente|texto|fecha|data)$/.test(k)) rec[k] = parseFloat(m[2].replace(",", "."));
       }
     });
+    if (toolId === "me_activo_yo") {
+      // Después: «Me exigí: N/10 · me exigió el contexto: M/10», atención y retos de partido.
+      var ex = txt.match(/me exig[íi]:\s*(\d+)\s*\/\s*10\s*·\s*me exigi[óo] el contexto:\s*(\d+)/i);
+      if (/resumen de 7 d[íi]as/i.test(txt)) rec.modulo = "resumen";
+      else if (ex) {
+        rec.modulo = "despues"; rec.exigencia_propia = +ex[1]; rec.demanda = +ex[2];
+        var cx = txt.match(/conectado:\s*(\d+)/i); if (cx) rec.conexion = +cx[1];
+        var df = txt.match(/disfrute:\s*(\d+)/i); if (df) rec.disfrute = +df[1];
+        var at = txt.match(/atenci[óo]n:\s*(en la tarea|a ratos|fuera)/i);
+        if (at) rec.atencion = /tarea/i.test(at[1]) ? "tarea" : /ratos/i.test(at[1]) ? "mezcla" : "fuera";
+        var rl = txt.match(/retos de partido:\s*(.+)/i);
+        if (rl) {
+          var tot = 0, ok = 0, int = 0, reR = /(\d+)\s*\/\s*(\d+)/g, mm;
+          while ((mm = reR.exec(rl[1]))) { tot++; int += +mm[1]; if (+mm[1] >= +mm[2]) ok++; }
+          if (tot) { rec.retos_total = tot; rec.retos_cumplidos = ok; rec.retos_intentos = int; }
+        }
+      } else rec.modulo = "antes";
+      if (/partido con el b/i.test(txt)) rec.tipo = "Partido con el B";
+    }
     if (toolId === "bajar_alerta") {
       var aa = txt.match(/alerta antes:\s*(\d+(?:[.,]\d+)?)/i); if (aa) rec.antes = parseFloat(aa[1].replace(",", "."));
       var ad = txt.match(/alerta despu[ée]s:\s*(\d+(?:[.,]\d+)?)/i); if (ad) rec.despues = parseFloat(ad[1].replace(",", "."));

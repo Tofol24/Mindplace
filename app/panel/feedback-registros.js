@@ -858,7 +858,14 @@
     },
     me_activo_yo: function (xs) {
       var ds = xs.filter(function (x) { return x.r && x.r.modulo === "despues"; });
-      if (!ds.length) return { es: "me gusta que {hayas preparado|haya preparado} los focos antes de entrenar: decidir qué hacer y a qué mirar es lo que permite activarse sin esperar a que el partido lo pida.", ca: "m'agrada que {hagis preparat|hagi preparat} els focus abans d'entrenar: decidir què fer i a què mirar és el que permet activar-se sense esperar que el partit ho demani.", temas: [] };
+      if (!ds.length) {
+        var u = ultimoDe(xs);
+        if (!u || u.modulo !== "antes") return null;
+        var partido = /partido/i.test(u.tipo || ""), nR = Array.isArray(u.retos_partido) ? u.retos_partido.length : 0;
+        var es0 = "me gusta que {hayas preparado|haya preparado} los focos antes " + (partido ? "del partido" : "de entrenar") + (nR ? " y que {elegieras|eligiera} " + nR + " " + (nR == 1 ? "reto" : "retos") + " para hacerte protagonista" : "") + ": decidir qué hacer y a qué mirar es lo que permite activarse sin esperar a que el partido lo pida.";
+        var ca0 = "m'agrada que {hagis preparat|hagi preparat} els focus abans " + (partido ? "del partit" : "d'entrenar") + (nR ? " i que {triassis|triàs} " + nR + " " + (nR == 1 ? "repte" : "reptes") + " per fer-te protagonista" : "") + ": decidir què fer i a què mirar és el que permet activar-se sense esperar que el partit ho demani.";
+        return { es: es0, ca: ca0, temas: [] };
+      }
       var r = ultimoDe(ds), p = num(r.exigencia_propia), q = num(r.demanda);
       if (p == null || q == null) return null;
       var es = "la exigencia propia ha sido de " + p + "/10 frente a una exigencia del contexto de " + q + "/10", ca = "l'exigència pròpia ha estat de " + p + "/10 davant una exigència del context de " + q + "/10";

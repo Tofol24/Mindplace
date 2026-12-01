@@ -226,7 +226,7 @@
    ============================================================ */
 
 var LS = "meactivoyo_db_v1";
-var DEF = { settings:{ nombre:"", palabra:"Conecto", dark:null, visto:false }, antes:[], despues:[] };
+var DEF = { settings:{ nombre:"", palabra:"Conecto", dark:null, visto:false, posicion:"" }, antes:[], despues:[] };
 var DB; /* se carga más abajo, cuando ya están definidos los contenidos (RETOS) que usa la normalización */
 function cargar(){
   try{ return normalizarDatos(JSON.parse(localStorage.getItem(LS))); }catch(e){ return clon(DEF); }
@@ -241,6 +241,7 @@ function normalizarDatos(d){
     b.settings.palabra = txt(d.settings.palabra).slice(0, 30) || DEF.settings.palabra;
     b.settings.dark = d.settings.dark === true ? true : d.settings.dark === false ? false : null;
     b.settings.visto = d.settings.visto === true;
+    b.settings.posicion = de(d.settings.posicion, POSICIONES.map(function(x){ return x.k; }));
   }
   return b;
 }
@@ -257,13 +258,13 @@ function base(r){
 function normAntes(r){
   var o = base(r); if(!o) return null;
   o.activacion = n10(r.activacion); o.meta = n10(r.meta); if(o.meta == null) return null;
-  o.focos = obj4(r.focos); o.estim = obj4(r.estim); o.lider = txt(r.lider); o.senal = txt(r.senal); o.ritual = r.ritual === true;
+  o.focos = obj4(r.focos); o.estim = obj4(r.estim); o.lider = txt(r.lider); o.senal = txt(r.senal); o.ritual = r.ritual === true; o.posicion = de(r.posicion, POSICIONES.map(function(x){ return x.k; }));
+  /* Se conservan todos (aunque cambie el catálogo) para no descuadrar los «hechos» del Después. */
   o.retos = (Array.isArray(r.retos) ? r.retos : []).slice(0, MAX_RETOS).map(function(x){
-    if(!x || typeof x !== "object") return null;
-    var k = retoDef(x.k) ? x.k : "propio", t = k === "propio" ? txt(x.t).slice(0, 80) : "", m = n10(x.meta);
-    if((k === "propio" && !t) || !m) return null;
-    return { k:k, t:t, meta:m };
-  }).filter(Boolean);
+    x = x && typeof x === "object" ? x : {};
+    var def = retoDef(x.k), m = n10(x.meta);
+    return { k: def ? x.k : "propio", t: txt(x.t).slice(0, 80) || (def ? def.l : "Reto"), meta: m && m > 0 ? m : 1 };
+  });
   return o;
 }
 function normDespues(r){
@@ -285,7 +286,7 @@ function clon(o){ return JSON.parse(JSON.stringify(o)); }
 function aprensAntes(rec){
   return { id:rec.id, date:rec.date, ts:rec.ts, param:"continuidad", modulo:"antes", tipo:tipoL(rec.tipo), exigencia_contexto_prevista:rec.pinta,
     activacion:rec.activacion, liston:rec.meta, focos:rec.focos, estimulos:rec.estim, gesto_equipo:rec.lider, senal:rec.senal, ritual:rec.ritual,
-    retos_partido: (rec.retos || []).map(function(r){ return { reto:retoL(r), objetivo:r.meta }; }) };
+    posicion:posL(rec.posicion), retos_partido: (rec.retos || []).map(function(r){ return { reto:retoL(r), objetivo:r.meta }; }) };
 }
 function aprensDespues(rec){
   var a = rec.antesId ? antesPorId(rec.antesId) : null, rt = a && a.retos ? a.retos : [], hh = rec.retosHechos || [];
@@ -377,6 +378,43 @@ var RETOS = [
   { k:"parado", e:"🚩", l:"Pedir lanzar una acción a balón parado", m:1, x:"Un córner, una falta o un saque: ofrecerme para hacerlo." },
   { k:"animar", e:"🤝", l:"Ser el primero en animar después de un gol en contra", m:1, x:"O después de un error de un compañero: dar la cara por el equipo." }
 ];
+/* Retos propios de cada posición: la misma idea (aparecer por decisión propia) con las
+   acciones que hacen protagonista a cada puesto. Se añaden al catálogo general. */
+RETOS = RETOS.concat([
+  { k:"salir_aereo", e:"🧤", l:"Salir a por un balón aéreo o un centro", m:2, x:"Decidir y salir: blocar o despejar, sin quedarme en la línea." },
+  { k:"jugar_pie", e:"🦶", l:"Jugar con el pie para iniciar el juego", m:3, x:"Ofrecerme a los centrales y dar el pase con intención." },
+  { k:"saque_rapido", e:"🚀", l:"Saque rápido para empezar un ataque", m:2, x:"Después de blocar, buscar enseguida al compañero libre." },
+  { k:"achicar", e:"🛑", l:"Salir a cerrar un mano a mano", m:1, x:"Achicar el espacio con decisión, sin esperar a que me chuten." },
+  { k:"salir_conduciendo", e:"🏃", l:"Salir conduciendo desde atrás", m:2, x:"Si tengo espacio, conducir hasta que salte un rival y entonces soltar." },
+  { k:"anticipar", e:"👟", l:"Anticiparme a mi delantero", m:3, x:"Ganar la posición y el balón antes de que reciba." },
+  { k:"aereo", e:"🦒", l:"Ir a por todos los balones aéreos", m:3, x:"Atacar el balón en el punto más alto, salga o no." },
+  { k:"cambio", e:"↔️", l:"Cambio de orientación con intención", m:2, x:"Un pase largo de banda a banda para sacar al equipo de la presión." },
+  { k:"atacar_abp", e:"⚽", l:"Atacar el área en un córner o falta a favor", m:1, x:"Ir con decisión a rematar, no quedarme mirando." },
+  { k:"doblar", e:"🔁", l:"Subir o doblar por banda en ataque", m:3, x:"Pasar por fuera del extremo cuando el equipo tiene el balón." },
+  { k:"centro", e:"🎯", l:"Centrar o dar el pase atrás desde la línea de fondo", m:2, x:"Llegar a línea de fondo y poner el balón con intención." },
+  { k:"por_dentro", e:"↘️", l:"Meterme por dentro para dar una línea de pase", m:2, x:"Cuando el extremo abre, ocupar el carril interior." },
+  { k:"girar", e:"🔄", l:"Recibir y girarme hacia delante", m:3, x:"Mirar antes de recibir y girar en vez de devolverla atrás." },
+  { k:"ofrecerme", e:"🙋", l:"Ofrecerme a los centrales en la salida", m:4, x:"Bajar a recibir entre rivales para que el equipo pueda salir jugando." },
+  { k:"entre_lineas", e:"🧩", l:"Recibir entre líneas", m:3, x:"Colocarme a la espalda de los medios rivales y pedirla." },
+  { k:"llegar", e:"📍", l:"Llegar desde segunda línea al área", m:2, x:"Cuando el balón va a banda, correr hacia el área." },
+  { k:"diagonal", e:"↗️", l:"Diagonal hacia dentro para chutar", m:1, x:"Desde la banda, conducir hacia el centro y buscar el tiro." },
+  { k:"espalda", e:"💨", l:"Desmarque a la espalda de la defensa", m:3, x:"Atacar el espacio detrás de los defensas cuando un compañero puede pasar." },
+  { k:"segundo_palo", e:"🥅", l:"Atacar el segundo palo en los centros", m:2, x:"Cuando el centro viene del otro lado, llegar al segundo palo." },
+  { k:"presion", e:"🔥", l:"Presionar la salida del rival", m:3, x:"Saltar al defensa o al portero cuando recibe, el primero del equipo." },
+  { k:"fijar", e:"🧱", l:"Jugar de espaldas y descargar a un compañero", m:3, x:"Aguantar el balón protegido y soltarlo al que llega de cara." },
+  { k:"primer_palo", e:"⚡", l:"Atacar el primer palo en los centros", m:2, x:"Adelantarme al defensa para rematar primero." }
+]);
+var POSICIONES = [
+  { k:"portero", e:"🧤", l:"Portero", r:["salir_aereo","jugar_pie","saque_rapido","achicar","voz","animar"] },
+  { k:"central", e:"🧱", l:"Central", r:["salir_conduciendo","anticipar","aereo","romper","cambio","atacar_abp","voz"] },
+  { k:"lateral", e:"🏃", l:"Lateral", r:["doblar","centro","por_dentro","conducir","recuperar","pedir"] },
+  { k:"pivote", e:"🧭", l:"Mediocentro", r:["girar","ofrecerme","romper","cambio","recuperar","voz","tiro"] },
+  { k:"interior", e:"🧩", l:"Interior o mediapunta", r:["entre_lineas","llegar","ultimo","tiro","encarar","romper"] },
+  { k:"extremo", e:"⚡", l:"Extremo", r:["encarar","centro","diagonal","espalda","segundo_palo","presion","tiro"] },
+  { k:"delantero", e:"🥅", l:"Delantero", r:["tiro","espalda","primer_palo","fijar","presion","area","parado"] }
+];
+function posDef(k){ for(var i=0;i<POSICIONES.length;i++) if(POSICIONES[i].k === k) return POSICIONES[i]; return null; }
+function posL(k){ var d = posDef(k); return d ? d.l : ""; }
 var MAX_RETOS = 3;
 function retoDef(k){ for(var i=0;i<RETOS.length;i++) if(RETOS[i].k === k) return RETOS[i]; return null; }
 function retoL(r){ var d = retoDef(r.k); return d ? d.l : r.t; }
@@ -462,7 +500,7 @@ function pintaL(k){ for(var i=0;i<PINTA.length;i++) if(PINTA[i].k === k) return 
 function contexto(r){ return tipoL(r.tipo) + (r.pinta ? " · " + pintaL(r.pinta) : ""); }
 
 /* ---------- estado de los borradores ---------- */
-function nuevoAntes(){ return { tipo:"", pinta:"", activacion:null, meta:null, focos:{ tec:"", tac:"", fis:"", act:"" }, estim:{ tec:"", tac:"", fis:"", act:"" }, lider:"", senal:"", ritual:false, retos:[], retoTxt:"" }; }
+function nuevoAntes(){ return { tipo:"", pinta:"", activacion:null, meta:null, focos:{ tec:"", tac:"", fis:"", act:"" }, estim:{ tec:"", tac:"", fis:"", act:"" }, lider:"", senal:"", ritual:false, retos:[], retoTxt:"", posicion:(DB && DB.settings.posicion) || "", verOtros:false }; }
 function nuevoDespues(){
   var pend = antesPendientes();
   var a = pend[0] || null;
@@ -608,15 +646,33 @@ function stepper(act, idx, val, etiqueta){
     + '<output>'+val+'</output>'
     + '<button type="button" data-act="'+act+'" data-v="'+idx+'" data-d="1" aria-label="Uno más">+</button></div>';
 }
+function retoFila(r, i){
+  var A = S.A, on = i >= 0;
+  return '<div class="reto'+(on ? " on" : "")+'"><div class="rt"><b><span aria-hidden="true">'+r.e+'</span> '+esc(r.l)+'</b><span>'+esc(r.x)+'</span></div>'
+    + (on ? stepper("retoMeta", i, A.retos[i].meta, "Objetivo: "+r.l) : "")
+    + '<button type="button" class="tog" data-act="retoTog" data-v="'+r.k+'" aria-label="Elegir el reto: '+esc(r.l)+'"'+pressed(on)+'>'+(on ? "Elegido" : "Elegir")+'</button></div>';
+}
 function retosAntesHTML(){
-  var A = S.A, h = "";
+  var A = S.A, h = "", pos = posDef(A.posicion);
   function sel(k){ for(var i=0;i<A.retos.length;i++) if(A.retos[i].k === k) return i; return -1; }
-  RETOS.forEach(function(r){
-    var i = sel(r.k), on = i >= 0;
-    h += '<div class="reto'+(on ? " on" : "")+'"><div class="rt"><b><span aria-hidden="true">'+r.e+'</span> '+esc(r.l)+'</b><span>'+esc(r.x)+'</span></div>'
-      + (on ? stepper("retoMeta", i, A.retos[i].meta, "Objetivo: "+r.l) : "")
-      + '<button type="button" class="tog" data-act="retoTog" data-v="'+r.k+'" aria-label="Elegir el reto: '+esc(r.l)+'"'+pressed(on)+'>'+(on ? "Elegido" : "Elegir")+'</button></div>';
-  });
+  h += '<span class="lbl" id="lPos">¿En qué posición juegas hoy?</span><div class="chips" role="group" aria-labelledby="lPos">' + POSICIONES.map(function(x){
+    return '<button type="button" class="chip" data-act="posicion" data-v="'+x.k+'"'+pressed(pos && pos.k === x.k)+'><span aria-hidden="true">'+x.e+'</span> '+esc(x.l)+'</button>';
+  }).join("") + '</div>';
+  var propios = pos ? pos.r.map(retoDef).filter(Boolean) : [];
+  var generales = RETOS.slice(0, 11).filter(function(r){ return propios.indexOf(r) < 0; });
+  if(pos){
+    h += '<span class="hint" style="margin-top:12px">Retos para hacerte protagonista como <b>'+esc(pos.l.toLowerCase())+'</b>:</span>';
+    propios.forEach(function(r){ h += retoFila(r, sel(r.k)); });
+    var otros = RETOS.filter(function(r){ return propios.indexOf(r) < 0; });
+    var abierto = A.verOtros || otros.some(function(r){ return sel(r.k) >= 0; });
+    h += '<details id="verOtros" style="margin-top:10px"'+(abierto ? " open" : "")+'><summary class="lbl" style="cursor:pointer;min-height:44px;display:flex;align-items:center">Ver otros retos</summary>';
+    otros.forEach(function(r){ h += retoFila(r, sel(r.k)); });
+    h += '</details>';
+  } else {
+    h += '<span class="hint" style="margin-top:12px">Elige tu posición para ver los retos de tu puesto. Mientras, estos sirven para cualquiera:</span>';
+    generales.forEach(function(r){ h += retoFila(r, sel(r.k)); });
+    A.retos.forEach(function(x, i){ if(RETOS.slice(11).indexOf(retoDef(x.k)) >= 0) h += retoFila(retoDef(x.k), i); });
+  }
   A.retos.forEach(function(r, i){
     if(retoDef(r.k)) return;
     h += '<div class="reto on"><div class="rt"><b>✍️ '+esc(r.t)+'</b><span>Reto propio</span></div>' + stepper("retoMeta", i, r.meta, "Objetivo: "+r.t)
@@ -630,7 +686,7 @@ function retosAntesHTML(){
 }
 
 function vPlan(a){
-  var h = '<h1>Mi plan de hoy</h1><p class="lead">'+esc(contexto(a))+' · '+fechaCorta(a.date)+'. Si quieres, hazle una captura y míralo justo antes de salir.</p>';
+  var h = '<h1>Mi plan de hoy</h1><p class="lead">'+esc(contexto(a))+(a.posicion ? ' · '+esc(posL(a.posicion)) : "")+' · '+fechaCorta(a.date)+'. Si quieres, hazle una captura y míralo justo antes de salir.</p>';
   var li = AREAS.filter(function(x){ return a.focos[x.k]; }).map(function(x){ var m = estimDe(a, x.k); return '<li><b>'+x.l+':</b> '+esc(a.focos[x.k])+(m ? '<br><span class="hint" style="margin:2px 0 0">👁 Miro: '+esc(m)+'</span>' : "")+'</li>'; }).join("");
   h += '<section class="card acento"><p class="frase">Mi listón: '+a.meta+' sobre 10, pase lo que pase fuera.</p><ul class="plan">'+li
     + (a.retos && a.retos.length ? '<li><b>Mis retos de partido:</b> '+a.retos.map(function(r){ return esc(retoL(r))+' ('+r.meta+')'; }).join(" · ")+'</li>' : "")
@@ -836,6 +892,8 @@ function vAjustes(){
     '<label class="lbl" for="aj_nom">Tu nombre o como quieres que te llame</label><input type="text" id="aj_nom" data-cfg="nombre" value="'+esc(s.nombre)+'" autocomplete="off">'
     + '<label class="lbl" for="aj_pal" style="margin-top:12px">Tu palabra para conectar</label><input type="text" id="aj_pal" data-cfg="palabra" value="'+esc(s.palabra)+'" autocomplete="off" maxlength="30">'
     + '<span class="hint" style="margin-top:6px">Una palabra corta que te encienda: «Conecto», «Ahora», «Vamos»…</span>');
+  h += card(0, "Mi posición", "Para proponerte los retos de partido de tu puesto. También la puedes cambiar en el Antes.",
+    '<div class="chips" role="group" aria-label="Mi posición">' + POSICIONES.map(function(x){ return '<button type="button" class="chip" data-act="posicionAj" data-v="'+x.k+'"'+pressed(s.posicion === x.k)+'><span aria-hidden="true">'+x.e+'</span> '+esc(x.l)+'</button>'; }).join("") + '</div>');
   h += card(0, "Aspecto", "", '<button class="btn bs" type="button" data-act="tema">'+(esOscuro() ? "☀️ Modo claro" : "🌙 Modo oscuro")+'</button>');
   h += card(0, "Tus datos", "Todo se guarda solo en este dispositivo. Haz una copia de vez en cuando por si cambias de móvil.",
     '<div class="brow"><button class="btn bs" type="button" data-act="exportar">Descargar copia</button>'
@@ -858,7 +916,10 @@ function render(foco){
   }).join("");
   if(foco){
     window.scrollTo(0, y);
-    var el = foco === "#app" ? $app : $app.querySelector(foco); if(el) el.focus({ preventScroll:true });
+    var el = foco === "#app" ? $app : $app.querySelector(foco);
+    if(el && el !== $app && !el.getClientRects().length) el = el.closest("details") ? el.closest("details").querySelector("summary") : null;
+    if(!el) el = $app;
+    el.focus({ preventScroll:true });
   }
 }
 function go(v){
@@ -889,6 +950,13 @@ document.addEventListener("click", function(e){
       var arr = (getP(p) || []).slice(), i = arr.indexOf(v);
       if(i >= 0) arr.splice(i, 1); else arr.push(v);
       setP(p, arr); render(selector(b)); break;
+    case "posicion":
+      S.A.posicion = S.A.posicion === v ? "" : v;
+      render(selector(b)); if(S.A.posicion) anunciar("Retos para " + posL(v)); break;
+    case "posicionAj":
+      DB.settings.posicion = DB.settings.posicion === v ? "" : v; guardar();
+      if(!S.A.tipo) S.A.posicion = DB.settings.posicion;
+      render(selector(b)); anunciar(DB.settings.posicion ? "Posición: " + posL(v) : "Sin posición"); break;
     case "retoTog":
       var ix = -1; S.A.retos.forEach(function(r, i){ if(r.k === v) ix = i; });
       if(ix >= 0) S.A.retos.splice(ix, 1);
@@ -966,6 +1034,7 @@ document.addEventListener("input", function(e){
     DB.settings[t.dataset.cfg] = t.value.slice(0, t.dataset.cfg === "palabra" ? 30 : 40); guardar();
   }
 });
+document.addEventListener("toggle", function(e){ if(e.target.id === "verOtros") S.A.verOtros = e.target.open; }, true);
 document.addEventListener("change", function(e){
   if(e.target.id === "aj_imp" && e.target.files[0]) importar(e.target.files[0], e.target);
 });
@@ -984,10 +1053,12 @@ function guardarAntes(){
     focos:{ tec:A.focos.tec.trim(), tac:A.focos.tac.trim(), fis:A.focos.fis.trim(), act:A.focos.act.trim() },
     estim:{ tec:A.focos.tec.trim() ? A.estim.tec.trim() : "", tac:A.focos.tac.trim() ? A.estim.tac.trim() : "", fis:A.focos.fis.trim() ? A.estim.fis.trim() : "", act:A.focos.act.trim() ? A.estim.act.trim() : "" },
     lider:String(A.lider||"").trim(), senal:A.senal, ritual:A.ritual,
-    retos: A.tipo === "P" ? A.retos.map(function(r){ return { k:r.k, t:r.t, meta:r.meta }; }) : []
+    posicion: A.tipo === "P" ? A.posicion : "",
+    retos: A.tipo === "P" ? A.retos.map(function(r){ return { k:r.k, t:retoL(r), meta:r.meta }; }) : []
   };
   DB.antes.push(rec);
   if(!guardar()) return msg("msgA", "No se ha podido guardar en este dispositivo.");
+  if(rec.posicion && rec.posicion !== DB.settings.posicion){ DB.settings.posicion = rec.posicion; guardar(); }
   aprensSave(aprensAntes(rec));
   S.hechoA = rec; S.A = nuevoAntes(); if(!S.D.tocado) S.D = nuevoDespues();
   render(); window.scrollTo(0, 0); anunciar("Plan guardado");
@@ -1018,7 +1089,7 @@ function textoDespues(d){
   if(!d) return "";
   var a = d.antesId ? antesPorId(d.antesId) : null, L = [];
   L.push("ME ACTIVO YO · " + (nom() ? nom() + " · " : "") + fechaCorta(d.date));
-  L.push(contexto(d));
+  L.push(contexto(d) + (a && a.posicion ? " · " + posL(a.posicion) : ""));
   if(a){
     L.push("Antes: activación " + (a.activacion == null ? "-" : a.activacion) + "/10 · listón " + a.meta + "/10" + (a.ritual ? " · ritual hecho" : ""));
     AREAS.forEach(function(x){ if(a.focos[x.k]){ var m = opcion(x, a.focos[x.k]) ? "" : estimDe(a, x.k); L.push("· " + x.l + ": " + a.focos[x.k] + (m ? " (miro: " + m + ")" : "") + " → " + cumplL(d.cumpl[x.k])); } });
