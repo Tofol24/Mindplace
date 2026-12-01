@@ -43,6 +43,7 @@
     [/evaluaci[óo]n de trauma|\bAP5[-\s]?\d(?:[-\s]?\d){6}/i, "evaluacion_trauma", "Evaluación de trauma"],
     [/exploradora valiente/i, "exploradora_valiente", "La exploradora valiente"],
     [/misi[óo]n barrio/i, "mision_barrio", "Misión Barrio"],
+    [/escudo de la iron[íi]a|escut de la ironia/i, "escudo_ironia", "El escudo de la ironía"],
     [/ritual diario/i, "ritual_calma", "Ritual diario · calma"],
     [/escalera de las comidas/i, "escalera_comidas", "La escalera de las comidas"],
     [/rinc[óo]n de calma/i, "rincon_calma", "Rincón de calma"],

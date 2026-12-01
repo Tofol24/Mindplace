@@ -41,10 +41,10 @@
         { emoji:"📗", nombre:"Guia per a clubs (català)", desc:"«Esport de base: salut i rendiment». La mateixa guia, en català.", url:"assets/pdf/guia-clubs-esport-aprens.pdf" },
         { emoji:"🤝", nombre:"Propuesta para clubes", desc:"Una página con lo que incluye, la cuota por temporada, el piloto gratuito y las ayudas.", url:"assets/pdf/proposta-clubs-aprens-es.pdf" }
       ] },
-    { emoji:"🎒", label:"Estar contigo y volver a salir", edad:"adol", desc:"Pensadas para tu edad: estar contigo cuando todo va rápido y volver a salir con tu gente, paso a paso.",
-      ids:["estoy_aqui_conmigo","mision_barrio"] },
+    { emoji:"🎒", label:"Estar contigo y volver a salir", edad:"adol", desc:"Pensadas para tu edad: estar contigo cuando todo va rápido, volver a salir con tu gente paso a paso y responder con calma cuando te pican.",
+      ids:["estoy_aqui_conmigo","mision_barrio","escudo_ironia"] },
     { emoji:"🧸", label:"Jugar, contar y probar", edad:"peques", desc:"Juegos, cuentos y escaleras para niñas y niños, para hacer con madre y padre.",
-      ids:["cuentos_nil","cuento_familia","exploradora_valiente","mision_barrio","escalera_comidas","rincon_calma"] },
+      ids:["cuentos_nil","cuento_familia","exploradora_valiente","mision_barrio","escudo_ironia","escalera_comidas","rincon_calma"] },
     { emoji:"🏡", label:"Acompañar desde casa", edad:"familias", desc:"Pautas para madres y padres: acompañar en casa la regulación de vuestros hijos e hijas, los tipos de familia y sus preguntas sobre quiénes son.",
       ids:["peques_desbordamiento","tiempo_limite","ritual_calma","cuento_familia","identidad_sin_prisa"] },
     { emoji:"📊", label:"Autoevaluación y seguimiento", desc:"Ver cómo evolucionas (L/D/C) y registrar tu semana.",
