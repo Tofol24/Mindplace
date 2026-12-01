@@ -464,7 +464,7 @@
     microaccion_valor: "Micro-acción con valor (0/1)",
     registro_texto: "Registro (texto)", autorregistro_hospital: "Autorregistro hospital",
     eines_setmana: "Eines de la setmana", dolor_cronico: "Dolor crónico",
-    llave_de_paso: "La llave de paso", recorrido_tec: "Mi recorrido", evaluacion_trauma: "Evaluación de trauma", entre_punto_y_punto: "Entre punto y punto", paso_a_paso: "Paso a paso, de vuelta a mí"
+    llave_de_paso: "La llave de paso", recorrido_tec: "Mi recorrido", evaluacion_trauma: "Evaluación de trauma", entre_punto_y_punto: "Entre punto y punto", me_activo_yo: "Me activo yo", paso_a_paso: "Paso a paso, de vuelta a mí"
   };
   var MONO_TOOLS = ["estado_mono", "donde_esta_mono", "donde_mono"];
   var POS_MAP = { conduce: "conduce", persigo: "delante", persecucion: "delante", sobrepensamiento: "delante",

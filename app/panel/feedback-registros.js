@@ -653,7 +653,7 @@
     cuerpo_en_alerta: "Quan el cos continua en alerta", microaccion_valor: "Microacció amb valor",
     registro_texto: "Registre", autorregistro_hospital: "Autorregistre de l'hospital",
     eines_setmana: "Eines de la setmana", dolor_cronico: "Dolor crònic",
-    llave_de_paso: "La clau de pas", recorrido_tec: "El meu recorregut", evaluacion_trauma: "Avaluació del trauma", entre_punto_y_punto: "Entre punt i punt", paso_a_paso: "Passa a passa, de tornada a mi"
+    llave_de_paso: "La clau de pas", recorrido_tec: "El meu recorregut", evaluacion_trauma: "Avaluació del trauma", entre_punto_y_punto: "Entre punt i punt", me_activo_yo: "M'activ jo", paso_a_paso: "Passa a passa, de tornada a mi"
   };
 
   /* Elige variante de forma estable: el mismo mensaje sale igual si lo regeneras,
@@ -855,6 +855,29 @@
       if (r.fugas) { es += " Los momentos en que más se escapa la atención son «" + textoCorto(r.fugas, 50) + "»: ahí es justamente donde la pausa entre punto y punto tiene más sentido."; ca += " Els moments en què més s'escapa l'atenció són «" + textoCorto(r.fugas, 50) + "»: just aquí és on la pausa entre punt i punt té més sentit."; }
       if (num(r.antes) != null && num(r.despues) != null && num(r.antes) > num(r.despues)) { es += " En imaginación, la tensión baja de " + coma(r.antes) + " a " + coma(r.despues) + " al {quedarte|quedarse} con la escena."; ca += " En imaginació, la tensió baixa de " + coma(r.antes) + " a " + coma(r.despues) + " en {quedar-te|quedar-se} amb l'escena."; }
       return es ? { es: es.trim(), ca: ca.trim(), temas: ["act"] } : null;
+    },
+    me_activo_yo: function (xs) {
+      var ds = xs.filter(function (x) { return x.r && x.r.modulo === "despues"; });
+      if (!ds.length) {
+        var u = ultimoDe(xs);
+        if (!u || u.modulo !== "antes") return null;
+        var partido = /partido/i.test(u.tipo || ""), nR = Array.isArray(u.retos_partido) ? u.retos_partido.length : 0;
+        var es0 = "me gusta que {hayas preparado|haya preparado} los focos antes " + (partido ? "del partido" : "de entrenar") + (nR ? " y que {elegieras|eligiera} " + nR + " " + (nR == 1 ? "reto" : "retos") + " para hacerte protagonista" : "") + ": decidir qué hacer y a qué mirar es lo que permite activarse sin esperar a que el partido lo pida.";
+        var ca0 = "m'agrada que {hagis preparat|hagi preparat} els focus abans " + (partido ? "del partit" : "d'entrenar") + (nR ? " i que {triassis|triàs} " + nR + " " + (nR == 1 ? "repte" : "reptes") + " per fer-te protagonista" : "") + ": decidir què fer i a què mirar és el que permet activar-se sense esperar que el partit ho demani.";
+        return { es: es0, ca: ca0, temas: [] };
+      }
+      var r = ultimoDe(ds), p = num(r.exigencia_propia), q = num(r.demanda);
+      if (p == null || q == null) return null;
+      var es = "la exigencia propia ha sido de " + p + "/10 frente a una exigencia del contexto de " + q + "/10", ca = "l'exigència pròpia ha estat de " + p + "/10 davant una exigència del context de " + q + "/10";
+      if (q <= 5 && p >= 7) { es += ": {te has activado|se ha activado} sin que el contexto lo pidiera, que es justo lo que entrenamos."; ca += ": {t'has activat|s'ha activat} sense que el context ho demanàs, que és just el que entrenam."; }
+      else { es += "."; ca += "."; }
+      if (r.atencion === "tarea") { es += " Además, la atención estuvo en la tarea, que es la base de todo lo demás."; ca += " A més, l'atenció va estar en la tasca, que és la base de tota la resta."; }
+      if (num(r.retos_total) > 0 && num(r.retos_cumplidos) != null) {
+        if (num(r.retos_cumplidos) > 0) { es += " En el partido {has cumplido|ha cumplido} " + r.retos_cumplidos + " de " + r.retos_total + " retos que {elegiste|eligió}: hacerse protagonista por decisión propia es justamente la autodeterminación que buscamos."; ca += " Al partit {has complert|ha complert} " + r.retos_cumplidos + " de " + r.retos_total + " reptes que {vares triar|va triar}: fer-se protagonista per decisió pròpia és justament l'autodeterminació que cercam."; }
+        else if (num(r.retos_intentos) > 0) { es += " En el partido {lo intentaste|lo intentó} " + r.retos_intentos + " " + (r.retos_intentos == 1 ? "vez" : "veces") + " en los retos que {elegiste|eligió}, aunque sin llegar al número: cada intento ya es una decisión de hacerse protagonista."; ca += " Al partit {ho vares intentar|ho va intentar} " + r.retos_intentos + " " + (r.retos_intentos == 1 ? "vegada" : "vegades") + " en els reptes que {vares triar|va triar}, encara que sense arribar al número: cada intent ja és una decisió de fer-se protagonista."; }
+        else { es += " Los retos de partido se quedaron sin intentar; vale la pena pensar juntos en qué momento del partido {podías|podía} buscarlos."; ca += " Els reptes de partit varen quedar sense intentar; val la pena pensar junts en quin moment del partit els {podies|podia} cercar."; }
+      }
+      return { es: es, ca: ca, temas: [] };
     },
     recorrido_tec: function (xs, prev) {
       var r = ultimoDe(xs); if (r.etapa == null && r.prog14 == null) return null;

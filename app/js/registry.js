@@ -125,6 +125,10 @@ window.APRENS_TOOLS = [
     desc:"Tenis de competición (adolescente): mapa atencional del juego (saque, resto, error no forzado, bucle, punto clave, cambio de lado, miradas de fuera, cansancio), autorregistro al salir de la pista con los tres parámetros TEC, exposición en imaginación para sostener la tensión y verse jugando bien con ella dentro, y escalera progresiva de mirada hacia adentro (AIS) hasta la pista con la raqueta.",
     migrada:true, iframe:"tools-standalone/entre_punto_y_punto_aprens.html" },
 
+  { id:"me_activo_yo", emoji:"🎯", nombre:"Me activo yo · fútbol",
+    desc:"Para jugadores jóvenes que solo se activan cuando el partido o el entreno les exige: un Antes de dos minutos (qué toca, mi listón, un foco técnico, táctico, físico y de actitud con su estímulo relevante, «a qué miro», un gesto con el equipo y un ritual de activación) y un Después (dónde estuvo mi atención, cuánto me exigí yo frente a lo que me exigió el contexto, conexión, disfrute y qué me llevo). Desde la pirámide del rendimiento (la base es la atención a la tarea): pasar de termómetro a termostato, compararse con uno mismo y liderar desde la humildad en cualquier equipo.",
+    migrada:true, iframe:"tools-standalone/me_activo_yo_aprens.html" },
+
   { id:"pares_tambien_juegan", emoji:"⚽", nombre:"Els pares també juguen · deporte base",
     desc:"Para familias, entrenadores y clubes de deporte base: prepararse antes del partido, una pausa breve cuando el partido nos activa y acompañar al jugador después. Incluye «la piña de las familias» y el espacio propio del club. En castellano y en catalán.",
     migrada:true, enlace:"esport-base/?lang=es" },

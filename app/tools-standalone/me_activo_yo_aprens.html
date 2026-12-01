@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2f6b45">
+<title>Me activo yo · APRENS</title>
+<style>
+  :root{
+    --bg:#f2f0e8; --card:#fffdf8; --tinta:#23271f; --suau:#5a6152; --linea:#dcd8cc;
+    --cesped:#2f6b45; --cesped-d:#1f4d31; --cesped-lt:#e1eee4; --sobre-cesped:#ffffff;
+    --fuego:#a94c19; --fuego-lt:#f8e5d8;
+    --azul:#2f5d86; --azul-lt:#e2ebf4;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color-scheme:light;
+  }
+  [data-theme="dark"]{
+    --bg:#141819; --card:#1e2426; --tinta:#eceee8; --suau:#b0b8ab; --linea:#343c3e;
+    --cesped:#77c493; --cesped-d:#a6dcb8; --cesped-lt:#22372a; --sobre-cesped:#0f2117;
+    --fuego:#f2a571; --fuego-lt:#3b2a1e;
+    --azul:#93bde4; --azul-lt:#1f2e3c;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);background:var(--bg);color:var(--tinta);line-height:1.5;min-height:100vh;
+    padding-bottom:calc(76px + env(safe-area-inset-bottom));overflow-x:hidden}
+  button,input,textarea{font:inherit;color:inherit}
+  :focus-visible{outline:3px solid var(--fuego);outline-offset:2px}
+
+  .top{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--cesped-d);color:#fff}
+  [data-theme="dark"] .top{background:#1b2d22}
+  .logo{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--cesped-d);font-weight:800;
+    display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+  [data-theme="dark"] .logo{color:#1f4d31}
+  .tt{font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.1}
+  .ts{font-size:11.5px;opacity:.9}
+  .sp{flex:1}
+  .iconbtn{background:rgba(255,255,255,.14);border:0;color:#fff;width:44px;height:44px;border-radius:50%;font-size:19px;cursor:pointer}
+
+  .wrap{max-width:680px;margin:0 auto;padding:16px}
+  h1{font-family:var(--serif);font-size:clamp(25px,6.5vw,34px);line-height:1.12;margin:6px 0 8px}
+  h2{font-family:var(--serif);font-size:20px;line-height:1.2;margin-bottom:6px}
+  .lead{color:var(--suau);font-size:15px;margin-bottom:14px}
+  .card{background:var(--card);border:1px solid var(--linea);border-radius:18px;padding:18px;margin-bottom:14px}
+  .card.acento{border-left:5px solid var(--cesped)}
+  .card.fuego{border-left:5px solid var(--fuego)}
+  .ctit{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;margin-bottom:4px}
+  .cnum{background:var(--cesped);color:var(--sobre-cesped);width:24px;height:24px;border-radius:50%;font-size:12.5px;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .hint{display:block;color:var(--suau);font-size:13.5px;margin:2px 0 10px}
+  .frase{font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.4;color:var(--cesped-d);
+    border-left:4px solid var(--fuego);padding:6px 0 6px 14px;margin:6px 0}
+  .nota{background:var(--fuego-lt);border-radius:12px;padding:11px 13px;font-size:14px;margin-top:10px}
+  .nota.verde{background:var(--cesped-lt)}
+  .nota.azul{background:var(--azul-lt)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:2px solid var(--linea);background:var(--card);border-radius:22px;padding:9px 13px;font-size:14px;
+    cursor:pointer;text-align:left;min-height:44px;line-height:1.25}
+  .chip[aria-pressed="true"]{border-color:var(--cesped);background:var(--cesped-lt);font-weight:600}
+  .chip[aria-pressed="true"]::before{content:"✓ "}
+  .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+  .seg .chip{text-align:center;border-radius:14px;padding:12px 8px}
+  .seg .chip .e{display:block;font-size:22px;margin-bottom:2px}
+  .seg .chip[aria-pressed="true"]::before{content:""}
+
+  .scale{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}
+  .scaleb{border:2px solid var(--linea);background:var(--card);border-radius:10px;min-height:44px;font-weight:700;
+    font-size:14px;cursor:pointer;padding:0}
+  .scaleb[aria-pressed="true"]{background:var(--cesped);border-color:var(--cesped);color:var(--sobre-cesped)}
+  .ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--suau);margin-top:4px}
+
+  .fld{margin-top:14px}
+  .fld:first-of-type{margin-top:8px}
+  .lbl{font-weight:600;font-size:14.5px;display:block;margin-bottom:6px}
+  .area{border-top:1px solid var(--linea);padding-top:12px;margin-top:12px}
+  .area:first-of-type{border-top:0;padding-top:0}
+  .area-t{font-weight:700;font-size:15px}
+  input[type=text],textarea{width:100%;border:2px solid var(--linea);background:var(--card);border-radius:12px;
+    padding:10px 12px;font-size:15px;margin-top:8px}
+  textarea{min-height:72px;resize:vertical}
+
+  .btn{border:0;border-radius:30px;padding:13px 22px;font-weight:700;font-size:15px;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;text-decoration:none}
+  .bp{background:var(--cesped);color:var(--sobre-cesped)}
+  .bf{background:var(--fuego);color:#fff}
+  [data-theme="dark"] .bf{color:#2a1608}
+  .bs{background:var(--card);border:2px solid var(--linea);color:var(--tinta)}
+  .bwa{background:#17783a;color:#fff}
+  .brow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .brow.col{flex-direction:column}
+  .brow.col .btn{width:100%}
+  .big{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;border-radius:18px;padding:16px 18px;width:100%}
+  .big .b1{font-size:17px}
+  .big .b2{font-weight:500;font-size:13.5px;opacity:.92}
+  .msg{min-height:1.4em;font-size:14px;color:var(--fuego);font-weight:600;margin-top:10px}
+
+  .plan li{margin:6px 0 6px 20px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .stat{background:var(--cesped-lt);border-radius:12px;padding:10px;text-align:center}
+  .stat b{display:block;font-family:var(--serif);font-size:24px;line-height:1.1}
+  .stat span{font-size:12px;color:var(--suau)}
+
+  .barras{margin-top:8px}
+  .barra{margin:10px 0}
+  .barra-l{display:flex;justify-content:space-between;font-size:14px;margin-bottom:3px}
+  .barra-f{height:14px;background:var(--linea);border-radius:8px;overflow:hidden}
+  .barra-f i{display:block;height:100%;background:var(--cesped);border-radius:8px}
+  .barra-f.fuego i{background:var(--fuego)}
+
+  .hist{list-style:none}
+  .hist li{border-top:1px solid var(--linea);padding:10px 0;display:flex;gap:10px;align-items:center}
+  .hist li:first-child{border-top:0}
+  .hist .hx{flex:1;font-size:14px}
+  .hist .hs{color:var(--suau);font-size:13px}
+  .del{background:none;border:0;color:var(--suau);font-size:13px;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 6px}
+
+  .elegir{width:100%;text-align:left;border:2px solid var(--linea);background:var(--card);border-radius:14px;padding:12px;margin-top:8px;cursor:pointer;font-size:14.5px}
+  .elegir[aria-pressed="true"]{border-color:var(--cesped);background:var(--cesped-lt)}
+
+  .nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--linea);display:flex;
+    justify-content:space-around;padding:4px 4px calc(4px + env(safe-area-inset-bottom));z-index:10}
+  .tab{background:none;border:0;flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11.5px;
+    color:var(--suau);padding:6px 2px;cursor:pointer;min-height:52px}
+  .tab .te{font-size:20px;line-height:1.1}
+  .tab[aria-current="page"]{color:var(--cesped-d);font-weight:700}
+
+  .ov{position:fixed;inset:0;background:rgba(15,30,20,.94);z-index:50;display:none;align-items:center;justify-content:center;padding:24px;color:#fff}
+  .ov.on{display:flex}
+  .ov-in{max-width:440px;width:100%;text-align:center}
+  .ov-paso{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+  .ov-t{font-family:var(--serif);font-size:27px;margin:8px 0}
+  .ov-x{font-size:17px;line-height:1.55;opacity:.95}
+  .ov-n{font-family:var(--serif);font-size:58px;margin:18px 0 6px;font-variant-numeric:tabular-nums}
+  .ov-bar{height:8px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden;margin-bottom:20px}
+  .ov-bar i{display:block;height:100%;width:0;background:#f2a571;transition:width 1s linear}
+  .ov .btn.bs{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+  .ov .btn.bp{background:#77c493;color:#0f2117}
+
+  .pyr{display:flex;flex-direction:column;align-items:center;margin:6px 0 4px}
+  .pyr-b{border:0;cursor:pointer;color:#fff;text-align:center;padding:8px 6px;margin-bottom:3px;border-radius:6px;line-height:1.15;min-height:44px}
+  .pyr-b .n{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.92}
+  .pyr-b .t{font-size:14px;font-weight:700}
+  .pyr-b[aria-expanded="true"]{outline:3px solid var(--tinta);outline-offset:1px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  @media(max-width:430px){.two{grid-template-columns:1fr}}
+  .col2{border-radius:12px;padding:11px 12px;font-size:14px}
+  .col2 h3{font-size:14px;margin-bottom:4px}
+  .col2 ul{margin-left:18px}
+  .col2.si{background:var(--cesped-lt)}
+  .col2.no{background:var(--fuego-lt)}
+  .reto{border:2px solid var(--linea);border-radius:14px;padding:10px 12px;margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .reto.on{border-color:var(--cesped);background:var(--cesped-lt)}
+  .reto .rt{flex:1 1 200px;min-width:0}
+  .reto .rt b{display:block;font-size:14.5px}
+  .reto .rt span{font-size:13px;color:var(--suau)}
+  .reto .tog{border:2px solid var(--cesped);background:var(--card);color:var(--cesped-d);border-radius:20px;padding:8px 12px;font-weight:700;font-size:13.5px;cursor:pointer;min-height:44px}
+  .reto.on .tog{background:var(--cesped);color:var(--sobre-cesped)}
+  .step{display:flex;align-items:center;gap:6px;font-size:14px}
+  .step button{width:44px;height:44px;border-radius:50%;border:2px solid var(--linea);background:var(--card);font-size:20px;font-weight:700;cursor:pointer}
+  .step output{min-width:2ch;text-align:center;font-family:var(--serif);font-size:22px;font-weight:700}
+  .ok{color:var(--cesped-d);font-weight:700}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  footer{text-align:center;color:var(--suau);font-size:12.5px;margin:22px 0 6px}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  @media(max-width:380px){.scaleb{font-size:12.5px;border-radius:8px}.scale{gap:3px}}
+</style>
+<script src="../js/descarga-segura.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="logo" aria-hidden="true">ap</div>
+  <div><div class="tt">Me activo yo</div><div class="ts">APRENS · Fútbol · antes y después</div></div>
+  <span class="sp"></span>
+  <button class="iconbtn" type="button" data-act="go" data-v="ajustes" aria-label="Ajustes y datos">⚙️</button>
+</header>
+
+<main class="wrap" id="app" tabindex="-1"></main>
+<div class="sr" aria-live="polite" id="vivo"></div>
+
+<nav class="nav" id="nav" aria-label="Secciones"></nav>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT">
+  <div class="ov-in">
+    <div class="ov-paso" id="ovP"></div>
+    <div class="ov-t" id="ovT"></div>
+    <p class="ov-x" id="ovX"></p>
+    <div class="ov-n" id="ovN" aria-hidden="true"></div>
+    <div class="ov-bar" aria-hidden="true"><i id="ovB"></i></div>
+    <div class="brow" style="justify-content:center">
+      <button class="btn bs" type="button" id="ovSalir">Salir</button>
+      <button class="btn bp" type="button" id="ovSig">Siguiente</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/aprens-core.js"></script>
+<script>
+"use strict";
+/* ============================================================
+   ME ACTIVO YO · APRENS
+   ------------------------------------------------------------
+   Para jugadores jóvenes de fútbol cuya activación depende de la
+   demanda externa (rinden ante el reto y se quedan en lo suficiente
+   cuando el contexto es fácil). Objetivo: pasar de «termómetro»
+   (me activa lo de fuera) a «termostato» (me activo yo).
+
+   · ANTES del entreno o partido: qué toca y cómo de exigente pinta,
+     activación actual, listón propio (0-10), un foco técnico, táctico,
+     físico y actitudinal con su estímulo relevante («a qué miro»), un gesto de liderazgo humilde con el equipo
+     y una señal + ritual breve de activación (cuerpo, respiración
+     activadora, palabra clave).
+   · DESPUÉS: cumplimiento de cada foco, exigencia propia frente a
+     demanda del contexto, conexión, disfrute, momentos de
+     desconexión y cómo volvió, gesto con el equipo y aprendizaje.
+     Lectura breve (termostato / termómetro) y comparación consigo.
+   · PIRÁMIDE del rendimiento (base: atención a la tarea → control →
+     reto propio → regulación → motivación → constancia → confianza →
+     rendimiento), la misma filosofía que «Pedalea desde dentro».
+   · EVOLUCIÓN: exigencia propia por contexto (A, B, partido fácil,
+     partido exigente) para ver si se acorta la distancia.
+
+   Todo local (localStorage) + aprens_db compartido. Sin terceros.
+   ============================================================ */
+
+var LS = "meactivoyo_db_v1";
+var DEF = { settings:{ nombre:"", palabra:"Conecto", dark:null, visto:false, posicion:"" }, antes:[], despues:[] };
+var DB; /* se carga más abajo, cuando ya están definidos los contenidos (RETOS) que usa la normalización */
+function cargar(){
+  try{ return normalizarDatos(JSON.parse(localStorage.getItem(LS))); }catch(e){ return clon(DEF); }
+}
+function normalizarDatos(d){
+  if(!d || typeof d !== "object") return clon(DEF);
+  var b = clon(DEF);
+  b.antes = (Array.isArray(d.antes) ? d.antes : []).map(normAntes).filter(Boolean);
+  b.despues = (Array.isArray(d.despues) ? d.despues : []).map(normDespues).filter(Boolean);
+  if(d.settings && typeof d.settings === "object"){
+    b.settings.nombre = txt(d.settings.nombre).slice(0, 40);
+    b.settings.palabra = txt(d.settings.palabra).slice(0, 30) || DEF.settings.palabra;
+    b.settings.dark = d.settings.dark === true ? true : d.settings.dark === false ? false : null;
+    b.settings.visto = d.settings.visto === true;
+    b.settings.posicion = de(d.settings.posicion, POSICIONES.map(function(x){ return x.k; }));
+  }
+  return b;
+}
+/* Normalización de registros (también los de una copia importada): solo tipos y valores esperados. */
+function txt(v){ return typeof v === "string" ? v.slice(0, 400) : ""; }
+function n10(v){ v = typeof v === "number" ? v : NaN; return isFinite(v) && v >= 0 && v <= 10 ? Math.round(v) : null; }
+function de(v, lista){ return lista.indexOf(v) >= 0 ? v : ""; }
+function obj4(o){ o = o && typeof o === "object" ? o : {}; return { tec:txt(o.tec), tac:txt(o.tac), fis:txt(o.fis), act:txt(o.act) }; }
+function arrTxt(a){ return Array.isArray(a) ? a.filter(function(x){ return typeof x === "string"; }).map(txt) : []; }
+function base(r){
+  if(!r || typeof r !== "object" || typeof r.id !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(r.date) || ["A","B","P"].indexOf(r.tipo) < 0) return null;
+  return { id:r.id.slice(0, 40), ts:typeof r.ts === "number" ? r.ts : 0, date:r.date, tipo:r.tipo, pinta:de(r.pinta, ["facil","igualado","exigente"]) };
+}
+function normAntes(r){
+  var o = base(r); if(!o) return null;
+  o.activacion = n10(r.activacion); o.meta = n10(r.meta); if(o.meta == null) return null;
+  o.focos = obj4(r.focos); o.estim = obj4(r.estim); o.lider = txt(r.lider); o.senal = txt(r.senal); o.ritual = r.ritual === true; o.posicion = de(r.posicion, POSICIONES.map(function(x){ return x.k; }));
+  /* Se conservan todos (aunque cambie el catálogo) para no descuadrar los «hechos» del Después. */
+  o.retos = (Array.isArray(r.retos) ? r.retos : []).slice(0, MAX_RETOS).map(function(x){
+    x = x && typeof x === "object" ? x : {};
+    var def = retoDef(x.k), m = n10(x.meta);
+    return { k: def ? x.k : "propio", t: txt(x.t).slice(0, 80) || (def ? def.l : "Reto"), meta: m && m > 0 ? m : 1 };
+  });
+  return o;
+}
+function normDespues(r){
+  var o = base(r); if(!o) return null;
+  o.antesId = txt(r.antesId).slice(0, 40);
+  var c = obj4(r.cumpl); ["tec","tac","fis","act"].forEach(function(k){ c[k] = de(c[k], ["si","rato","no"]); }); o.cumpl = c;
+  o.atencion = de(r.atencion, ["tarea","mezcla","fuera"]);
+  o.exig = n10(r.exig); o.demanda = n10(r.demanda); o.conexion = n10(r.conexion); o.disfrute = n10(r.disfrute); o.liston = n10(r.liston);
+  if(o.exig == null || o.demanda == null || o.conexion == null) return null;
+  o.retosHechos = (Array.isArray(r.retosHechos) ? r.retosHechos : []).slice(0, MAX_RETOS).map(function(x){ return typeof x === "number" && isFinite(x) && x >= 0 ? Math.min(30, Math.round(x)) : 0; });
+  o.desconex = arrTxt(r.desconex); o.vuelta = arrTxt(r.vuelta); o.lider = de(r.lider, ["si","rato","no"]);
+  o.liderTxt = txt(r.liderTxt); o.bien = txt(r.bien); o.proxima = txt(r.proxima);
+  return o;
+}
+function guardar(){ try{ localStorage.setItem(LS, JSON.stringify(DB)); return true; }catch(e){ return false; } }
+function clon(o){ return JSON.parse(JSON.stringify(o)); }
+
+/* Registros para el aprens_db compartido (panel del psicólogo). */
+function aprensAntes(rec){
+  return { id:rec.id, date:rec.date, ts:rec.ts, param:"continuidad", modulo:"antes", tipo:tipoL(rec.tipo), exigencia_contexto_prevista:rec.pinta,
+    activacion:rec.activacion, liston:rec.meta, focos:rec.focos, estimulos:rec.estim, gesto_equipo:rec.lider, senal:rec.senal, ritual:rec.ritual,
+    posicion:posL(rec.posicion), retos_partido: (rec.retos || []).map(function(r){ return { reto:retoL(r), objetivo:r.meta }; }) };
+}
+function aprensDespues(rec){
+  var a = rec.antesId ? antesPorId(rec.antesId) : null, rt = a && a.retos ? a.retos : [], hh = rec.retosHechos || [];
+  return { id:rec.id, date:rec.date, ts:rec.ts, param:"continuidad", modulo:"despues", tipo:tipoL(rec.tipo), exigencia_contexto:rec.pinta,
+    liston:rec.liston, exigencia_propia:rec.exig, demanda:rec.demanda, conexion:rec.conexion, disfrute:rec.disfrute,
+    atencion:rec.atencion, focos_cumplidos:rec.cumpl,
+    retos_partido: rt.map(function(r, i){ return { reto:retoL(r), objetivo:r.meta, hechos:hh[i] || 0 }; }),
+    retos_cumplidos: rt.length ? rt.filter(function(r, i){ return (hh[i] || 0) >= r.meta; }).length : null,
+    retos_intentos: rt.length ? rt.reduce(function(t, r, i){ return t + (hh[i] || 0); }, 0) : null,
+    retos_total: rt.length, desconexion:rec.desconex, vuelta:rec.vuelta, gesto_equipo:rec.lider, hice_bien:rec.bien, proxima:rec.proxima };
+}
+/* Tras borrar o recuperar una copia, el aprens_db se rehace a partir de los datos de la herramienta. */
+function sincronizarAprens(){
+  if(!window.Aprens) return;
+  try{ Aprens.seed(DB.antes.map(aprensAntes).concat(DB.despues.map(aprensDespues)).sort(function(x, y){ return String(x.date).localeCompare(String(y.date)) || (x.ts - y.ts); })); }catch(e){}
+}
+function aprensSave(rec){ if(window.Aprens){ try{ Aprens.save(rec); }catch(e){} } }
+if(window.Aprens){ try{ Aprens.config({ toolId:"me_activo_yo", toolName:"Me activo yo", toolVersion:1 }); }catch(e){} }
+
+/* ---------- utilidades ---------- */
+function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function uid(){ return Date.now().toString(36) + Math.floor(Math.random()*1e6).toString(36); }
+function p2(n){ return ("0"+n).slice(-2); }
+function fechaISO(d){ return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()); }
+function hoy(){ return fechaISO(new Date()); }
+function haceDias(n){ var d = new Date(); d.setDate(d.getDate()-n); return fechaISO(d); }
+function fechaCorta(iso){ if(!iso) return ""; var p = iso.split("-"), m = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"]; return parseInt(p[2],10)+" "+m[parseInt(p[1],10)-1]; }
+function media(arr){ var v = arr.filter(function(n){ return typeof n === "number" && !isNaN(n); }); if(!v.length) return null; return Math.round(v.reduce(function(a,b){ return a+b; },0)/v.length*10)/10; }
+function nv(x){ return x == null ? "–" : x; }
+function nom(){ return String(DB.settings.nombre || "").trim(); }
+function palabra(){ return String(DB.settings.palabra || "").trim() || "Conecto"; }
+
+/* ---------- contenido ---------- */
+var TIPOS = [
+  { k:"A", l:"Entreno con el A", e:"🔵" },
+  { k:"B", l:"Entreno con el B", e:"🟢" },
+  { k:"P", l:"Partido con el B", e:"⚽" }
+];
+var PINTA = [
+  { k:"facil", l:"Fácil", e:"🌤️" },
+  { k:"igualado", l:"Igualado", e:"⚖️" },
+  { k:"exigente", l:"Exigente", e:"🔥" }
+];
+/* Cada foco lleva su estímulo relevante («a qué miro»): orientarse a la tarea es saber
+   qué información del juego hay que atender para que la acción salga. */
+var AREAS = [
+  { k:"tec", l:"Técnico", e:"🦶", q:"¿Qué gesto voy a cuidar en cada balón?", o:[
+    { f:"Primer control orientado, hacia donde voy a jugar", m:"Antes de recibir: dónde está el espacio libre y por dónde viene el rival. Al recibir: controlo con el pie más alejado del defensor, hacia ese espacio." },
+    { f:"Pase tenso y a ras, al pie bueno del compañero", m:"El pie bueno del compañero y hacia dónde está perfilado. Golpeo con el interior, tobillo firme y mirando el punto de destino." },
+    { f:"Perfilarme antes de recibir", m:"Mi cadera y mis hombros: de lado, para ver a la vez el balón y la portería rival, abierto hacia donde quiero jugar." },
+    { f:"Conducir con la cabeza levantada", m:"Entre toque y toque, la mirada arriba: compañeros libres, la línea defensiva y el espacio que se abre." },
+    { f:"Usar también la pierna mala", m:"Cuando el balón llega por ese lado, no lo cambio de pie: pie de apoyo firme y golpeo con la menos hábil." },
+    { f:"Cada golpeo con intención, ninguno regalado", m:"Antes de golpear elijo destino: el pie del compañero, el espacio o la portería. Ningún balón sin destino." } ] },
+  { k:"tac", l:"Táctico", e:"🧭", q:"¿Qué voy a mirar y a leer?", o:[
+    { f:"Mirar dos veces antes de recibir", m:"Mientras el balón viaja hacia mí: un vistazo a la espalda y otro al frente. Rival más cercano, compañero libre y espacio." },
+    { f:"Dar siempre una línea de pase al compañero", m:"El que lleva el balón y el rival que tapa: me muevo hasta quedar en una línea limpia, sin nadie entre los dos." },
+    { f:"Desmarcarme al espacio en el momento justo", m:"La línea defensiva rival y el momento en que mi compañero levanta la cabeza: ahí arranco, no antes." },
+    { f:"Ocupar mi espacio y volver a mi sitio", m:"Dónde está el balón y mis compañeros de línea: distancias cortas, ni pegado ni lejos. Al perderla, vuelvo a mi zona." },
+    { f:"Reaccionar los 5 segundos después de perder el balón", m:"La pérdida es la señal: en los 5 segundos siguientes presiono al que la tiene o cierro su pase más cercano." },
+    { f:"Hablar: «solo», «hombre», «gira»", m:"Lo que mi compañero no ve: el rival a su espalda («hombre») o el espacio libre («solo», «gira»)." } ] },
+  { k:"fis", l:"Físico", e:"⚡", q:"¿Dónde voy a poner la intensidad?", o:[
+    { f:"Los primeros cinco minutos a tope", m:"El pitido inicial es la señal: mis tres primeras acciones, a máxima intensidad, pase lo que pase." },
+    { f:"Saltar a presionar cuando el rival recibe mal", m:"El rival que recibe de espaldas o con un mal control: ese es el momento de saltar, no antes ni después." },
+    { f:"Llegar el primero a cada segundo balón", m:"La trayectoria del rechace o del balón dividido: anticipo dónde caerá y ataco ese sitio antes que el rival." },
+    { f:"Esprintar en el repliegue, también cuando parece que no hace falta", m:"Balón perdido y rival que se gira: esprinto hacia mi portería, por dentro, hasta llegar a mi zona." },
+    { f:"Cada repetición como si fuera la última", m:"El inicio de cada repetición: arranco al cien por cien aunque el ejercicio sea fácil. La intensidad la decido yo." } ] },
+  { k:"act", l:"Actitud", e:"🔥", q:"¿Cómo quiero que se me vea?", o:[
+    { f:"Levantar la cabeza rápido después de un error", m:"El error, mío o de un compañero, es la señal: respiro, digo mi palabra y voy a la siguiente acción en menos de tres segundos." },
+    { f:"Pedir el balón también cuando cuesta", m:"Cuando el equipo está apretado o vamos perdiendo: me ofrezco con la mano y con la voz." },
+    { f:"Cara y cuerpo de competir desde el calentamiento", m:"Mi postura: pecho arriba, mirada al balón, piernas activas sobre las puntas de los pies." },
+    { f:"Escuchar la consigna y aplicarla al momento", m:"La explicación del entrenador: me quedo con una sola idea y la aplico en la primera acción." },
+    { f:"Exigirme lo mismo que con el A", m:"Cuando noto que me sobra o que es fácil: esa sensación es mi señal para subir yo el ritmo." } ] }
+];
+function opcion(area, foco){ for(var i=0;i<area.o.length;i++) if(area.o[i].f === foco) return area.o[i]; return null; }
+function estimDe(rec, k){ return (rec.estim && rec.estim[k]) || ""; }
+/* Retos de partido (autodeterminación): acciones observables y contables que el jugador
+   elige él mismo y que dependen de su voluntad de hacerse protagonista. Cuentan los
+   intentos, no el acierto: lo que se entrena es la decisión de aparecer. */
+var RETOS = [
+  { k:"tiro", e:"🥅", l:"Chutar a puerta", m:1, x:"Cuenta el intento, entre o no." },
+  { k:"pedir", e:"🙋", l:"Pedir el balón en campo rival", m:3, x:"Con la mano y con la voz, cuando estoy en zona de ataque." },
+  { k:"encarar", e:"⚡", l:"Encarar 1x1 hacia delante", m:2, x:"Ir a por el rival para superarlo, salga o no." },
+  { k:"romper", e:"🎯", l:"Pase que rompe una línea", m:2, x:"Un pase entre rivales hacia delante, no hacia atrás ni al lado." },
+  { k:"area", e:"📍", l:"Pisar el área en ataque", m:3, x:"Llegar al área en un centro o al final de una jugada." },
+  { k:"conducir", e:"🏃", l:"Conducir para superar una línea", m:2, x:"Llevar el balón hacia delante hasta pasar a un rival o una línea." },
+  { k:"ultimo", e:"🔑", l:"Intentar el último pase", m:1, x:"El pase que puede acabar en gol, aunque no salga." },
+  { k:"recuperar", e:"🛡️", l:"Recuperar balones presionando", m:3, x:"Ir a robar, no esperar a que el rival se equivoque." },
+  { k:"voz", e:"📣", l:"Dar indicaciones en voz alta", m:5, x:"Colocar, avisar, pedir ayuda: hacerme oír en el campo." },
+  { k:"parado", e:"🚩", l:"Pedir lanzar una acción a balón parado", m:1, x:"Un córner, una falta o un saque: ofrecerme para hacerlo." },
+  { k:"animar", e:"🤝", l:"Ser el primero en animar después de un gol en contra", m:1, x:"O después de un error de un compañero: dar la cara por el equipo." }
+];
+/* Retos propios de cada posición: la misma idea (aparecer por decisión propia) con las
+   acciones que hacen protagonista a cada puesto. Se añaden al catálogo general. */
+RETOS = RETOS.concat([
+  { k:"salir_aereo", e:"🧤", l:"Salir a por un balón aéreo o un centro", m:2, x:"Decidir y salir: blocar o despejar, sin quedarme en la línea." },
+  { k:"jugar_pie", e:"🦶", l:"Jugar con el pie para iniciar el juego", m:3, x:"Ofrecerme a los centrales y dar el pase con intención." },
+  { k:"saque_rapido", e:"🚀", l:"Saque rápido para empezar un ataque", m:2, x:"Después de blocar, buscar enseguida al compañero libre." },
+  { k:"achicar", e:"🛑", l:"Salir a cerrar un mano a mano", m:1, x:"Achicar el espacio con decisión, sin esperar a que me chuten." },
+  { k:"salir_conduciendo", e:"🏃", l:"Salir conduciendo desde atrás", m:2, x:"Si tengo espacio, conducir hasta que salte un rival y entonces soltar." },
+  { k:"anticipar", e:"👟", l:"Anticiparme a mi delantero", m:3, x:"Ganar la posición y el balón antes de que reciba." },
+  { k:"aereo", e:"🦒", l:"Ir a por todos los balones aéreos", m:3, x:"Atacar el balón en el punto más alto, salga o no." },
+  { k:"cambio", e:"↔️", l:"Cambio de orientación con intención", m:2, x:"Un pase largo de banda a banda para sacar al equipo de la presión." },
+  { k:"atacar_abp", e:"⚽", l:"Atacar el área en un córner o falta a favor", m:1, x:"Ir con decisión a rematar, no quedarme mirando." },
+  { k:"doblar", e:"🔁", l:"Subir o doblar por banda en ataque", m:3, x:"Pasar por fuera del extremo cuando el equipo tiene el balón." },
+  { k:"centro", e:"🎯", l:"Centrar o dar el pase atrás desde la línea de fondo", m:2, x:"Llegar a línea de fondo y poner el balón con intención." },
+  { k:"por_dentro", e:"↘️", l:"Meterme por dentro para dar una línea de pase", m:2, x:"Cuando el extremo abre, ocupar el carril interior." },
+  { k:"girar", e:"🔄", l:"Recibir y girarme hacia delante", m:3, x:"Mirar antes de recibir y girar en vez de devolverla atrás." },
+  { k:"ofrecerme", e:"🙋", l:"Ofrecerme a los centrales en la salida", m:4, x:"Bajar a recibir entre rivales para que el equipo pueda salir jugando." },
+  { k:"entre_lineas", e:"🧩", l:"Recibir entre líneas", m:3, x:"Colocarme a la espalda de los medios rivales y pedirla." },
+  { k:"llegar", e:"📍", l:"Llegar desde segunda línea al área", m:2, x:"Cuando el balón va a banda, correr hacia el área." },
+  { k:"diagonal", e:"↗️", l:"Diagonal hacia dentro para chutar", m:1, x:"Desde la banda, conducir hacia el centro y buscar el tiro." },
+  { k:"espalda", e:"💨", l:"Desmarque a la espalda de la defensa", m:3, x:"Atacar el espacio detrás de los defensas cuando un compañero puede pasar." },
+  { k:"segundo_palo", e:"🥅", l:"Atacar el segundo palo en los centros", m:2, x:"Cuando el centro viene del otro lado, llegar al segundo palo." },
+  { k:"presion", e:"🔥", l:"Presionar la salida del rival", m:3, x:"Saltar al defensa o al portero cuando recibe, el primero del equipo." },
+  { k:"fijar", e:"🧱", l:"Jugar de espaldas y descargar a un compañero", m:3, x:"Aguantar el balón protegido y soltarlo al que llega de cara." },
+  { k:"primer_palo", e:"⚡", l:"Atacar el primer palo en los centros", m:2, x:"Adelantarme al defensa para rematar primero." }
+]);
+var POSICIONES = [
+  { k:"portero", e:"🧤", l:"Portero", r:["salir_aereo","jugar_pie","saque_rapido","achicar","voz","animar"] },
+  { k:"central", e:"🧱", l:"Central", r:["salir_conduciendo","anticipar","aereo","romper","cambio","atacar_abp","voz"] },
+  { k:"lateral", e:"🏃", l:"Lateral", r:["doblar","centro","por_dentro","conducir","recuperar","pedir"] },
+  { k:"pivote", e:"🧭", l:"Mediocentro", r:["girar","ofrecerme","romper","cambio","recuperar","voz","tiro"] },
+  { k:"interior", e:"🧩", l:"Interior o mediapunta", r:["entre_lineas","llegar","ultimo","tiro","encarar","romper"] },
+  { k:"extremo", e:"⚡", l:"Extremo", r:["encarar","centro","diagonal","espalda","segundo_palo","presion","tiro"] },
+  { k:"delantero", e:"🥅", l:"Delantero", r:["tiro","espalda","primer_palo","fijar","presion","area","parado"] }
+];
+function posDef(k){ for(var i=0;i<POSICIONES.length;i++) if(POSICIONES[i].k === k) return POSICIONES[i]; return null; }
+function posL(k){ var d = posDef(k); return d ? d.l : ""; }
+var MAX_RETOS = 3;
+function retoDef(k){ for(var i=0;i<RETOS.length;i++) if(RETOS[i].k === k) return RETOS[i]; return null; }
+function retoL(r){ var d = retoDef(r.k); return d ? d.l : r.t; }
+var LIDER = [
+  "Animar a un compañero después de su error",
+  "Felicitar en voz alta una buena acción",
+  "Ofrecerme y dar soluciones al que lleva el balón",
+  "Ayudar con el material sin que me lo pidan",
+  "Ser el primero en ir a tope en el calentamiento",
+  "Escuchar a mis compañeros y al entrenador, sin ir de sobrado"
+];
+var SENAL = [
+  "Al pisar el césped noto los tacos y digo mi palabra",
+  "Tres respiraciones fuertes antes de salir",
+  "Me ato las botas despacio y me conecto",
+  "Choco la mano con un compañero y me digo mi palabra"
+];
+var DESCONEX = [
+  "Cuando íbamos ganando fácil","Cuando el ejercicio era fácil","Cuando no me llegaba el balón",
+  "Después de un error mío","Cuando me comparé con el A","Al final, por cansancio",
+  "Cuando nadie me miraba","Al principio, me costó entrar"
+];
+var VUELTA = [
+  "Con mi palabra","Respirando y notando los pies","Pidiendo el balón",
+  "Haciendo una acción intensa (presionar, esprintar)","Hablando con un compañero",
+  "Recordando mi foco del día","Hoy no conseguí volver"
+];
+var ATENCION = [
+  { k:"tarea", l:"En la tarea: mis focos y lo que pasaba en el juego" },
+  { k:"mezcla", l:"A ratos en la tarea, a ratos fuera" },
+  { k:"fuera", l:"Fuera: el marcador, que era fácil, que es el B, quién me miraba" }
+];
+function atencionL(k){ for(var i=0;i<ATENCION.length;i++) if(ATENCION[i].k === k) return ATENCION[i].l; return ""; }
+/* Pirámide del rendimiento (misma filosofía que «Pedalea desde dentro», llevada al fútbol):
+   el rendimiento no empieza arriba, en el resultado, sino abajo, en dónde pongo la atención. */
+var PIR = [
+  { k:"atencion", n:"Base", t:"Atención a la tarea", c:"#2c5266",
+    x:"¿A qué atiendo en cada acción? A los estímulos relevantes de la tarea (el balón, el espacio libre, el compañero desmarcado, el rival que presiona, mi perfil) o a lo que no me ayuda a jugar (el marcador, que el rival es flojo, que esto es el B, quién me está mirando). Cuando la atención tiene una tarea concreta, el cuerpo se activa con ella.",
+    si:["Mis focos técnicos y tácticos","Mirar antes de recibir","El siguiente balón, la siguiente acción","Mis sensaciones y lo que aprendo"], no:["El marcador y la clasificación","Que el rival es flojo","Que esto es el B y no el A","Quién me mira o qué pensarán"], ls:"Tarea", ln:"Fuera de la tarea" },
+  { k:"control", n:"Nivel 2", t:"Lo que depende de mí", c:"#2f5f5c",
+    x:"Atender a la tarea me devuelve el control: mi intensidad, mi atención, mi actitud y cómo vuelvo después de un error dependen de mí. El rival, el equipo en el que me ponen, el árbitro o el resultado no. Si solo miro lo que no controlo, me apago o me frustro.",
+    si:["Mi intensidad y mi concentración","Mi actitud y mi lenguaje corporal","Cómo vuelvo tras un error","Cómo trato a mis compañeros"], no:["El nivel del rival","Si me ponen en el A o en el B","Las decisiones del árbitro","El resultado final"], ls:"Depende de mí", ln:"No depende de mí" },
+  { k:"reto", n:"Nivel 3", t:"Reto propio o desconexión", c:"#355c45",
+    x:"Si el reto solo lo pone el rival, cuando el rival es flojo no hay reto y me desconecto; cuando es muy fuerte, me activo. Si el reto lo pongo yo, con mis focos y mi listón, cada entreno y cada partido tienen algo que conseguir, sea cual sea el rival.",
+    si:["Me pongo mi propio listón","Busco algo que mejorar en cada acción","Juego contra mí mismo","Disfruto del reto que elijo"], no:["Espero a que el rival me despierte","«Esto es fácil, no hace falta»","Me guardo para cuando importe","Me aburro y me apago"], ls:"Reto propio", ln:"Reto de fuera" },
+  { k:"regulacion", n:"Nivel 4", t:"Regular mi activación", c:"#456635",
+    x:"Regularse no es solo calmarse: también es encenderse cuando el contexto no lo hace. La señal, el ritual de activación, la palabra y una primera acción intensa me ayudan a entrar. Y cuando me paso de vueltas, la respiración me ayuda a bajar sin perder la tarea.",
+    si:["Mi señal y mi palabra","El ritual de activación","Una acción intensa para entrar","Respirar para bajar si me paso"], no:[], ls:"Recursos", ln:"" },
+  { k:"motivacion", n:"Nivel 5", t:"Motivación", c:"#5a6f2b",
+    x:"La motivación intrínseca (disfrutar, aprender, ser mejor que ayer, el equipo) me sostiene en cualquier contexto. La extrínseca (subir al A, que me vean, ganar) no es mala, pero si es el único combustible, cuando nadie mira o el partido no importa, se apaga.",
+    si:["Disfrutar jugando","Aprender algo cada día","Ser mejor que ayer","Mis compañeros y mi equipo"], no:["Solo subir al A","Solo que me vean","Solo ganar","Solo el reconocimiento"], ls:"De dentro", ln:"Solo de fuera" },
+  { k:"constancia", n:"Nivel 6", t:"Constancia", c:"#6e6a22",
+    x:"Exigirme igual el martes con el B que el jueves con el A. La constancia es lo que hace que el entrenador, los compañeros y yo mismo podamos fiarnos de mí, y es también lo que hace que la mejora se note.",
+    si:["Mismo listón en los dos equipos","Hacer el Antes y el Después","Volver después de un mal día","Ser fiable para el equipo"], no:["Depender del día o del rival","Entrenar a medias cuando es fácil","Dejarlo cuando no sale"], ls:"Constante", ln:"Según el día" },
+  { k:"autoeficacia", n:"Nivel 7", t:"Confianza en mí", c:"#8a5e18",
+    x:"No es creer que lo haré todo bien, sino confiar en que puedo activarme yo, también en un partido fácil, porque ya lo he hecho y lo tengo registrado. Cada Después en el que me exigí sin que me lo pidieran suma confianza.",
+    si:["Puedo activarme yo","Puedo volver a la tarea","Puedo aprender del error","Puedo ser ejemplo en el B"], no:[], ls:"Lo que sé que puedo hacer", ln:"" },
+  { k:"rendimiento", n:"Cima", t:"Rendimiento", c:"#8f4a1c",
+    x:"El rendimiento, y también subir al A, es la consecuencia de todo lo anterior, no el punto de partida. Si la base está fuera de la tarea, la cima depende del rival. Si la base está en la tarea, la cima depende de mí.",
+    si:["El éxito es un camino","Me comparo conmigo","El error me informa","Aprender también es ganar"], no:["El éxito es solo ganar","Me comparo con el rival o con el A","El error es un fracaso","Solo vale el resultado"], ls:"Maestría", ln:"Ego" }
+];
+var PIR_ABIERTO = "";
+function vPiramide(){
+  var h = '<div class="pyr" role="group" aria-label="Pirámide del rendimiento, de la cima a la base">';
+  for(var i = PIR.length-1; i >= 0; i--){
+    var b = PIR[i], w = 44 + (PIR.length-1-i) * (56/(PIR.length-1));
+    h += '<button type="button" class="pyr-b" style="width:'+w.toFixed(0)+'%;background:'+b.c+'" data-act="pir" data-v="'+b.k+'" aria-expanded="'+(PIR_ABIERTO === b.k)+'" aria-controls="pirX"><span class="n">'+b.n+'</span><span class="t">'+esc(b.t)+'</span></button>';
+  }
+  h += '</div><div id="pirX">';
+  var b2 = PIR.filter(function(x){ return x.k === PIR_ABIERTO; })[0];
+  if(b2){
+    h += '<h3 style="font-family:var(--serif);font-size:18px;margin-top:10px">'+esc(b2.t)+'</h3><p>'+esc(b2.x)+'</p><div class="two">'
+      + '<div class="col2 si"'+(b2.no.length ? "" : ' style="grid-column:1/-1"')+'><h3>'+esc(b2.ls)+'</h3><ul>'+b2.si.map(function(z){ return '<li>'+esc(z)+'</li>'; }).join("")+'</ul></div>'
+      + (b2.no.length ? '<div class="col2 no"><h3>'+esc(b2.ln)+'</h3><ul>'+b2.no.map(function(z){ return '<li>'+esc(z)+'</li>'; }).join("")+'</ul></div>' : "")
+      + '</div>';
+  } else h += '<p class="hint" style="margin-top:8px">Toca cada nivel para ver qué significa en el fútbol.</p>';
+  return h + '</div>';
+}
+var CUMPL = [ { k:"si", l:"Sí" }, { k:"rato", l:"A ratos" }, { k:"no", l:"No" } ];
+
+function tipoL(k){ for(var i=0;i<TIPOS.length;i++) if(TIPOS[i].k === k) return TIPOS[i].l; return ""; }
+function pintaL(k){ for(var i=0;i<PINTA.length;i++) if(PINTA[i].k === k) return PINTA[i].l.toLowerCase(); return ""; }
+function contexto(r){ return tipoL(r.tipo) + (r.pinta ? " · " + pintaL(r.pinta) : ""); }
+
+/* ---------- estado de los borradores ---------- */
+function nuevoAntes(){ return { tipo:"", pinta:"", activacion:null, meta:null, focos:{ tec:"", tac:"", fis:"", act:"" }, estim:{ tec:"", tac:"", fis:"", act:"" }, lider:"", senal:"", ritual:false, retos:[], retoTxt:"", posicion:(DB && DB.settings.posicion) || "", verOtros:false }; }
+function nuevoDespues(){
+  var pend = antesPendientes();
+  var a = pend[0] || null;
+  return { antesId: a ? a.id : "", tipo: a ? a.tipo : "", pinta: a ? a.pinta : "",
+    cumpl:{ tec:"", tac:"", fis:"", act:"" }, exig:null, demanda:null, conexion:null, disfrute:null,
+    retosHechos: a && a.retos ? a.retos.map(function(){ return 0; }) : [],
+    atencion:"", desconex:[], vuelta:[], lider:"", liderTxt:"", bien:"", proxima:"" };
+}
+DB = cargar();
+var S = { A: nuevoAntes(), D: null, hechoA: null, hechoD: null };
+S.D = nuevoDespues();
+var VIEW = "inicio";
+
+function antesPendientes(){
+  var cerr = {}; DB.despues.forEach(function(d){ if(d.antesId) cerr[d.antesId] = 1; });
+  var lim = haceDias(2);
+  return DB.antes.filter(function(a){ return !cerr[a.id] && a.date >= lim; })
+    .sort(function(a,b){ return (b.ts||0)-(a.ts||0); });
+}
+function antesPorId(id){ for(var i=0;i<DB.antes.length;i++) if(DB.antes[i].id === id) return DB.antes[i]; return null; }
+
+function getP(path){ var p = path.split("."), o = S; for(var i=0;i<p.length;i++){ if(o == null) return undefined; o = o[p[i]]; } return o; }
+function setP(path, v){ var p = path.split("."), o = S; for(var i=0;i<p.length-1;i++) o = o[p[i]]; o[p[p.length-1]] = v; }
+
+/* ---------- piezas de formulario ---------- */
+function pressed(b){ return ' aria-pressed="' + (b ? "true" : "false") + '"'; }
+function chips1(path, opts, cls){
+  var cur = getP(path);
+  return '<div class="' + (cls || "chips") + '" role="group">' + opts.map(function(o){
+    var k = typeof o === "string" ? o : o.k, l = typeof o === "string" ? o : o.l, e = (typeof o === "object" && o.e) ? '<span class="e" aria-hidden="true">'+o.e+'</span>' : "";
+    return '<button type="button" class="chip" data-act="set" data-p="'+esc(path)+'" data-v="'+esc(k)+'"'+pressed(cur === k)+'>'+e+esc(l)+'</button>';
+  }).join("") + '</div>';
+}
+function chipsN(path, opts){
+  var cur = getP(path) || [];
+  return '<div class="chips" role="group">' + opts.map(function(o){
+    return '<button type="button" class="chip" data-act="tog" data-p="'+esc(path)+'" data-v="'+esc(o)+'"'+pressed(cur.indexOf(o) >= 0)+'>'+esc(o)+'</button>';
+  }).join("") + '</div>';
+}
+function escala(path, ini, fin, etiqueta){
+  var cur = getP(path), h = '<div class="scale" role="group" aria-label="'+esc(etiqueta)+'">';
+  for(var i=0;i<=10;i++) h += '<button type="button" class="scaleb" data-act="set" data-n="1" data-p="'+esc(path)+'" data-v="'+i+'"'+pressed(cur === i)+'>'+i+'</button>';
+  return h + '</div><div class="ends" aria-hidden="true"><span>'+esc(ini)+'</span><span>'+esc(fin)+'</span></div>';
+}
+function texto(path, ph, id, area){
+  var v = getP(path) || "";
+  var tag = area ? "textarea" : "input";
+  if(area) return '<textarea id="'+id+'" data-bind="'+esc(path)+'" placeholder="'+esc(ph)+'">'+esc(v)+'</textarea>';
+  return '<'+tag+' type="text" id="'+id+'" data-bind="'+esc(path)+'" placeholder="'+esc(ph)+'" value="'+esc(v)+'">';
+}
+function card(n, titulo, hint, cuerpo, cls){
+  return '<section class="card'+(cls ? " "+cls : "")+'"><h2 class="ctit">'+(n ? '<span class="cnum" aria-hidden="true">'+n+'</span>' : "")+esc(titulo)+'</h2>'
+    + (hint ? '<span class="hint">'+hint+'</span>' : "") + cuerpo + '</section>';
+}
+
+/* ============================================================
+   VISTAS
+   ============================================================ */
+var VISTAS = {
+  inicio:{ t:"Inicio", e:"🏠", f:vInicio },
+  antes:{ t:"Antes", e:"🎯", f:vAntes },
+  despues:{ t:"Después", e:"📝", f:vDespues },
+  evolucion:{ t:"Evolución", e:"📈", f:vEvolucion },
+  sentido:{ t:"Pirámide", e:"🔺", f:vSentido },
+  ajustes:{ t:"Ajustes", e:"⚙️", f:vAjustes, oculta:true }
+};
+
+function vInicio(){
+  var n = nom(), pend = antesPendientes(), h = "";
+  h += '<h1>' + (n ? "Hola, " + esc(n) + "." : "Me activo yo") + '</h1>';
+  h += '<p class="lead">Antes de entrenar o jugar, decides tú a qué atiendes y cuánto te exiges. Al terminar, miras cómo ha ido, comparándote contigo y no con el rival.</p>';
+  h += '<section class="card acento"><p class="frase">Si no juego conectado, no lo disfruto, no mejoro, no tiene sentido.</p></section>';
+  if(pend.length){
+    h += '<section class="card fuego"><h2 class="ctit">Tienes un Antes sin cerrar</h2><span class="hint">'+esc(contexto(pend[0]))+' · '+fechaCorta(pend[0].date)+'. Cuando acabes, cuéntate cómo ha ido.</span>'
+      + '<button class="btn bf" type="button" data-act="go" data-v="despues">Hacer el Después</button></section>';
+  }
+  h += '<div class="brow col">'
+    + '<button class="btn bp big" type="button" data-act="go" data-v="antes"><span class="b1">🎯 Voy a entrenar o a jugar</span><span class="b2">Antes: mis focos, mi listón y mi señal (2 minutos)</span></button>'
+    + '<button class="btn bs big" type="button" data-act="go" data-v="despues"><span class="b1">📝 Acabo de terminar</span><span class="b2">Después: cómo me he exigido y qué me llevo</span></button>'
+    + '</div>';
+  var ds = DB.despues, ult = ds.filter(function(d){ return d.date >= haceDias(29); });
+  var faciles = ult.filter(function(d){ return d.demanda != null && d.demanda <= 5; });
+  var termo = faciles.filter(function(d){ return d.exig >= 7; }).length;
+  h += '<section class="card" style="margin-top:14px"><h2 class="ctit">Últimos 30 días</h2><div class="stats">'
+    + '<div class="stat"><b>'+ult.length+'</b><span>registros</span></div>'
+    + '<div class="stat"><b>'+nv(media(ult.map(function(d){ return d.exig; })))+'</b><span>exigencia propia</span></div>'
+    + '<div class="stat"><b>'+termo+'/'+faciles.length+'</b><span>días fáciles en que te activaste tú</span></div>'
+    + '</div></section>';
+  if(!DB.settings.visto){
+    h += '<section class="card"><h2 class="ctit">¿Primera vez?</h2><span class="hint">Mira antes la pirámide: ahí está la idea de orientarse a la tarea y la del termómetro y el termostato, que son la base de todo.</span><button class="btn bs" type="button" data-act="go" data-v="sentido">Ver la pirámide</button></section>';
+  }
+  return h;
+}
+
+function vAntes(){
+  if(S.hechoA) return vPlan(S.hechoA);
+  var A = S.A, h = "";
+  h += '<h1>Antes</h1><p class="lead">Dos minutos para que la exigencia la pongas tú, no el rival ni el ejercicio.</p>';
+
+  var c1 = '<div class="fld"><span class="lbl" id="lTipo">¿Qué toca hoy?</span>' + chips1("A.tipo", TIPOS, "seg") + '</div>'
+    + '<div class="fld"><span class="lbl">¿Cómo de exigente pinta?</span>' + chips1("A.pinta", PINTA, "seg") + '</div>';
+  if(A.pinta === "facil" || A.tipo === "B") c1 += '<p class="nota">Hoy la exigencia no vendrá de fuera. Te toca ponerla a ti, y esto es justo lo que estás entrenando.</p>';
+  else if(A.pinta === "exigente") c1 += '<p class="nota verde">Ante lo exigente ya sabes activarte. Fíjate en cómo lo haces hoy: es lo que querrás llevar a los días fáciles.</p>';
+  h += card(1, "Qué toca", "", c1);
+
+  h += card(2, "¿Cómo estás de activado ahora?", "Cómo notas el cuerpo y las ganas, antes de empezar.",
+    escala("A.activacion", "Apagado", "A tope", "Activación ahora, de 0 a 10"));
+
+  h += card(3, "Mi listón de hoy", "Cuánto te vas a exigir tú, pase lo que pase fuera. Pon el listón como si entrenaras con el A.",
+    escala("A.meta", "Lo justo", "Todo", "Exigencia que me pongo, de 0 a 10"));
+
+  var c4 = AREAS.map(function(a){
+    var cur = A.focos[a.k], op = opcion(a, cur), propio = cur && !op ? cur : "";
+    return '<div class="area"><span class="area-t"><span aria-hidden="true">'+a.e+'</span> '+a.l+'</span><span class="hint">'+a.q+'</span>'
+      + '<div class="chips" role="group">' + a.o.map(function(o, n){
+          return '<button type="button" class="chip" data-act="foco" data-p="'+a.k+'" data-v="'+n+'"'+pressed(cur === o.f)+'>'+esc(o.f)+'</button>';
+        }).join("") + '</div>'
+      + (op ? '<p class="nota azul"><b>👁 A qué miro:</b> '+esc(op.m)+'</p>' : "")
+      + '<label class="sr" for="fo_'+a.k+'">Otro foco '+a.l.toLowerCase()+'</label>'
+      + '<input type="text" id="fo_'+a.k+'" data-bind="A.focos.'+a.k+'" data-foco="'+a.k+'" placeholder="O escribe el tuyo" value="'+esc(propio)+'">'
+      + '<div id="esw_'+a.k+'"'+(propio ? "" : " hidden")+'><label class="sr" for="es_'+a.k+'">A qué miraré para hacerlo</label><input type="text" id="es_'+a.k+'" data-bind="A.estim.'+a.k+'" placeholder="¿A qué miraré para hacerlo? (el balón, el espacio, el rival…)" value="'+esc(propio ? A.estim[a.k] : "")+'"></div>'
+      + '</div>';
+  }).join("");
+  h += card(4, "Mis focos: qué hago y a qué miro", "Orientarse a la tarea es saber qué hacer y qué información del juego atender para hacerlo. Elige uno por área (mínimo dos). Cuando la atención tiene una tarea concreta en cada acción, el cuerpo se activa con ella y no hace falta que el rival te despierte.", c4);
+
+  var nA = 4;
+  if(A.tipo === "P") h += card(++nA, "Mis retos de partido", "Elige tú hasta tres acciones para hacerte protagonista y ponte un número. Cuentan los intentos, no el acierto: lo que entrenas es la decisión de aparecer, también cuando el partido es fácil.", retosAntesHTML());
+  h += card(++nA, "Mi gesto con el equipo", "Liderar desde la humildad: lo que haces por los compañeros dice más que lo que dices.",
+    chips1("A.lider", LIDER) + '<label class="sr" for="li_otro">Otro gesto</label><input type="text" id="li_otro" data-bind="A.lider" data-grupo="1" placeholder="O escribe el tuyo" value="'+esc(A.lider && LIDER.indexOf(A.lider) < 0 ? A.lider : "")+'">');
+
+  h += card(++nA, "Mi señal para conectar", "Un gesto que haces siempre al empezar. Con el tiempo el cuerpo lo aprende y se enciende solo. Tu palabra: <b>«"+esc(palabra())+"»</b>.",
+    chips1("A.senal", SENAL)
+    + '<div class="brow"><button class="btn bf" type="button" data-act="ritual">▶ Ritual de activación (30 s)</button></div>'
+    + (A.ritual ? '<p class="nota verde">Ritual hecho. Ya estás dentro.</p>' : ""));
+
+  h += '<div class="brow"><button class="btn bp" type="button" data-act="guardarAntes">Guardar mi plan</button></div><p class="msg" id="msgA" role="alert"></p>';
+  return h;
+}
+
+function stepper(act, idx, val, etiqueta){
+  return '<div class="step" role="group" aria-label="'+esc(etiqueta)+'">'
+    + '<button type="button" data-act="'+act+'" data-v="'+idx+'" data-d="-1" aria-label="Uno menos">−</button>'
+    + '<output>'+val+'</output>'
+    + '<button type="button" data-act="'+act+'" data-v="'+idx+'" data-d="1" aria-label="Uno más">+</button></div>';
+}
+function retoFila(r, i){
+  var A = S.A, on = i >= 0;
+  return '<div class="reto'+(on ? " on" : "")+'"><div class="rt"><b><span aria-hidden="true">'+r.e+'</span> '+esc(r.l)+'</b><span>'+esc(r.x)+'</span></div>'
+    + (on ? stepper("retoMeta", i, A.retos[i].meta, "Objetivo: "+r.l) : "")
+    + '<button type="button" class="tog" data-act="retoTog" data-v="'+r.k+'" aria-label="Elegir el reto: '+esc(r.l)+'"'+pressed(on)+'>'+(on ? "Elegido" : "Elegir")+'</button></div>';
+}
+function retosAntesHTML(){
+  var A = S.A, h = "", pos = posDef(A.posicion);
+  function sel(k){ for(var i=0;i<A.retos.length;i++) if(A.retos[i].k === k) return i; return -1; }
+  h += '<span class="lbl" id="lPos">¿En qué posición juegas hoy?</span><div class="chips" role="group" aria-labelledby="lPos">' + POSICIONES.map(function(x){
+    return '<button type="button" class="chip" data-act="posicion" data-v="'+x.k+'"'+pressed(pos && pos.k === x.k)+'><span aria-hidden="true">'+x.e+'</span> '+esc(x.l)+'</button>';
+  }).join("") + '</div>';
+  var propios = pos ? pos.r.map(retoDef).filter(Boolean) : [];
+  var generales = RETOS.slice(0, 11).filter(function(r){ return propios.indexOf(r) < 0; });
+  if(pos){
+    h += '<span class="hint" style="margin-top:12px">Retos para hacerte protagonista como <b>'+esc(pos.l.toLowerCase())+'</b>:</span>';
+    propios.forEach(function(r){ h += retoFila(r, sel(r.k)); });
+    var otros = RETOS.filter(function(r){ return propios.indexOf(r) < 0; });
+    var abierto = A.verOtros || otros.some(function(r){ return sel(r.k) >= 0; });
+    h += '<details id="verOtros" style="margin-top:10px"'+(abierto ? " open" : "")+'><summary class="lbl" style="cursor:pointer;min-height:44px;display:flex;align-items:center">Ver otros retos</summary>';
+    otros.forEach(function(r){ h += retoFila(r, sel(r.k)); });
+    h += '</details>';
+  } else {
+    h += '<span class="hint" style="margin-top:12px">Elige tu posición para ver los retos de tu puesto. Mientras, estos sirven para cualquiera:</span>';
+    generales.forEach(function(r){ h += retoFila(r, sel(r.k)); });
+    A.retos.forEach(function(x, i){ if(RETOS.slice(11).indexOf(retoDef(x.k)) >= 0) h += retoFila(retoDef(x.k), i); });
+  }
+  A.retos.forEach(function(r, i){
+    if(retoDef(r.k)) return;
+    h += '<div class="reto on"><div class="rt"><b>✍️ '+esc(r.t)+'</b><span>Reto propio</span></div>' + stepper("retoMeta", i, r.meta, "Objetivo: "+r.t)
+      + '<button type="button" class="tog" data-act="retoQuitar" data-v="'+i+'" aria-label="Quitar el reto '+esc(r.t)+'">Quitar</button></div>';
+  });
+  h += '<label class="lbl" for="reto_txt" style="margin-top:12px">¿Otro reto tuyo?</label>'
+    + '<input type="text" id="reto_txt" data-bind="A.retoTxt" maxlength="80" placeholder="Por ejemplo: pedir el balón en la salida de balón" value="'+esc(A.retoTxt)+'">'
+    + '<div class="brow" style="margin-top:8px"><button type="button" class="btn bs" data-act="retoAdd">Añadir mi reto</button></div>'
+    + '<p class="nota azul">Llevas '+A.retos.length+' de '+MAX_RETOS+'. Mejor pocos y que dependan de ti que muchos y que no te acuerdes.</p><p class="msg" id="msgR" role="status"></p>';
+  return h;
+}
+
+function vPlan(a){
+  var h = '<h1>Mi plan de hoy</h1><p class="lead">'+esc(contexto(a))+(a.posicion ? ' · '+esc(posL(a.posicion)) : "")+' · '+fechaCorta(a.date)+'. Si quieres, hazle una captura y míralo justo antes de salir.</p>';
+  var li = AREAS.filter(function(x){ return a.focos[x.k]; }).map(function(x){ var m = estimDe(a, x.k); return '<li><b>'+x.l+':</b> '+esc(a.focos[x.k])+(m ? '<br><span class="hint" style="margin:2px 0 0">👁 Miro: '+esc(m)+'</span>' : "")+'</li>'; }).join("");
+  h += '<section class="card acento"><p class="frase">Mi listón: '+a.meta+' sobre 10, pase lo que pase fuera.</p><ul class="plan">'+li
+    + (a.retos && a.retos.length ? '<li><b>Mis retos de partido:</b> '+a.retos.map(function(r){ return esc(retoL(r))+' ('+r.meta+')'; }).join(" · ")+'</li>' : "")
+    + (a.lider ? '<li><b>Con el equipo:</b> '+esc(a.lider)+'</li>' : "")
+    + (a.senal ? '<li><b>Mi señal:</b> '+esc(a.senal)+'</li>' : "")
+    + '<li><b>Mi palabra:</b> «'+esc(palabra())+'»</li></ul></section>';
+  h += '<p class="nota azul">Cuando termines, vuelve aquí y haz el Después. Así aprendes de ti mismo y no solo del resultado.</p>';
+  h += '<div class="brow"><button class="btn bf" type="button" data-act="ritual">▶ Ritual de activación</button><button class="btn bs" type="button" data-act="go" data-v="inicio">Volver al inicio</button></div>';
+  return h;
+}
+
+function vDespues(){
+  if(S.hechoD) return vLectura(S.hechoD);
+  var D = S.D, h = "", pend = antesPendientes(), a = D.antesId ? antesPorId(D.antesId) : null;
+  h += '<h1>Después</h1><p class="lead">Sin juzgarte: se trata de ver cómo te has exigido tú y qué te llevas para la próxima.</p>';
+
+  var c1 = "";
+  if(pend.length){
+    c1 += '<span class="hint">¿De qué sesión hablamos?</span>' + pend.map(function(p){
+      return '<button type="button" class="elegir" data-act="elegirAntes" data-v="'+esc(p.id)+'"'+pressed(D.antesId === p.id)+'><b>'+esc(contexto(p))+'</b> · '+fechaCorta(p.date)+' · listón '+p.meta+'</button>';
+    }).join("") + '<button type="button" class="elegir" data-act="elegirAntes" data-v=""'+pressed(!D.antesId)+'>Hoy no hice el Antes</button>';
+  }
+  if(!a){
+    c1 += '<div class="fld"><span class="lbl">¿Qué ha sido?</span>' + chips1("D.tipo", TIPOS, "seg") + '</div>'
+      + '<div class="fld"><span class="lbl">¿Cómo de exigente ha sido?</span>' + chips1("D.pinta", PINTA, "seg") + '</div>';
+  }
+  h += card(1, "La sesión", "", c1);
+
+  if(a){
+    var c2 = AREAS.filter(function(x){ return a.focos[x.k]; }).map(function(x){
+      var m = estimDe(a, x.k);
+      return '<div class="area"><span class="area-t"><span aria-hidden="true">'+x.e+'</span> '+x.l+'</span><span class="hint">'+esc(a.focos[x.k])+(m ? '<br>👁 '+esc(m) : "")+'</span>' + chips1("D.cumpl."+x.k, CUMPL, "seg") + '</div>';
+    }).join("");
+    h += card(2, "¿Atendiste a tus focos?", "¿Miraste lo que tocaba en cada acción?", c2);
+  }
+
+  var n = a ? 2 : 1;
+  if(a && a.retos && a.retos.length){
+    var cr = a.retos.map(function(r, i){
+      var hechos = D.retosHechos[i] || 0, ok = hechos >= r.meta;
+      return '<div class="reto'+(ok ? " on" : "")+'"><div class="rt"><b>'+esc(retoL(r))+'</b><span>Tu objetivo: '+r.meta+(ok ? ' · <span class="ok">✓ conseguido</span>' : "")+'</span></div>'
+        + stepper("retoHecho", i, hechos, "Veces que lo hice: "+retoL(r)) + '</div>';
+    }).join("");
+    h += card(++n, "Mis retos de partido", "¿Cuántas veces lo intentaste? Cuentan los intentos, saliera o no.", cr);
+  }
+  h += card(++n, "¿Dónde estuvo tu atención?", "La base de la pirámide: casi todo empieza aquí.", chips1("D.atencion", ATENCION));
+  h += card(++n, "¿Cuánto te exigiste tú?", "Tu intensidad y tu concentración, lo que dependía de ti." + (a ? " Tu listón era <b>"+a.meta+"</b>." : ""),
+    escala("D.exig", "Lo justo", "Todo", "Exigencia propia, de 0 a 10"));
+  h += card(++n, "¿Cuánto te exigió el contexto?", "El rival, el ejercicio, el ritmo de los demás.",
+    escala("D.demanda", "Nada", "Muchísimo", "Exigencia del contexto, de 0 a 10"));
+  h += card(++n, "¿Cuánto rato estuviste conectado?", "",
+    escala("D.conexion", "Casi nada", "Todo el rato", "Tiempo conectado, de 0 a 10")
+    + '<div class="fld"><span class="lbl">¿Cuánto lo disfrutaste?</span>' + escala("D.disfrute", "Nada", "Muchísimo", "Disfrute, de 0 a 10") + '</div>');
+
+  h += card(++n, "Cuándo me desconecté y cómo volví", "Marca lo que reconozcas. Darse cuenta ya es entrenar.",
+    '<div class="fld"><span class="lbl">Me desconecté…</span>' + chipsN("D.desconex", DESCONEX) + '</div>'
+    + '<div class="fld"><span class="lbl">Volví…</span>' + chipsN("D.vuelta", VUELTA) + '</div>');
+
+  var gesto = a && a.lider ? "Tu gesto era: <b>" + esc(a.lider) + "</b>." : "Algo que hiciste por tus compañeros.";
+  h += card(++n, "Mi gesto con el equipo", gesto,
+    chips1("D.lider", CUMPL, "seg") + '<label class="sr" for="d_lt">Qué hice con el equipo</label>' + texto("D.liderTxt", "¿Qué hiciste? (opcional)", "d_lt"));
+
+  h += card(++n, "Me comparo conmigo", "",
+    '<label class="lbl" for="d_bien">Una cosa que hice bien</label>' + texto("D.bien", "Por ejemplo: presioné siempre después de perderla", "d_bien", true)
+    + '<label class="lbl" for="d_prox" style="margin-top:12px">Una cosa para la próxima</label>' + texto("D.proxima", "Por ejemplo: mirar antes de recibir también en los rondos", "d_prox", true));
+
+  h += '<div class="brow"><button class="btn bp" type="button" data-act="guardarDespues">Guardar</button></div><p class="msg" id="msgD" role="alert"></p>';
+  return h;
+}
+
+/* Lectura breve tras el Después: termostato / termómetro + comparación consigo */
+function lectura(d){
+  var a = d.antesId ? antesPorId(d.antesId) : null, p = d.exig, q = d.demanda, out = [];
+  if(q <= 5 && p >= 7) out.push(["verde","Hoy has sido termostato. Fuera había poca exigencia y la has puesto tú. Esto es exactamente lo que estás entrenando."]);
+  else if(q <= 5 && p <= 5) out.push(["", "Hoy ha mandado la temperatura de fuera: como era fácil, te has quedado en lo suficiente. No es un suspenso, es información. Mira cuándo te desconectaste y qué te puede ayudar la próxima vez."]);
+  else if(q >= 7 && p >= 7) out.push(["verde","Ante algo exigente te has activado, como sueles hacer. Ya conoces esta versión de ti: ahora se trata de llevarla también a los días fáciles."]);
+  else if(p < q) out.push(["", "Hoy el contexto te pedía más de lo que te has exigido. Vale la pena mirar qué te ha frenado, sin castigarte."]);
+  else out.push(["verde","Te has exigido al menos lo que te pedía el contexto. Así se construye la exigencia propia, día a día."]);
+  if(d.atencion === "tarea") out.push(["verde","La base de la pirámide estuvo en su sitio: tu atención en la tarea. Desde ahí se construye todo lo demás."]);
+  else if(d.atencion === "fuera") out.push(["","Hoy tu atención se fue fuera de la tarea. La próxima vez, cuando notes que te vas, vuelve al estímulo de tu foco: el balón, el espacio, el compañero libre. Volver también es entrenar."]);
+  if(a && a.retos && a.retos.length){
+    var hechosR = d.retosHechos || [], okR = a.retos.filter(function(r, i){ return (hechosR[i] || 0) >= r.meta; }).length;
+    var algun = hechosR.some(function(x){ return x > 0; });
+    if(okR === a.retos.length) out.push(["verde","Has cumplido tus "+okR+" retos de partido. Te has hecho protagonista porque lo has decidido tú, no porque el partido te obligara."]);
+    else if(algun) out.push(["verde","Has cumplido "+okR+" de "+a.retos.length+" retos de partido. Cada intento es una decisión tuya de aparecer; la próxima vez, busca antes el que se te ha quedado corto."]);
+    else out.push(["","Hoy los retos de partido se han quedado sin intentar. No pasa nada, es información: piensa en qué momento del partido podías haberlo buscado y llévalo a tu próximo Antes."]);
+  }
+  if(a && a.meta != null){
+    if(p >= a.meta) out.push(["azul","Te pusiste un listón de "+a.meta+" y te das un "+p+". Has cumplido lo que tú mismo decidiste."]);
+    else out.push(["azul","Te pusiste un listón de "+a.meta+" y te das un "+p+". Esa distancia es lo que entrenamos, poco a poco."]);
+  }
+  var prev = DB.despues.filter(function(x){ return x.id !== d.id && x.tipo === d.tipo && (x.ts||0) < (d.ts||0); })
+    .sort(function(x,y){ return (y.ts||0)-(x.ts||0); })[0];
+  if(prev){
+    var df = p - prev.exig;
+    out.push(["azul", "Respecto a tu último «" + tipoL(d.tipo).toLowerCase() + "» ("+fechaCorta(prev.date)+"): " + (df > 0 ? "+"+df+" en exigencia propia." : df < 0 ? df+" en exigencia propia." : "la misma exigencia propia.")]);
+  }
+  return out;
+}
+
+function vLectura(d){
+  var h = '<h1>Hecho</h1><p class="lead">'+esc(contexto(d))+' · '+fechaCorta(d.date)+'</p>';
+  h += lectura(d).map(function(l){ return '<p class="nota '+l[0]+'">'+esc(l[1])+'</p>'; }).join("");
+  h += '<section class="card" style="margin-top:14px"><p class="frase">Si no juego conectado, no lo disfruto, no mejoro, no tiene sentido.</p></section>';
+  h += '<div class="brow"><button class="btn bwa" type="button" data-act="enviar" data-v="'+esc(d.id)+'">Enviar a mi psicólogo</button>'
+    + '<button class="btn bs" type="button" data-act="copiar" data-v="'+esc(d.id)+'">Copiar texto</button>'
+    + '<button class="btn bs" type="button" data-act="go" data-v="evolucion">Ver mi evolución</button></div>';
+  return h;
+}
+
+function barra(l, v, cls){
+  var w = v == null ? 0 : Math.max(0, Math.min(10, v)) * 10;
+  return '<div class="barra"><div class="barra-l"><span>'+esc(l)+'</span><b>'+(v == null ? "sin datos" : v)+'</b></div>'
+    + '<div class="barra-f'+(cls ? " "+cls : "")+'" aria-hidden="true"><i style="width:'+w+'%"></i></div></div>';
+}
+function grupos(lista){
+  function m(f){ return media(lista.filter(f).map(function(d){ return d.exig; })); }
+  return {
+    A: m(function(d){ return d.tipo === "A"; }),
+    B: m(function(d){ return d.tipo === "B"; }),
+    Pf: m(function(d){ return d.tipo === "P" && d.pinta === "facil"; }),
+    Pe: m(function(d){ return d.tipo === "P" && d.pinta && d.pinta !== "facil"; })
+  };
+}
+function resumenRetos(lista){
+  var r = { ok:0, total:0, partidos:0, por:{} };
+  lista.forEach(function(d){
+    var a = d.antesId ? antesPorId(d.antesId) : null;
+    if(!a || !a.retos || !a.retos.length) return;
+    r.partidos++;
+    a.retos.forEach(function(x, i){
+      var hh = (d.retosHechos || [])[i] || 0, nm = retoL(x);
+      r.total++; if(hh >= x.meta) r.ok++;
+      var p = r.por[nm] || (r.por[nm] = { veces:0, ok:0, hechos:0 });
+      p.veces++; p.hechos += hh; if(hh >= x.meta) p.ok++;
+    });
+  });
+  return r;
+}
+function vEvolucion(){
+  var lista = DB.despues.filter(function(d){ return d.date >= haceDias(59); });
+  var h = '<h1>Mi evolución</h1><p class="lead">Lo que miramos no es si has jugado bien, sino si tu exigencia se parece cada vez más en todos los contextos.</p>';
+  if(!lista.length){
+    return h + '<section class="card"><span class="hint">Todavía no hay registros. Haz el Después de tu próximo entreno o partido y aquí empezarás a verte.</span><button class="btn bp" type="button" data-act="go" data-v="despues">Hacer un Después</button></section>';
+  }
+  var g = grupos(lista);
+  var c = barra("Entreno con el A", g.A) + barra("Entreno con el B", g.B) + barra("Partido fácil", g.Pf, "fuego") + barra("Partido igualado o exigente", g.Pe, "fuego");
+  if(g.A != null && g.B != null){
+    var dist = Math.round((g.A - g.B) * 10) / 10;
+    var cerca = Math.abs(dist) <= 1;
+    c += '<p class="nota '+(cerca || dist < 0 ? "verde" : "")+'">Distancia entre el A y el B: <b>'+Math.abs(dist)+'</b>. '
+      + (cerca ? "Te estás exigiendo parecido en los dos equipos." : dist < 0 ? "Con el B te estás exigiendo incluso más que con el A: la exigencia ya es tuya." : "Con el A te exiges más. El objetivo es acortar esta distancia, entrenando el B con la misma exigencia.")+'</p>';
+  }
+  h += card(0, "Exigencia propia por contexto (últimos 60 días)", "", '<div class="barras">'+c+'</div>');
+  h += card(0, "Cómo lo vives", "", '<div class="barras">'
+    + barra("Tiempo conectado", media(lista.map(function(d){ return d.conexion; })))
+    + barra("Disfrute", media(lista.map(function(d){ return d.disfrute; })))
+    + (function(){ var c = lista.filter(function(d){ return d.atencion; }); if(!c.length) return ""; return barra("Sesiones con la atención en la tarea (sobre 10)", Math.round(c.filter(function(d){ return d.atencion === "tarea"; }).length / c.length * 100) / 10); })()
+    + '</div><span class="hint">Fíjate si cuando estás más conectado también disfrutas más.</span>');
+
+  var rs = resumenRetos(lista);
+  if(rs.total){
+    h += card(0, "Mis retos de partido", "Cuántas veces has decidido hacerte protagonista.",
+      '<div class="barras">' + barra("Retos cumplidos (sobre 10) · " + rs.ok + " de " + rs.total + " en " + rs.partidos + " partido(s)", Math.round(rs.ok / rs.total * 100) / 10, "fuego") + '</div>'
+      + '<ul class="plan">' + Object.keys(rs.por).map(function(k){ var p = rs.por[k]; return '<li>'+esc(k)+': cumplido '+p.ok+' de '+p.veces+' veces ('+p.hechos+' intentos en total)</li>'; }).join("") + '</ul>');
+  }
+  var cuenta = {}; lista.forEach(function(d){ (d.desconex||[]).forEach(function(x){ cuenta[x] = (cuenta[x]||0) + 1; }); });
+  var top = Object.keys(cuenta).sort(function(a,b){ return cuenta[b]-cuenta[a]; }).slice(0,3);
+  if(top.length) h += card(0, "Dónde más te desconectas", "", '<ul class="plan">'+top.map(function(x){ return '<li>'+esc(x)+' ('+cuenta[x]+')</li>'; }).join("")+'</ul><span class="hint">Son los momentos para preparar en el Antes: elige un foco que te sostenga justo ahí.</span>');
+
+  var ult = DB.despues.slice().sort(function(a,b){ return (b.ts||0)-(a.ts||0); }).slice(0,15);
+  h += card(0, "Últimos registros", "", '<ul class="hist">' + ult.map(function(d){
+    return '<li><div class="hx"><b>'+fechaCorta(d.date)+'</b> · '+esc(contexto(d))+'<div class="hs">Me exigí '+d.exig+' · me exigieron '+d.demanda+' · conectado '+d.conexion+'</div></div>'
+      + '<button class="del" type="button" data-act="borrarReg" data-v="'+esc(d.id)+'" aria-label="Borrar el registro del '+fechaCorta(d.date)+'">Borrar</button></li>';
+  }).join("") + '</ul>');
+  h += '<div class="brow"><button class="btn bwa" type="button" data-act="enviarSemana">Enviar resumen de la semana</button><button class="btn bs" type="button" data-act="copiarSemana">Copiar resumen</button></div>';
+  return h;
+}
+
+function vSentido(){
+  if(!DB.settings.visto){ DB.settings.visto = true; guardar(); }
+  var h = '<h1>La pirámide del rendimiento</h1><p class="lead">El rendimiento no empieza arriba, en el resultado, sino abajo, en dónde pones la atención. Por eso el Antes empieza por tus focos y el Después pregunta primero dónde estuvo tu atención.</p>';
+  h += '<section class="card acento">' + vPiramide() + '</section>';
+  h += card(0, "🌡️ Termómetro o termostato", "",
+    '<p>Un termómetro marca la temperatura que hay fuera: si hace calor, sube; si hace frío, baja. Un termostato decide él a qué temperatura quiere estar, haga el tiempo que haga.</p>'
+    + '<p style="margin-top:8px">Cuando el partido es exigente te activas y lo das todo: ahí funcionas como un termómetro, porque te enciende lo que pasa fuera. Lo que entrenamos es que seas tú quien pone la temperatura, también cuando el rival es fácil o el ejercicio no te pide nada.</p>', "acento");
+  h += card(0, "🎯 Orientarse a la tarea", "",
+    '<p>Cada aprendizaje técnico y táctico tiene sus estímulos relevantes, la información del juego que hay que mirar para que la acción salga: para el control orientado, el espacio libre y el rival que viene; para dar una línea de pase, el compañero con el balón y el rival que tapa; para la transición, el instante de la pérdida. Saber a qué mirar es lo que te mantiene en la tarea cuando el partido no te lo pide, y es lo que te hace mejorar en cada entreno, sea con el A o con el B.</p>');
+  h += card(0, "🪞 Compararte contigo", "",
+    '<p>El marcador y el nivel del rival no dependen de ti. Lo que sí depende de ti es cuánto te exiges y cuánto rato estás conectado. Por eso en el Después te comparas con tu listón y con tus días anteriores, no con los demás.</p>');
+  h += card(0, "🤝 Jugar en el B también es jugar", "",
+    '<p>Tus compañeros del B te miran. Si entrenas a medio gas, lo que les llega es que este equipo vale menos; si entrenas igual que con el A, lo que les llega es respeto. Liderar desde la humildad es eso: trabajar, animar, ayudar y dar ejemplo, sin ir de sobrado.</p>'
+    + '<p style="margin-top:8px">Es tan importante jugar en un equipo como en el otro, porque en los dos estás tú, y en los dos puedes mejorar y disfrutar del fútbol.</p>');
+  h += card(0, "🔥 La señal y el ritual", "",
+    '<p>Hacer siempre el mismo gesto al empezar (notar los tacos, tres respiraciones fuertes, tu palabra) le enseña al cuerpo que ha llegado el momento de encenderse. Al principio cuesta; con la repetición se vuelve automático.</p>');
+  h += '<section class="card fuego"><p class="frase">Si no juego conectado, no lo disfruto, no mejoro, no tiene sentido.</p></section>';
+  return h;
+}
+
+function vAjustes(){
+  var s = DB.settings, h = '<h1>Ajustes y datos</h1>';
+  h += card(0, "Tú", "",
+    '<label class="lbl" for="aj_nom">Tu nombre o como quieres que te llame</label><input type="text" id="aj_nom" data-cfg="nombre" value="'+esc(s.nombre)+'" autocomplete="off">'
+    + '<label class="lbl" for="aj_pal" style="margin-top:12px">Tu palabra para conectar</label><input type="text" id="aj_pal" data-cfg="palabra" value="'+esc(s.palabra)+'" autocomplete="off" maxlength="30">'
+    + '<span class="hint" style="margin-top:6px">Una palabra corta que te encienda: «Conecto», «Ahora», «Vamos»…</span>');
+  h += card(0, "Mi posición", "Para proponerte los retos de partido de tu puesto. También la puedes cambiar en el Antes.",
+    '<div class="chips" role="group" aria-label="Mi posición">' + POSICIONES.map(function(x){ return '<button type="button" class="chip" data-act="posicionAj" data-v="'+x.k+'"'+pressed(s.posicion === x.k)+'><span aria-hidden="true">'+x.e+'</span> '+esc(x.l)+'</button>'; }).join("") + '</div>');
+  h += card(0, "Aspecto", "", '<button class="btn bs" type="button" data-act="tema">'+(esOscuro() ? "☀️ Modo claro" : "🌙 Modo oscuro")+'</button>');
+  h += card(0, "Tus datos", "Todo se guarda solo en este dispositivo. Haz una copia de vez en cuando por si cambias de móvil.",
+    '<div class="brow"><button class="btn bs" type="button" data-act="exportar">Descargar copia</button>'
+    + '<button class="btn bs" type="button" data-act="importar">Recuperar copia</button><input type="file" id="aj_imp" accept="application/json,.json" class="sr" tabindex="-1" aria-hidden="true">'
+    + '<button class="btn bs" type="button" data-act="borrarTodo">Borrar todo</button></div><p class="msg" id="msgAj" role="status"></p>');
+  return h;
+}
+
+/* ============================================================
+   RENDER Y EVENTOS
+   ============================================================ */
+var $app = document.getElementById("app"), $nav = document.getElementById("nav");
+function anunciar(t){ var v = document.getElementById("vivo"); v.textContent = ""; setTimeout(function(){ v.textContent = t; }, 30); }
+
+function render(foco){
+  var y = window.scrollY;
+  $app.innerHTML = VISTAS[VIEW].f() + '<footer><b>APRENS</b> · Tòfol Villalonga · psicología</footer>';
+  $nav.innerHTML = Object.keys(VISTAS).filter(function(k){ return !VISTAS[k].oculta; }).map(function(k){
+    return '<button class="tab" type="button" data-act="go" data-v="'+k+'"'+(VIEW === k ? ' aria-current="page"' : "")+'><span class="te" aria-hidden="true">'+VISTAS[k].e+'</span>'+VISTAS[k].t+'</button>';
+  }).join("");
+  if(foco){
+    window.scrollTo(0, y);
+    var el = foco === "#app" ? $app : $app.querySelector(foco);
+    if(el && el !== $app && !el.getClientRects().length) el = el.closest("details") ? el.closest("details").querySelector("summary") : null;
+    if(!el) el = $app;
+    el.focus({ preventScroll:true });
+  }
+}
+function go(v){
+  if(!VISTAS[v]) return;
+  if(v === "antes" && VIEW !== "antes") S.hechoA = null;
+  if(v === "despues" && VIEW !== "despues"){ S.hechoD = null; if(!S.D || !S.D.tocado) S.D = nuevoDespues(); }
+  VIEW = v; render(); window.scrollTo(0, 0);
+  try{ $app.focus({ preventScroll:true }); }catch(e){}
+}
+function selector(b){
+  var s = '[data-act="'+b.dataset.act+'"]';
+  if(b.dataset.p) s += '[data-p="'+CSS.escape(b.dataset.p)+'"]';
+  if(b.dataset.v != null) s += '[data-v="'+CSS.escape(b.dataset.v)+'"]';
+  return s;
+}
+
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-act]"); if(!b) return;
+  var act = b.dataset.act, v = b.dataset.v, p = b.dataset.p;
+  if((p && p.indexOf("D.") === 0) || act === "elegirAntes") S.D.tocado = true;
+  switch(act){
+    case "go": go(v); break;
+    case "set":
+      var val = b.dataset.n ? +v : v;
+      setP(p, getP(p) === val ? (b.dataset.n ? null : "") : val);
+      render(selector(b)); break;
+    case "tog":
+      var arr = (getP(p) || []).slice(), i = arr.indexOf(v);
+      if(i >= 0) arr.splice(i, 1); else arr.push(v);
+      setP(p, arr); render(selector(b)); break;
+    case "posicion":
+      S.A.posicion = S.A.posicion === v ? "" : v;
+      render(selector(b)); if(S.A.posicion) anunciar("Retos para " + posL(v)); break;
+    case "posicionAj":
+      DB.settings.posicion = DB.settings.posicion === v ? "" : v; guardar();
+      if(!S.A.tipo) S.A.posicion = DB.settings.posicion;
+      render(selector(b)); anunciar(DB.settings.posicion ? "Posición: " + posL(v) : "Sin posición"); break;
+    case "retoTog":
+      var ix = -1; S.A.retos.forEach(function(r, i){ if(r.k === v) ix = i; });
+      if(ix >= 0) S.A.retos.splice(ix, 1);
+      else if(S.A.retos.length >= MAX_RETOS){ msg("msgR", "Ya tienes "+MAX_RETOS+" retos. Quita uno para elegir otro."); break; }
+      else S.A.retos.push({ k:v, t:"", meta:retoDef(v).m });
+      render(selector(b)); break;
+    case "retoAdd":
+      var tx = String(S.A.retoTxt || "").trim();
+      if(!tx){ msg("msgR", "Escribe primero tu reto."); break; }
+      if(S.A.retos.length >= MAX_RETOS){ msg("msgR", "Ya tienes "+MAX_RETOS+" retos. Quita uno para añadir el tuyo."); break; }
+      S.A.retos.push({ k:"propio", t:tx.slice(0, 80), meta:1 }); S.A.retoTxt = "";
+      render("#reto_txt"); anunciar("Reto añadido"); break;
+    case "retoQuitar":
+      S.A.retos.splice(+v, 1); render("#reto_txt"); anunciar("Reto quitado"); break;
+    case "retoMeta":
+      var rm = S.A.retos[+v]; if(rm){ rm.meta = Math.max(1, Math.min(10, rm.meta + (+b.dataset.d))); }
+      render(selector(b) + '[data-d="'+b.dataset.d+'"]'); if(rm) anunciar("Objetivo: " + rm.meta); break;
+    case "retoHecho":
+      S.D.tocado = true;
+      S.D.retosHechos[+v] = Math.max(0, Math.min(30, (S.D.retosHechos[+v] || 0) + (+b.dataset.d)));
+      render(selector(b) + '[data-d="'+b.dataset.d+'"]'); anunciar("Lo hice " + S.D.retosHechos[+v] + (S.D.retosHechos[+v] === 1 ? " vez" : " veces")); break;
+    case "foco":
+      var ar = AREAS.filter(function(x){ return x.k === p; })[0], o = ar && ar.o[+v];
+      if(o){ if(S.A.focos[p] === o.f){ S.A.focos[p] = ""; S.A.estim[p] = ""; } else { S.A.focos[p] = o.f; S.A.estim[p] = o.m; } }
+      render(selector(b)); break;
+    case "pir":
+      PIR_ABIERTO = PIR_ABIERTO === v ? "" : v; render(selector(b)); break;
+    case "elegirAntes":
+      var a = v ? antesPorId(v) : null;
+      S.D.antesId = v || ""; S.D.tipo = a ? a.tipo : ""; S.D.pinta = a ? a.pinta : "";
+      S.D.cumpl = { tec:"", tac:"", fis:"", act:"" };
+      S.D.retosHechos = a && a.retos ? a.retos.map(function(){ return 0; }) : [];
+      render(selector(b)); break;
+    case "ritual": abrirRitual(); break;
+    case "guardarAntes": guardarAntes(); break;
+    case "guardarDespues": guardarDespues(); break;
+    case "enviar": enviarWA(textoDespues(regPorId(v))); break;
+    case "copiar": copiar(textoDespues(regPorId(v)), b); break;
+    case "enviarSemana": enviarWA(textoSemana()); break;
+    case "copiarSemana": copiar(textoSemana(), b); break;
+    case "borrarReg":
+      if(confirm("¿Borrar este registro?")){ DB.despues = DB.despues.filter(function(d){ return d.id !== v; }); guardar(); sincronizarAprens(); render("#app"); anunciar("Registro borrado"); }
+      break;
+    case "tema": DB.settings.dark = !esOscuro(); guardar(); aplicarTema(); render('[data-act="tema"]'); break;
+    case "exportar": exportar(); break;
+    case "importar": document.getElementById("aj_imp").click(); break;
+    case "borrarTodo":
+      if(confirm("Se borrarán todos tus registros de este dispositivo. ¿Seguro?")){
+        DB = clon(DEF); guardar(); sincronizarAprens(); S.A = nuevoAntes(); S.D = nuevoDespues(); aplicarTema(); render("#app"); anunciar("Datos borrados");
+      }
+      break;
+  }
+});
+
+document.addEventListener("input", function(e){
+  var t = e.target;
+  if(t.dataset.bind){
+    setP(t.dataset.bind, t.value);
+    if(t.dataset.bind.indexOf("D.") === 0) S.D.tocado = true;
+    if(t.dataset.grupo){
+      var g = t.previousElementSibling; while(g && !g.classList.contains("chips")) g = g.previousElementSibling;
+      if(g) g.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed", c.dataset.v === t.value ? "true" : "false"); });
+    }
+    if(t.dataset.foco){
+      /* Foco propio: se desmarcan las opciones y se pide su estímulo (el campo aparece al salir del campo). */
+      var kf = t.dataset.foco, arf = AREAS.filter(function(x){ return x.k === kf; })[0];
+      if(arf.o.some(function(o){ return o.m === S.A.estim[kf]; })) S.A.estim[kf] = "";
+      var area = t.closest(".area");
+      area.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed", "false"); });
+      var nt = area.querySelector(".nota"); if(nt) nt.remove();
+      var ew = document.getElementById("esw_"+kf); if(ew) ew.hidden = !t.value.trim();
+      var ei = document.getElementById("es_"+kf); if(ei && ei.value !== S.A.estim[kf]) ei.value = S.A.estim[kf];
+    }
+  } else if(t.dataset.cfg){
+    DB.settings[t.dataset.cfg] = t.value.slice(0, t.dataset.cfg === "palabra" ? 30 : 40); guardar();
+  }
+});
+document.addEventListener("toggle", function(e){ if(e.target.id === "verOtros") S.A.verOtros = e.target.open; }, true);
+document.addEventListener("change", function(e){
+  if(e.target.id === "aj_imp" && e.target.files[0]) importar(e.target.files[0], e.target);
+});
+
+/* ---------- guardar ---------- */
+function msg(id, t){ var m = document.getElementById(id); if(m) m.textContent = t; }
+
+function guardarAntes(){
+  var A = S.A;
+  if(!A.tipo) return msg("msgA", "Marca qué toca hoy (paso 1).");
+  if(A.meta == null) return msg("msgA", "Ponte tu listón de hoy (paso 3).");
+  var nF = AREAS.filter(function(a){ return String(A.focos[a.k]||"").trim(); }).length;
+  if(nF < 2) return msg("msgA", "Elige al menos dos focos (paso 4).");
+  var d = new Date(), rec = {
+    id:uid(), ts:d.getTime(), date:hoy(), tipo:A.tipo, pinta:A.pinta, activacion:A.activacion, meta:A.meta,
+    focos:{ tec:A.focos.tec.trim(), tac:A.focos.tac.trim(), fis:A.focos.fis.trim(), act:A.focos.act.trim() },
+    estim:{ tec:A.focos.tec.trim() ? A.estim.tec.trim() : "", tac:A.focos.tac.trim() ? A.estim.tac.trim() : "", fis:A.focos.fis.trim() ? A.estim.fis.trim() : "", act:A.focos.act.trim() ? A.estim.act.trim() : "" },
+    lider:String(A.lider||"").trim(), senal:A.senal, ritual:A.ritual,
+    posicion: A.tipo === "P" ? A.posicion : "",
+    retos: A.tipo === "P" ? A.retos.map(function(r){ return { k:r.k, t:retoL(r), meta:r.meta }; }) : []
+  };
+  DB.antes.push(rec);
+  if(!guardar()) return msg("msgA", "No se ha podido guardar en este dispositivo.");
+  if(rec.posicion && rec.posicion !== DB.settings.posicion){ DB.settings.posicion = rec.posicion; guardar(); }
+  aprensSave(aprensAntes(rec));
+  S.hechoA = rec; S.A = nuevoAntes(); if(!S.D.tocado) S.D = nuevoDespues();
+  render(); window.scrollTo(0, 0); anunciar("Plan guardado");
+}
+
+function guardarDespues(){
+  var D = S.D, a = D.antesId ? antesPorId(D.antesId) : null;
+  if(!D.tipo) return msg("msgD", "Marca qué ha sido (paso 1).");
+  if(D.exig == null || D.demanda == null) return msg("msgD", "Valora cuánto te exigiste tú y cuánto te exigió el contexto.");
+  if(D.conexion == null) return msg("msgD", "Valora cuánto rato estuviste conectado.");
+  var d = new Date(), rec = {
+    id:uid(), ts:d.getTime(), date:hoy(), antesId:D.antesId, tipo:D.tipo, pinta:D.pinta,
+    cumpl:clon(D.cumpl), retosHechos: a && a.retos ? a.retos.map(function(r, i){ return D.retosHechos[i] || 0; }) : [], atencion:D.atencion, exig:D.exig, demanda:D.demanda, conexion:D.conexion, disfrute:D.disfrute,
+    desconex:D.desconex.slice(), vuelta:D.vuelta.slice(), lider:D.lider, liderTxt:D.liderTxt.trim(),
+    bien:D.bien.trim(), proxima:D.proxima.trim(), liston: a ? a.meta : null
+  };
+  DB.despues.push(rec);
+  if(!guardar()) return msg("msgD", "No se ha podido guardar en este dispositivo.");
+  aprensSave(aprensDespues(rec));
+  S.hechoD = rec; S.D = nuevoDespues();
+  render(); window.scrollTo(0, 0); anunciar("Registro guardado");
+}
+function regPorId(id){ for(var i=0;i<DB.despues.length;i++) if(DB.despues[i].id === id) return DB.despues[i]; return null; }
+
+/* ---------- textos para el psicólogo ---------- */
+function cumplL(k){ return k === "si" ? "sí" : k === "rato" ? "a ratos" : k === "no" ? "no" : "sin marcar"; }
+function textoDespues(d){
+  if(!d) return "";
+  var a = d.antesId ? antesPorId(d.antesId) : null, L = [];
+  L.push("ME ACTIVO YO · " + (nom() ? nom() + " · " : "") + fechaCorta(d.date));
+  L.push(contexto(d) + (a && a.posicion ? " · " + posL(a.posicion) : ""));
+  if(a){
+    L.push("Antes: activación " + (a.activacion == null ? "-" : a.activacion) + "/10 · listón " + a.meta + "/10" + (a.ritual ? " · ritual hecho" : ""));
+    AREAS.forEach(function(x){ if(a.focos[x.k]){ var m = opcion(x, a.focos[x.k]) ? "" : estimDe(a, x.k); L.push("· " + x.l + ": " + a.focos[x.k] + (m ? " (miro: " + m + ")" : "") + " → " + cumplL(d.cumpl[x.k])); } });
+  } else L.push("Sin registro previo (Antes).");
+  if(a && a.retos && a.retos.length) L.push("Retos de partido: " + a.retos.map(function(r, i){ var hh = (d.retosHechos || [])[i] || 0; return retoL(r) + " " + hh + "/" + r.meta + (hh >= r.meta ? " ✓" : ""); }).join("; "));
+  if(d.atencion) L.push("Atención: " + atencionL(d.atencion));
+  L.push("Me exigí: " + d.exig + "/10 · me exigió el contexto: " + d.demanda + "/10");
+  L.push("Conectado: " + d.conexion + "/10 · disfrute: " + (d.disfrute == null ? "-" : d.disfrute) + "/10");
+  if(d.desconex.length) L.push("Me desconecté: " + d.desconex.join("; "));
+  if(d.vuelta.length) L.push("Volví: " + d.vuelta.join("; "));
+  if(a && a.lider) L.push("Gesto con el equipo: " + a.lider + " → " + cumplL(d.lider));
+  else if(d.lider) L.push("Gesto con el equipo: " + cumplL(d.lider));
+  if(d.liderTxt) L.push("Qué hice: " + d.liderTxt);
+  if(d.bien) L.push("Hice bien: " + d.bien);
+  if(d.proxima) L.push("Para la próxima: " + d.proxima);
+  return L.join("\n");
+}
+function textoSemana(){
+  var lista = DB.despues.filter(function(d){ return d.date >= haceDias(6); }), L = [];
+  L.push("ME ACTIVO YO · resumen de 7 días" + (nom() ? " · " + nom() : ""));
+  if(!lista.length){ L.push("Sin registros esta semana."); return L.join("\n"); }
+  var g = grupos(lista);
+  L.push("Registros: " + lista.length + " (Antes hechos: " + lista.filter(function(d){ return d.antesId; }).length + ")");
+  L.push("Exigencia propia media · A: " + nv(g.A) + " · B: " + nv(g.B) + " · partido fácil: " + nv(g.Pf) + " · partido igualado o exigente: " + nv(g.Pe));
+  L.push("Conectado medio: " + nv(media(lista.map(function(d){ return d.conexion; }))) + " · disfrute medio: " + nv(media(lista.map(function(d){ return d.disfrute; }))));
+  var rs = resumenRetos(lista);
+  if(rs.total) L.push("Retos de partido cumplidos: " + rs.ok + "/" + rs.total + " en " + rs.partidos + " partido(s)");
+  var conAt = lista.filter(function(d){ return d.atencion; });
+  if(conAt.length) L.push("Atención en la tarea: " + conAt.filter(function(d){ return d.atencion === "tarea"; }).length + "/" + conAt.length + " (fuera: " + conAt.filter(function(d){ return d.atencion === "fuera"; }).length + ")");
+  var f = lista.filter(function(d){ return d.demanda <= 5; });
+  L.push("Días de poca exigencia externa en que se activó él (≥7): " + f.filter(function(d){ return d.exig >= 7; }).length + "/" + f.length);
+  var pr = lista.map(function(d){ return d.proxima; }).filter(Boolean);
+  if(pr.length) L.push("Para la próxima: " + pr.join(" | "));
+  return L.join("\n");
+}
+function copiar(txt, btn){
+  function ok(){ if(btn){ var o = btn.textContent; btn.textContent = "✓ Copiado"; setTimeout(function(){ btn.textContent = o; }, 1600); } anunciar("Texto copiado"); }
+  function fb(){ var ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); ok(); }catch(e){} document.body.removeChild(ta); }
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok).catch(fb); else fb();
+}
+function enviarWA(txt){ window.open("https://wa.me/?text=" + encodeURIComponent((window.aprensConEnlace || String)(txt)), "_blank"); }
+
+/* ---------- copia de seguridad ---------- */
+function exportar(){
+  var blob = new Blob([JSON.stringify({ app:"me_activo_yo", v:1, fecha:hoy(), datos:DB }, null, 1)], { type:"application/json" });
+  var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "me-activo-yo-" + hoy() + ".json";
+  document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  msg("msgAj", "Copia descargada.");
+}
+function importar(file, input){
+  var r = new FileReader();
+  r.onload = function(){
+    try{
+      var o = JSON.parse(r.result), d = o && o.app === "me_activo_yo" ? o.datos : null;
+      if(!d || !Array.isArray(d.antes) || !Array.isArray(d.despues)) throw 0;
+      input.value = "";
+      if(!confirm("Se sustituirán los datos de este dispositivo por los de la copia. ¿Seguir?")) return;
+      DB = normalizarDatos(d); S.A = nuevoAntes(); S.D = nuevoDespues();
+      var ok = guardar(); sincronizarAprens();
+      aplicarTema(); render('[data-act="importar"]');
+      msg("msgAj", ok ? "Copia recuperada." : "La copia se ha leído, pero este dispositivo no permite guardarla (memoria llena o navegación privada).");
+    }catch(e){ msg("msgAj", "Este archivo no es una copia de «Me activo yo»."); }
+    input.value = "";
+  };
+  r.readAsText(file);
+}
+
+/* ---------- tema ---------- */
+function esOscuro(){ if(DB.settings.dark === null) return !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches); return !!DB.settings.dark; }
+function aplicarTema(){ document.documentElement.setAttribute("data-theme", esOscuro() ? "dark" : "light"); }
+
+/* ---------- ritual de activación (30 s) ---------- */
+var RIT = null, $ov = document.getElementById("ov");
+function pasosRitual(){
+  return [
+    { t:"Pies en el suelo", x:"Nota los tacos clavados en el césped y el peso en las piernas. Mueve un poco los dedos de los pies. Estás aquí.", s:10 },
+    { t:"Respira para encenderte", x:"Tres veces: coge aire por la nariz hasta llenar el pecho y suéltalo fuerte por la boca. No es para calmarte, es para activarte.", s:15 },
+    { t:"Tu palabra", x:"Mira un punto del campo y di por dentro «" + palabra() + "». El listón de hoy lo pones tú.", s:5 }
+  ];
+}
+function abrirRitual(){
+  RIT = { pasos:pasosRitual(), i:0, n:0, timer:null, volver:document.activeElement };
+  $ov.classList.add("on"); document.body.style.overflow = "hidden";
+  pasoRitual(); document.getElementById("ovSig").focus();
+}
+function pasoRitual(){
+  clearInterval(RIT.timer);
+  var p = RIT.pasos[RIT.i];
+  document.getElementById("ovP").textContent = "Paso " + (RIT.i+1) + " de " + RIT.pasos.length;
+  document.getElementById("ovT").textContent = p.t;
+  document.getElementById("ovX").textContent = p.x;
+  document.getElementById("ovSig").textContent = RIT.i < RIT.pasos.length-1 ? "Siguiente" : "Terminar";
+  RIT.n = p.s; tick();
+  RIT.timer = setInterval(function(){ RIT.n--; tick(); if(RIT.n <= 0){ clearInterval(RIT.timer); } }, 1000);
+}
+function tick(){
+  var p = RIT.pasos[RIT.i];
+  document.getElementById("ovN").textContent = Math.max(0, RIT.n);
+  document.getElementById("ovB").style.width = ((p.s - Math.max(0, RIT.n)) / p.s * 100) + "%";
+}
+function cerrarRitual(hecho){
+  if(!RIT) return;
+  clearInterval(RIT.timer); $ov.classList.remove("on"); document.body.style.overflow = "";
+  var volver = RIT.volver; RIT = null;
+  if(hecho && VIEW === "antes" && !S.hechoA){ S.A.ritual = true; render('[data-act="ritual"]'); anunciar("Ritual hecho"); }
+  else if(volver && volver.focus) volver.focus();
+}
+document.getElementById("ovSig").addEventListener("click", function(){
+  if(!RIT) return;
+  if(RIT.i < RIT.pasos.length-1){ RIT.i++; pasoRitual(); } else cerrarRitual(true);
+});
+document.getElementById("ovSalir").addEventListener("click", function(){ cerrarRitual(false); });
+$ov.addEventListener("keydown", function(e){
+  if(e.key === "Escape"){ cerrarRitual(false); return; }
+  if(e.key === "Tab"){
+    var f = [document.getElementById("ovSalir"), document.getElementById("ovSig")];
+    if(e.shiftKey && document.activeElement === f[0]){ e.preventDefault(); f[1].focus(); }
+    else if(!e.shiftKey && document.activeElement === f[1]){ e.preventDefault(); f[0].focus(); }
+  }
+});
+
+/* ---------- inicio ---------- */
+aplicarTema(); render();
+</script>
+<script src="../vendor/lz-string.min.js"></script>
+<script src="../js/enlace-panel.js"></script>
+<script src="../js/atras.js"></script>
+<script>
+/* «Atrás» paso a paso entre secciones (el plan y la lectura vuelven al formulario de su sección). */
+if(window.AprensAtras) AprensAtras.vigilar({
+  vista:function(){ return VIEW; },
+  ir:function(v){ if(VISTAS[v] && VIEW !== v){ if(RIT) cerrarRitual(false); go(v); } }
+});
+</script>
+</body>
+</html>
