@@ -32,9 +32,9 @@
       ids:["bajar_alerta","control_ira"] },
     { emoji:"🪜", label:"Superar miedos", desc:"Exposición gradual, paso a paso.",
       ids:["escalera_exposicion","salidas_paso_a_paso","cuerpo_en_alerta"] },
-    { emoji:"💼", label:"Trabajo", desc:"Sostener el día laboral sin arrastrar el cuerpo.",
+    { emoji:"💼", label:"Trabajo", id:"sec-trabajo", atajo:"💼 Trabajo", desc:"Sostener el día laboral sin arrastrar el cuerpo.",
       ids:["retorno_trabajo","toco_desde_dentro","llave_de_paso"] },
-    { emoji:"🚵", label:"Deporte", desc:"Rendir acompañando el cuerpo, no castigándolo. También para clubes, familias y entrenadores del deporte base.",
+    { emoji:"🚵", label:"Deporte", id:"sec-deporte", atajo:"⚽ Deporte", desc:"Rendir acompañando el cuerpo, no castigándolo. También para clubes, familias y entrenadores del deporte base.",
       ids:["pedalea_desde_dentro","entre_punto_y_punto","me_activo_yo","pares_tambien_juegan"],
       pdfs:[
         { emoji:"📘", nombre:"Guía para clubes de deporte base", desc:"«Deporte base: salud y rendimiento». Guía de trabajo psicológico con clubes: familias, entrenadores, jugadores y club.", url:"assets/pdf/guia-clubs-esport-aprens-es.pdf" },
@@ -755,7 +755,7 @@
       const secIco = g.img
         ? `<span class="hub-sec-thumb"><img src="${g.img}" alt="" loading="lazy"></span>`
         : `<span class="hub-sec-e">${g.emoji}</span>`;
-      seccionesEdad[edadDe(g)] = (seccionesEdad[edadDe(g)]||"") + `<div class="hub-sec">${secIco}<span class="hub-sec-t">${g.label}</span></div>
+      seccionesEdad[edadDe(g)] = (seccionesEdad[edadDe(g)]||"") + `<div class="hub-sec"${g.id ? ` id="${g.id}"` : ""}>${secIco}<span class="hub-sec-t">${g.label}</span></div>
         <div class="hub-sec-d">${g.desc}</div>
         <div class="hub-grid">${cards}</div>`;
     });
@@ -767,7 +767,10 @@
     // Los grupos «para todos» siguen a lo básico; cada edad lleva su título (el de «Para todos» va arriba).
     secciones += seccionesEdad.todos || "";
     EDADES.slice(1).forEach(e=>{ if(seccionesEdad[e.k]) secciones += `<h2 class="hub-edad" id="${e.id}">${e.t}</h2>` + seccionesEdad[e.k]; });
-    const navEdades = `<nav class="hub-edades" aria-label="Secciones por edades">${EDADES.filter(e=>e.k==="todos"||seccionesEdad[e.k]).map(e=>`<a href="#${e.id}" data-edad="${e.id}">${e.t}</a>`).join("")}</nav>`;
+    // Atajos por tema (Deporte, Trabajo…) junto a los de edad: llevan directos a su apartado.
+    // También se pueden enlazar desde fuera: aprens-app.netlify.app/#/sec/sec-deporte
+    const atajos = GRUPOS.filter(g=>g.atajo && g.id && g.ids.some(id=>byId[id])).map(g=>({ id:g.id, t:g.atajo }));
+    const navEdades = `<nav class="hub-edades" aria-label="Secciones por edades y temas">${EDADES.filter(e=>e.k==="todos"||seccionesEdad[e.k]).concat(atajos).map(e=>`<a href="#${e.id}" data-edad="${e.id}">${e.t}</a>`).join("")}</nav>`;
 
     const focoBanner = focoPauta && ["L","D","C"].includes(focoPauta)
       ? `<div class="aviso" style="margin-bottom:16px">🎯 <b>Foco de esta semana:</b> ${({L:"Latencia",D:"Densidad",C:"Continuidad"})[focoPauta]}. Tu psicólogo/a te ha pautado prestar atención especial a este parámetro.</div>`
@@ -811,7 +814,7 @@
     if(window.AprensAcceso) AprensAcceso.montar(document.getElementById("acceso"));
     // Los enlaces del índice por edades bajan al apartado sin cambiar la ruta (#/) de la app.
     screen.querySelectorAll(".hub-edades a").forEach(a=>a.addEventListener("click", e=>{
-      e.preventDefault(); const d=document.getElementById(a.dataset.edad); if(d) d.scrollIntoView({behavior:"smooth", block:"start"});
+      e.preventDefault(); const d=document.getElementById(a.dataset.edad); if(d) irASeccion(d);
     }));
     montarNucleoAIS();
     montarVineta();
