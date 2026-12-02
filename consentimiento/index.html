@@ -5,31 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Consentimiento · APRENS Psicología</title>
-<style>
-  :root { --paper:#f4f6f9; --card:#fff; --ink:#22303f; --muted:#5d6b7c; --line:#dfe4ec; --blau:#3d69ab; --blau-fosc:#2f5590; --lila:#6d5aa8; --lila-fosc:#584791; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width:560px; margin:0 auto; padding:32px 16px 48px; }
-  header { text-align:center; margin-bottom:24px; }
-  header img { width:88px; height:auto; }
-  h1 { font-size:1.45rem; margin:12px 0 4px; }
-  .sub { color:var(--muted); margin:0; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:20px; }
-  .card p { margin:0 0 12px; }
-  .card p:last-child { margin-bottom:0; }
-  .botons { display:grid; gap:12px; margin:20px 0; }
-  .boto { display:block; text-decoration:none; color:#fff; border-radius:12px; padding:16px 18px; font-weight:600; font-size:1.1rem; }
-  .boto small { display:block; font-weight:400; font-size:.92rem; opacity:.95; margin-top:2px; }
-  .adultos { background:var(--blau); }
-  .adultos:hover { background:var(--blau-fosc); }
-  .menores { background:var(--lila); }
-  .menores:hover { background:var(--lila-fosc); }
-  .boto:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
-  h2 { font-size:1.1rem; margin:0 0 10px; }
-  ul { margin:0; padding-left:1.2em; }
-  li { margin-bottom:6px; }
-  footer { color:var(--muted); font-size:.85rem; text-align:center; }
-</style>
+<link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 <main>
@@ -39,19 +15,17 @@
     <p class="sub">Para completar antes de la primera sesión</p>
   </header>
 
-  <nav class="botons" aria-label="Documentos">
-    <a class="boto adultos" href="adultos.pdf">Adultos<small>Si la persona atendida eres tú</small></a>
-    <a class="boto menores" href="menores.pdf">Menores<small>Con progenitores o tutores separados (firman los dos)</small></a>
+  <section class="card">
+    <h2>Rellénalo y fírmalo aquí</h2>
+    <p>Escribe tus datos, firma con el dedo en la pantalla y te saldrá el documento ya firmado para enviármelo.</p>
+  </section>
+
+  <nav class="botons" aria-label="Rellenar y firmar">
+    <a class="boto adultos" href="firmar.html?doc=adultos">Adultos<small>Si la persona atendida eres tú</small></a>
+    <a class="boto menores" href="firmar.html?doc=menores">Menores<small>Con progenitores o tutores separados (firman los dos)</small></a>
   </nav>
 
-  <section class="card">
-    <h2>Cómo rellenarlo</h2>
-    <ul>
-      <li>Tómate unos minutos para leerlo con calma y rellenarlo con atención.</li>
-      <li>Desde el móvil: toca cada casilla para escribir y firma con la opción «Firmar» o «Marcación». En Android, ábrelo con Google Drive o Adobe Acrobat.</li>
-      <li>Después, reenvíamelo por WhatsApp, o imprímelo y tráelo firmado el día de la primera sesión.</li>
-    </ul>
-  </section>
+  <p class="alternativa">¿Prefieres el PDF? Descarga el de <a href="adultos.pdf">adultos</a> o el de <a href="menores.pdf">menores</a> para imprimirlo o rellenarlo con tu app de PDF.</p>
 
   <section class="card">
     <p>Si tienes cualquier duda, me escribes y lo vemos.</p>

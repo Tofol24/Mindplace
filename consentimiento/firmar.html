@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Firmar consentimiento · APRENS Psicología</title>
+<link rel="stylesheet" href="estilos.css">
+<script src="vendor/pdf-lib-1.17.1.min.js" defer></script>
+<script src="firmar.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <img src="logo.png" alt="APRENS Psicología" width="193" height="200">
+    <h1>Consentimiento y protección de datos</h1>
+    <p class="sub" id="subtitol">Adultos</p>
+  </header>
+
+  <noscript><p class="error">Para firmar aquí hace falta tener JavaScript activado. También puedes descargar el PDF desde la <a href="./">página anterior</a>.</p></noscript>
+
+  <form id="formulari" novalidate>
+    <section class="card">
+      <p>Lo que escribas se queda en tu móvil: el documento firmado se prepara aquí mismo y no se envía a ningún sitio hasta que tú lo mandes.</p>
+      <p><a id="enllac-pdf" href="adultos.pdf" target="_blank" rel="noopener">Leer el documento completo (PDF)</a></p>
+    </section>
+
+    <div id="errors" class="error" role="alert" tabindex="-1" hidden></div>
+
+    <section class="card">
+      <fieldset>
+        <legend id="llegenda-pacient">Paciente</legend>
+        <div class="fila">
+          <div>
+            <label for="paciente">Nombre y apellidos</label>
+            <input type="text" id="paciente" name="paciente" autocomplete="off" required maxlength="100">
+          </div>
+          <div>
+            <label for="nif">NIF <span class="opcional" id="nif-opcional" hidden>(si tiene)</span></label>
+            <input type="text" id="nif" name="nif" autocomplete="off" autocapitalize="characters" maxlength="100">
+          </div>
+        </div>
+        <div class="fila">
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="off" inputmode="email" maxlength="100">
+          </div>
+          <div>
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono" autocomplete="off" inputmode="tel" maxlength="100">
+          </div>
+        </div>
+        <label for="direccion">Dirección</label>
+        <input type="text" id="direccion" name="direccion" autocomplete="off" maxlength="100">
+      </fieldset>
+    </section>
+
+    <section class="card" data-doc="adultos">
+      <fieldset>
+        <legend>Representante legal <span class="opcional">(solo si procede)</span></legend>
+        <div class="fila">
+          <div>
+            <label for="representante">Nombre y apellidos <span class="opcional">(opcional)</span></label>
+            <input type="text" id="representante" name="representante" autocomplete="off" maxlength="100">
+          </div>
+          <div>
+            <label for="dni_representante">DNI <span class="opcional">(opcional)</span></label>
+            <input type="text" id="dni_representante" name="dni_representante" autocomplete="off" autocapitalize="characters" maxlength="100">
+          </div>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="card" data-doc="menores" hidden>
+      <fieldset>
+        <legend>Representante legal 1</legend>
+        <div class="fila">
+          <div>
+            <label for="representante1">Nombre y apellidos</label>
+            <input type="text" id="representante1" name="representante1" autocomplete="off" maxlength="100">
+          </div>
+          <div>
+            <label for="dni1">DNI</label>
+            <input type="text" id="dni1" name="dni1" autocomplete="off" autocapitalize="characters" maxlength="100">
+          </div>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="card" data-doc="menores" hidden>
+      <fieldset>
+        <legend>Representante legal 2</legend>
+        <div class="fila">
+          <div>
+            <label for="representante2">Nombre y apellidos</label>
+            <input type="text" id="representante2" name="representante2" autocomplete="off" maxlength="100">
+          </div>
+          <div>
+            <label for="dni2">DNI</label>
+            <input type="text" id="dni2" name="dni2" autocomplete="off" autocapitalize="characters" maxlength="100">
+          </div>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="card">
+      <fieldset>
+        <legend>Opciones <span class="opcional">(marca las que quieras)</span></legend>
+        <label class="check"><input type="checkbox" id="opcion1" name="opcion1">
+          <span>Marcando esta opción usted autoriza expresamente recibir las sesiones de atención psicológica mediante la Herramienta de Comunicaciones Doctoralia Software, WhatsApp. La presente herramienta de comunicaciones cuenta con un sistema de cifrado que garantiza la confidencialidad de las sesiones de atención psicológica recibidas.</span></label>
+        <label class="check"><input type="checkbox" id="opcion2" name="opcion2">
+          <span>Marcando esta opción usted consiente expresamente el envío de informes y documentación de los servicios de atención psicológica prestados mediante <span id="opcion2-mitja">correo electrónico y/o WhatsApp</span>.</span></label>
+      </fieldset>
+    </section>
+
+    <section class="card">
+      <div class="fila">
+        <div>
+          <label for="lugar">Lugar</label>
+          <input type="text" id="lugar" name="lugar" autocomplete="off" required maxlength="100">
+        </div>
+        <div>
+          <label for="fecha">Fecha</label>
+          <input type="text" id="fecha" name="fecha" autocomplete="off" required maxlength="100">
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="etiqueta" id="etiqueta-firma1">Firma del paciente o representante legal</span>
+      <div class="firma" id="firma1">
+        <canvas role="img" aria-label="Recuadro de firma del paciente o representante legal"></canvas>
+        <span class="pista" aria-hidden="true">Firma aquí con el dedo</span>
+      </div>
+      <div class="firma-accions"><button type="button" class="secundari" data-esborra="firma1">Borrar firma</button></div>
+      <p class="ajuda">Si no puedes firmar en la pantalla, descarga el <a id="enllac-pdf2" href="adultos.pdf">PDF</a> para firmarlo con tu app de PDF o imprimirlo.</p>
+
+      <div data-doc="menores" hidden>
+        <span class="etiqueta" id="etiqueta-firma2">Firma del representante legal 2</span>
+        <div class="firma" id="firma2">
+          <canvas role="img" aria-label="Recuadro de firma del representante legal 2"></canvas>
+          <span class="pista" aria-hidden="true">Firma aquí con el dedo</span>
+        </div>
+        <div class="firma-accions"><button type="button" class="secundari" data-esborra="firma2">Borrar firma</button></div>
+        <p class="ajuda">Si el otro progenitor no está contigo, puede abrir este mismo enlace en su móvil y firmar el suyo.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <label class="check"><input type="checkbox" id="llegit" name="llegit" required>
+        <span>He leído la información sobre el tratamiento de mis datos personales del documento.</span></label>
+    </section>
+
+    <div class="botons">
+      <button type="submit" class="boto adultos" id="genera">Preparar el documento firmado</button>
+    </div>
+  </form>
+
+  <section class="card ok" id="resultat" hidden tabindex="-1">
+    <h2>Documento listo</h2>
+    <p id="resultat-text">Ahora envíamelo por WhatsApp.</p>
+    <div class="botons">
+      <button type="button" class="boto adultos" id="comparteix" hidden>Enviar por WhatsApp u otra app</button>
+      <a class="boto adultos" id="descarrega" href="#" download>Descargar el PDF firmado</a>
+    </div>
+    <p class="ajuda" id="ajuda-descarrega">Si lo descargas, después adjúntalo en el chat de WhatsApp conmigo (clip → Documento).</p>
+    <p><button type="button" class="secundari" id="torna">Volver a editar</button></p>
+  </section>
+
+  <footer>APRENS · Psicología · Responsable: Cristóbal Villalonga Melis</footer>
+</main>
+</body>
+</html>
