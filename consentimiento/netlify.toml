@@ -1,0 +1,8 @@
+# APRENS · consentimiento.aprens.net (sitio Netlify independiente: "aprens-consentimiento")
+# Página con los dos documentos de consentimiento y protección de datos (en blanco).
+# Estático, sin compilación. No se indexa (ver _headers y robots.txt).
+# Publicación manual: subir esta carpeta al sitio aprens-consentimiento, NUNCA a aprens-portada.
+[build]
+  base = "consentimiento"
+  publish = "."
+  command = ""
