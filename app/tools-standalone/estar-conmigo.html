@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#4A6B4F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Estar conmigo">
+<title>Aprender a estar conmigo y con quien quiero · APRENS</title>
+<style>
+:root{
+  --salvia:#6F8F72; --salviaOsc:#456649; --salviaLt:#E5EDE3;
+  --terra:#C2714F; --terraOsc:#9E5134; --terraLt:#F6E6DB;
+  --crema:#FAF6EF; --papel:#FFFDF9; --tinta:#2A2925; --gris:#57534B; --linea:#E6DED1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--crema);color:var(--tinta);font-size:19px;line-height:1.6;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+.serif{font-family:'Playfair Display','Lora',Georgia,serif}
+.header{background:var(--salviaOsc);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(69,102,73,.25)}
+.hlogo{width:40px;height:40px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--salviaOsc);font-size:15px;font-family:'Playfair Display',Georgia,serif;flex-shrink:0}
+.htitle{font-family:'Playfair Display',Georgia,serif;font-size:18px;font-weight:700;line-height:1.2}
+.hsub{font-size:14px;opacity:.85}
+.hback{margin-left:auto;background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.5);border-radius:30px;padding:9px 16px;font:600 16px system-ui,sans-serif;cursor:pointer;display:none}
+.wrap{max-width:620px;margin:0 auto;padding:22px 16px calc(70px + env(safe-area-inset-bottom))}
+.screen{display:none;animation:fade .35s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--papel);border-radius:20px;padding:24px 22px;box-shadow:0 4px 22px rgba(60,50,30,.07);margin-bottom:18px;border:1px solid var(--linea)}
+.kicker{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--terraOsc);margin-bottom:8px}
+h1{font-family:'Playfair Display',Georgia,serif;font-size:30px;line-height:1.2;font-weight:700;color:var(--salviaOsc);margin-bottom:10px}
+h2{font-family:'Playfair Display',Georgia,serif;font-size:25px;line-height:1.25;font-weight:700;color:var(--salviaOsc);margin-bottom:12px}
+h3{font-size:20px;font-weight:700;margin-bottom:8px;color:var(--tinta)}
+p{margin-bottom:12px}
+.muted{color:var(--gris)}
+.lema{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:22px;line-height:1.45;color:var(--salviaOsc);background:var(--salviaLt);border-left:5px solid var(--terra);border-radius:0 14px 14px 0;padding:18px 18px}
+.btn{border:none;border-radius:30px;font-family:system-ui,sans-serif;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;-webkit-appearance:none;touch-action:manipulation;transition:transform .12s, box-shadow .2s;font-size:19px;min-height:58px;padding:14px 24px;width:100%;text-align:center;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.bp{background:var(--salviaOsc);color:#fff;box-shadow:0 4px 14px rgba(69,102,73,.3)}
+.bt{background:var(--terraOsc);color:#fff;box-shadow:0 4px 14px rgba(158,81,52,.28)}
+.bs{background:#fff;color:var(--salviaOsc);border:2px solid var(--salviaOsc)}
+.bstop{background:#fff;color:var(--terraOsc);border:2px solid var(--terraOsc)}
+.bwa{background:#1E9E52;color:#fff}
+.bcopy{background:#fff;color:var(--gris);border:2px solid var(--linea)}
+.stack>*+*{margin-top:12px}
+.big-choice{display:block;text-align:left;border-radius:22px;padding:22px 20px;border:none;width:100%;cursor:pointer;font-family:inherit;color:#fff;margin-bottom:14px;box-shadow:0 6px 20px rgba(60,50,30,.12)}
+.big-choice .t{font-family:'Playfair Display',Georgia,serif;font-size:25px;font-weight:700;display:flex;align-items:center;gap:12px}
+.big-choice .s{font-size:17px;opacity:.95;margin-top:6px}
+.big-choice svg{width:44px;height:44px;flex-shrink:0}
+.bc1{background:linear-gradient(135deg,#5C7E60,#456649)}
+.bc2{background:linear-gradient(135deg,#B8694A,#9E5134)}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.linkbox{background:var(--papel);border:2px solid var(--linea);border-radius:18px;padding:16px;font:600 18px system-ui,sans-serif;color:var(--salviaOsc);cursor:pointer;text-align:center;min-height:70px}
+.soft{background:var(--terraLt);border-radius:16px;padding:16px 18px;color:var(--terraOsc);font-size:18px;margin-bottom:18px;display:none}
+.soft b{display:block;margin-bottom:4px}
+.pwa{background:#fff;border:2px dashed var(--salvia);border-radius:16px;padding:14px 16px;font-size:17px;margin-bottom:18px;color:var(--gris);position:relative}
+.pwa button{background:none;border:none;color:var(--salviaOsc);font:600 16px system-ui,sans-serif;margin-top:6px;cursor:pointer;text-decoration:underline}
+.two{display:grid;gap:12px}
+.col{border-radius:16px;padding:16px 18px}
+.col.v{background:#F3ECE6;border:2px solid #E3D3C6}
+.col.a{background:var(--salviaLt);border:2px solid #C9D8C6}
+.col h3{font-size:19px}
+.col ul{list-style:none}
+.col li{padding:5px 0;font-size:18px}
+.col.v li::before{content:"· ";color:var(--terraOsc);font-weight:700}
+.col.a li::before{content:"· ";color:var(--salviaOsc);font-weight:700}
+.nav{display:flex;gap:10px;margin-top:6px}
+.nav .btn{flex:1}
+.dots{display:flex;gap:7px;justify-content:center;margin:0 0 16px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--linea);display:block}
+.dots i.on{background:var(--terra);width:26px;border-radius:6px}
+/* práctica */
+.stepicon{width:96px;height:96px;margin:4px auto 14px;display:block}
+.stepnum{text-align:center;font-size:16px;font-weight:700;color:var(--terraOsc);letter-spacing:.1em}
+.steptitle{text-align:center;font-family:'Playfair Display',Georgia,serif;font-size:32px;color:var(--salviaOsc);font-weight:700;margin:4px 0 12px}
+.steptext{font-size:20px;text-align:center;line-height:1.6}
+.steptext p{margin-bottom:10px}
+.opt{display:flex;gap:10px;margin:14px 0}
+.opt button{flex:1;border-radius:16px;border:2px solid var(--linea);background:#fff;font:600 18px system-ui,sans-serif;padding:14px 6px;cursor:pointer;color:var(--tinta);min-height:58px}
+.opt button.sel{border-color:var(--salviaOsc);background:var(--salviaLt);color:var(--salviaOsc)}
+.ring{position:relative;width:170px;height:170px;margin:14px auto}
+.ring svg{transform:rotate(-90deg)}
+.ring .lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;font-family:'Playfair Display',Georgia,serif;font-size:36px;color:var(--salviaOsc)}
+.ring .lbl small{font:500 15px system-ui,sans-serif;color:var(--gris)}
+.phrase-card{background:linear-gradient(160deg,var(--salviaLt),#F3F0E6);border-radius:22px;padding:34px 24px;text-align:center;min-height:190px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',Georgia,serif;font-size:27px;line-height:1.35;color:var(--salviaOsc);border:1px solid #D3DFD0}
+.phrase-card.t2{background:linear-gradient(160deg,var(--terraLt),#F7F1E8);color:var(--terraOsc);border-color:#EBD3C3;font-size:23px}
+.counter{text-align:center;color:var(--gris);font-size:16px;margin:10px 0}
+.exito{background:var(--salviaOsc);color:#fff;border-radius:20px;padding:22px;margin-bottom:18px}
+.exito .k{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-bottom:6px}
+.exito p{font-family:'Playfair Display',Georgia,serif;font-size:21px;line-height:1.45;margin:0}
+.exito.t{background:var(--terraOsc)}
+.aviso{background:#fff;border:2px solid var(--linea);border-left:5px solid var(--terra);border-radius:0 14px 14px 0;padding:14px 16px;font-size:17px;color:var(--gris)}
+.aviso b{color:var(--tinta)}
+.done{text-align:center}
+.done .ok{width:84px;height:84px;margin:0 auto 10px;display:block}
+table.cmp{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:17px}
+table.cmp th{font-size:15px;text-transform:uppercase;letter-spacing:.05em;padding:0 8px 4px;text-align:left}
+table.cmp th:first-child{color:var(--gris)}
+table.cmp th:last-child{color:var(--terraOsc)}
+table.cmp td{padding:12px 10px;vertical-align:top;line-height:1.4}
+table.cmp td:first-child{background:#F1EEE8;border-radius:12px 0 0 12px;color:var(--gris)}
+table.cmp td:last-child{background:var(--terraLt);border-radius:0 12px 12px 0;color:var(--terraOsc);font-weight:600}
+.steps5{list-style:none;counter-reset:s}
+.steps5 li{counter-increment:s;position:relative;padding:12px 0 12px 54px;border-bottom:1px solid var(--linea)}
+.steps5 li:last-child{border:none}
+.steps5 li::before{content:counter(s);position:absolute;left:0;top:12px;width:38px;height:38px;border-radius:50%;background:var(--terraLt);color:var(--terraOsc);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:18px}
+.steps5 b{display:block;font-size:19px}
+.steps5 span{color:var(--gris);font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--salviaLt);color:var(--salviaOsc);border-radius:30px;padding:8px 14px;font-size:17px;font-weight:600}
+/* registro */
+.day{border:2px solid var(--linea);border-radius:18px;padding:16px;margin-bottom:12px;background:#fff}
+.day.today{border-color:var(--salvia);box-shadow:0 0 0 3px var(--salviaLt)}
+.dayh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.dayh b{font-size:19px}
+.dayh small{color:var(--terraOsc);font-weight:700;font-size:15px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;font-size:17px}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:46px;height:46px;border-radius:50%;border:2px solid var(--salviaOsc);background:#fff;color:var(--salviaOsc);font-size:24px;font-weight:700;cursor:pointer;line-height:1}
+.stepper output{min-width:24px;text-align:center;font-weight:700;font-size:21px}
+.tog{min-width:92px;height:46px;border-radius:30px;border:2px solid var(--linea);background:#fff;font:600 17px system-ui,sans-serif;cursor:pointer;color:var(--gris)}
+.tog.yes{background:var(--terraLt);border-color:var(--terra);color:var(--terraOsc)}
+textarea{width:100%;border:2px solid var(--linea);border-radius:14px;padding:12px;font:400 17px system-ui,sans-serif;resize:vertical;min-height:62px;background:var(--crema);color:var(--tinta);margin-top:6px}
+textarea:focus{outline:none;border-color:var(--salvia)}
+.cbox{background:var(--crema);border:2px solid var(--linea);border-radius:14px;padding:14px;font-size:16px;line-height:1.6;white-space:pre-wrap;word-break:break-word;max-height:260px;overflow-y:auto;margin-bottom:14px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(30px);background:var(--tinta);color:#fff;padding:14px 22px;border-radius:30px;font-size:17px;opacity:0;transition:all .3s;z-index:99;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.foot{text-align:center;font-size:15px;color:var(--gris);margin-top:18px}
+.illu{display:block;margin:0 auto 6px;width:100%;max-width:300px;height:auto}
+.small{font-size:16px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="hlogo">ap</div>
+  <div>
+    <div class="htitle">Estar conmigo y con quien quiero</div>
+    <div class="hsub">APRENS Psicologia · TEC · AIS</div>
+  </div>
+  <button class="hback" id="hback" onclick="go('home')">Inicio</button>
+</div>
+
+<div class="wrap">
+
+<!-- ============ INICIO ============ -->
+<section class="screen on" id="home">
+  <svg class="illu" viewBox="0 0 300 150" aria-hidden="true">
+    <circle cx="150" cy="80" r="62" fill="#E5EDE3"/>
+    <path d="M40 140 Q150 112 260 140" stroke="#C2714F" stroke-width="2" fill="none" opacity=".5"/>
+    <!-- mujer sentada, línea adulta -->
+    <circle cx="128" cy="52" r="13" fill="none" stroke="#456649" stroke-width="3"/>
+    <path d="M118 48 q10 -16 22 -2" stroke="#456649" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M128 66 q-16 20 -12 46 h34 q4 -26 -10 -46" fill="#F6E6DB" stroke="#456649" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M124 80 q6 12 16 8" stroke="#456649" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M116 112 h48 l6 20" stroke="#456649" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- segunda figura, a su lado -->
+    <circle cx="182" cy="58" r="11" fill="none" stroke="#9E5134" stroke-width="3"/>
+    <path d="M182 70 q14 18 10 42 h-26 q-2 -24 16 -42" fill="#E5EDE3" stroke="#9E5134" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M166 112 l-4 20" stroke="#9E5134" stroke-width="3" stroke-linecap="round"/>
+    <path d="M156 90 q6 4 12 0" stroke="#C2714F" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg>
+  <div class="kicker">Mis dos pequeñas prácticas de esta semana</div>
+  <h1>Aprender a estar conmigo y con quien quiero</h1>
+  <p class="lema">He aprendido durante toda mi vida a cuidar de los demás. Ahora también puedo aprender a estar conmigo, cuidarme y dejarme querer.</p>
+  <div style="height:20px"></div>
+
+  <div class="soft" id="softBanner"></div>
+
+  <button class="big-choice bc1" onclick="go('a1')">
+    <span class="t"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="14" r="6"/><path d="M14 40c0-10 4-16 10-16s10 6 10 16"/><path d="M20 30c2 2 6 2 8 0"/></svg>Quiero acompañarme</span>
+    <span class="s">Estar conmigo cuando aparece una sensación o una preocupación</span>
+  </button>
+  <button class="big-choice bc2" onclick="go('b1')">
+    <span class="t"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="16" cy="15" r="5"/><circle cx="32" cy="17" r="5"/><path d="M7 40c0-8 4-13 9-13s9 5 9 13"/><path d="M23 40c0-7 4-12 9-12s9 5 9 12"/></svg>Quiero conectar con mi hija</span>
+    <span class="s">Compartir lo que siento y escuchar sin tener que resolver</span>
+  </button>
+
+  <div class="links">
+    <button class="linkbox" onclick="go('reg')">Mi semana</button>
+    <button class="linkbox" onclick="go('int')">Lo que une las dos prácticas</button>
+  </div>
+
+  <div class="pwa" id="pwaBox" style="margin-top:18px">
+    <b>Tenerla siempre a mano.</b> Puedes añadir esta guía a la pantalla de inicio del móvil: en el menú del navegador, toca «Añadir a pantalla de inicio».
+    <br><button onclick="activarAvisos()">Recibir un recordatorio amable en mis momentos del día</button>
+    <br><button onclick="ocultarPwa()">Ocultar este aviso</button>
+  </div>
+  <p class="foot">Tus anotaciones se guardan solo en este teléfono.<br>Centre APRENS · Inca</p>
+</section>
+
+<!-- ============ TAREA 1 ============ -->
+<section class="screen" id="a1">
+  <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="kicker">Tarea 1 · Mi relación conmigo</div>
+  <h2>No necesito huir de lo que siento. Puedo aprender a acompañarme.</h2>
+  <p>Cuando noto algo en el cuerpo, puedo mirarlo de dos maneras muy diferentes.</p>
+  <div class="two">
+    <div class="col v"><h3>Vigilar mi cuerpo</h3><ul>
+      <li>¿Qué me pasa?</li><li>¿Y si tengo algo grave?</li><li>¿Cuándo desaparecerá?</li><li>¿Qué hago para dejar de sentirlo?</li></ul></div>
+    <div class="col a"><h3>Acompañar mi cuerpo</h3><ul>
+      <li>Estoy notando una sensación.</li><li>Puedo observarla sin interpretarla.</li><li>No necesito resolverlo todo ahora.</li><li>Puedo seguir con mi día.</li></ul></div>
+  </div>
+  <p style="margin-top:16px" class="lema">No es lo mismo mirar hacia dentro para buscar una amenaza que mirar hacia dentro para acompañarme.</p>
+  <div style="height:16px"></div>
+  <div class="nav"><button class="btn bp" onclick="go('a2')">Siguiente</button></div>
+</section>
+
+<section class="screen" id="a2">
+  <div class="dots"><i></i><i class="on"></i><i></i><i></i></div>
+  <div class="kicker">El león que imagina mi mente</div>
+  <svg class="illu" viewBox="0 0 300 120" aria-hidden="true">
+    <rect x="10" y="20" width="130" height="86" rx="16" fill="#F6E6DB"/>
+    <text x="75" y="52" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#9E5134" font-weight="700">LO QUE ANTICIPO</text>
+    <path d="M52 80 q23 -24 46 0" stroke="#9E5134" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="4 6"/>
+    <rect x="160" y="20" width="130" height="86" rx="16" fill="#E5EDE3"/>
+    <text x="225" y="52" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#456649" font-weight="700">LO QUE PASA AHORA</text>
+    <circle cx="225" cy="80" r="12" fill="none" stroke="#456649" stroke-width="3"/>
+  </svg>
+  <div class="card">
+    <p>Cuando mi mente imagina una amenaza, mi cuerpo puede reaccionar como si tuviera <b>un león delante</b>.</p>
+    <p>La preocupación constante mantiene esa alerta encendida, aunque en este momento no esté delante de aquello que temo.</p>
+    <p style="margin:0">No necesito convencerme de que nunca pasará nada malo. Puedo aprender a distinguir <b>lo que está ocurriendo ahora</b> de lo que mi mente está anticipando.</p>
+  </div>
+  <p class="lema">Puedo ocuparme de mi salud sin vivir todo el día anticipando los resultados.</p>
+  <div style="height:16px"></div>
+  <div class="nav"><button class="btn bs" onclick="go('a1')">Atrás</button><button class="btn bp" onclick="go('a3')">Siguiente</button></div>
+</section>
+
+<section class="screen" id="a3">
+  <div class="dots"><i></i><i></i><i class="on"></i><i></i></div>
+  <div class="kicker">La práctica</div>
+  <h2>Cinco pasos, entre 30 segundos y 1 minuto</h2>
+  <ol class="steps5">
+    <li><b>Me detengo</b><span>Dejo de hacer cosas unos segundos.</span></li>
+    <li><b>Respiro</b><span>De manera natural, sin forzar nada.</span></li>
+    <li><b>Siento</b><span>Observo una sensación, sin analizarla.</span></li>
+    <li><b>Me acompaño</b><span>Me quedo con ella con paciencia y cariño.</span></li>
+    <li><b>Continúo viviendo</b><span>Vuelvo a lo que estaba haciendo.</span></li>
+  </ol>
+  <div class="card" style="margin-top:16px">
+    <h3>Cuándo, si me va bien</h3>
+    <div class="chips"><span>Al levantarme</span><span>Después del paseo de la mañana</span><span>Durante la tarde</span><span>Antes de acostarme</span></div>
+    <p class="muted small" style="margin:12px 0 0">Entre 3 y 4 veces al día. No es una obligación más: si un día no puedo, no pasa nada.</p>
+  </div>
+  <div class="stack">
+    <button class="btn bp" onclick="startPractice()">Empezar la práctica ahora</button>
+    <button class="btn bs" onclick="go('a4')">Ver mis frases de acompañamiento</button>
+  </div>
+</section>
+
+<section class="screen" id="a4">
+  <div class="dots"><i></i><i></i><i></i><i class="on"></i></div>
+  <div class="kicker">Frases de acompañamiento</div>
+  <p class="muted">Elijo una frase breve, la digo por dentro y vuelvo a sentir. No hace falta convertirlo en una conversación con mi mente.</p>
+  <div class="phrase-card" id="phA"></div>
+  <div class="counter" id="phAc"></div>
+  <div class="nav"><button class="btn bs" onclick="phrase('A',-1)">Anterior</button><button class="btn bs" onclick="phrase('A',1)">Siguiente frase</button></div>
+  <div style="height:18px"></div>
+  <div class="exito"><div class="k">Cómo sé que lo he hecho bien</div>
+    <p>El ejercicio no está bien hecho porque haya desaparecido la molestia. Está bien hecho cuando he podido dedicarme unos instantes de presencia sin entrar en la lucha, la comprobación o la huida.</p></div>
+  <div class="aviso"><b>Cuidar también la salud.</b> Esta práctica no sustituye al seguimiento médico. Mantengo mis pruebas y revisiones. Si aparece algo nuevo, claramente diferente o que empeora, lo consulto con mi médico. Si noto una dificultad para respirar intensa, busco atención urgente (112).</div>
+  <div style="height:16px"></div>
+  <div class="stack"><button class="btn bp" onclick="startPractice()">Hacer la práctica</button><button class="btn bs" onclick="go('home')">Volver al inicio</button></div>
+</section>
+
+<!-- práctica guiada -->
+<section class="screen" id="prac">
+  <div class="dots" id="pdots"></div>
+  <div id="pbody"></div>
+  <div class="stack" id="pnav"></div>
+  <div style="height:12px"></div>
+  <button class="btn bstop" onclick="stopPractice()">Terminar ahora</button>
+</section>
+
+<section class="screen" id="pdone">
+  <div class="card done">
+    <svg class="ok" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#E5EDE3"/><path d="M26 44c6 8 10 12 16 12s14-10 16-20" stroke="#456649" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="42" cy="30" r="5" fill="#C2714F"/></svg>
+    <h2>Ahora vuelvo a mi día</h2>
+    <p>No hace falta comprobar si la sensación se ha ido. No necesito encontrarme perfectamente para seguir con lo que tiene sentido para mí.</p>
+    <button class="btn bp" onclick="markAIS()">He dedicado un momento a estar conmigo</button>
+    <div style="height:12px"></div>
+    <button class="btn bs" onclick="go('home')">Volver al inicio sin anotarlo</button>
+  </div>
+</section>
+
+<!-- ============ TAREA 2 ============ -->
+<section class="screen" id="b1">
+  <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <div class="kicker">Tarea 2 · Mi relación con mi hija</div>
+  <h2>No solo quiero cuidar a mi hija. También quiero que pueda sentir mi cariño y conocer cómo estoy.</h2>
+  <div class="card">
+    <p>Durante muchos años he expresado mi amor haciendo: preocupándome, ayudando, organizando, preguntando si necesitan algo, estando pendiente de todo.</p>
+    <p><b>Son formas válidas de querer.</b></p>
+    <p style="margin:0">Ahora puedo añadir otras: la presencia, las palabras, la escucha y la honestidad sobre lo que siento. No se trata de dejar de ser quien soy, sino de ampliar mi manera de estar con ella.</p>
+  </div>
+  <div class="nav"><button class="btn bt" onclick="go('b2')">Siguiente</button></div>
+</section>
+
+<section class="screen" id="b2">
+  <div class="dots"><i></i><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="kicker">Dos maneras de hablar</div>
+  <p class="muted">Las dos son necesarias. La segunda acompaña a la primera.</p>
+  <table class="cmp">
+    <tr><th>Lo práctico</th><th>Lo que siento</th></tr>
+    <tr><td>¿Has comido?</td><td>Me gusta saber de ti.</td></tr>
+    <tr><td>¿Qué tienes que hacer hoy?</td><td>¿Cómo te estás sintiendo estos días?</td></tr>
+    <tr><td>¿A qué hora vendrás?</td><td>Me hace ilusión pasar un rato contigo.</td></tr>
+    <tr><td>¿Necesitas que te haga algo?</td><td>Quiero que sepas que te quiero.</td></tr>
+    <tr><td>¿Por qué no me llamas?</td><td>Me gustaría compartir más momentos contigo.</td></tr>
+    <tr><td>Siempre estás ocupada.</td><td>Echo de menos algunos momentos juntas.</td></tr>
+  </table>
+  <div style="height:10px"></div>
+  <div class="nav"><button class="btn bs" onclick="go('b1')">Atrás</button><button class="btn bt" onclick="go('b3')">Siguiente</button></div>
+</section>
+
+<section class="screen" id="b3">
+  <div class="dots"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+  <div class="kicker">Antes de hablar con ella</div>
+  <h2>Cinco pasos de honestidad emocional</h2>
+  <ol class="steps5">
+    <li><b>Me detengo</b><span>No respondo enseguida desde la prisa o la irritación.</span></li>
+    <li><b>Miro hacia dentro</b><span>¿Qué siento de verdad? Tristeza, miedo, cariño, soledad, ilusión, ganas de cercanía…</span></li>
+    <li><b>Me permito sentirlo</b><span>No necesito justificarlo ni buscar culpables.</span></li>
+    <li><b>Lo comparto</b><span>Hablo de mí, en primera persona, sin reprochar ni exigir.</span></li>
+    <li><b>Respeto su respuesta</b><span>Mi hija tiene su propia manera de sentir y de querer.</span></li>
+  </ol>
+  <p class="lema" style="margin-top:14px">Mi objetivo es aprender a mostrarme, no conseguir que ella reaccione de una manera determinada.</p>
+  <div style="height:16px"></div>
+  <div class="nav"><button class="btn bs" onclick="go('b2')">Atrás</button><button class="btn bt" onclick="go('b4')">Siguiente</button></div>
+</section>
+
+<section class="screen" id="b4">
+  <div class="dots"><i></i><i></i><i></i><i class="on"></i><i></i></div>
+  <div class="kicker">Frases que puedo practicar</div>
+  <p class="muted">Puedo decirlas en persona, por teléfono o copiarlas en un mensaje. Las adapto a mis palabras.</p>
+  <div class="phrase-card t2" id="phB"></div>
+  <div class="counter" id="phBc"></div>
+  <div class="nav"><button class="btn bs" onclick="phrase('B',-1)">Anterior</button><button class="btn bs" onclick="phrase('B',1)">Siguiente</button></div>
+  <div style="height:12px"></div>
+  <button class="btn bcopy" onclick="copyPhrase()">Copiar esta frase</button>
+  <div style="height:16px"></div>
+  <div class="nav"><button class="btn bs" onclick="go('b3')">Atrás</button><button class="btn bt" onclick="go('b5')">Siguiente</button></div>
+</section>
+
+<section class="screen" id="b5">
+  <div class="dots"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+  <div class="kicker">Aprender también a escuchar</div>
+  <h2>Escuchar antes de aconsejar</h2>
+  <p>Cuando mi hija me cuente algo suyo, no necesito resolverlo enseguida. Puedo responder:</p>
+  <div class="card stack" style="font-size:19px">
+    <div>«Te escucho.»</div><div>«¿Cómo te has sentido?»</div><div>«Entiendo que esto sea importante para ti.»</div><div>«Gracias por contármelo.»</div><div>«¿Quieres que te escuche o prefieres que pensemos juntas qué hacer?»</div>
+  </div>
+  <div class="exito t"><div class="k">Cómo sé que lo he hecho bien</div>
+    <p>El éxito no depende de cómo responda mi hija. Depende de que yo haya podido expresar mi cariño y lo que siento desde la honestidad y el respeto.</p></div>
+  <p class="muted small">Pequeños gestos, cuando surja la ocasión. Sin obligación de hablar cada día ni de enviar un número de mensajes.</p>
+  <div class="stack"><button class="btn bt" onclick="markGesto()">Hoy he practicado un gesto de conexión</button><button class="btn bs" onclick="go('home')">Volver al inicio</button></div>
+</section>
+
+<!-- ============ INTEGRACIÓN ============ -->
+<section class="screen" id="int">
+  <div class="kicker">Lo que une las dos prácticas</div>
+  <h2>No tengo que estar siempre haciendo cosas para cuidar. También puedo cuidar estando presente.</h2>
+  <div class="two">
+    <div class="col a"><h3>Hacia dentro</h3><p style="margin:0;font-size:18px">Aprendo a estar conmigo cuando siento miedo, dolor o vulnerabilidad.</p></div>
+    <div class="col v" style="background:var(--terraLt);border-color:#EBD3C3"><h3>Hacia fuera</h3><p style="margin:0;font-size:18px">Aprendo a compartir lo que siento sin esconderme detrás de las obligaciones, los reproches o la necesidad de resolverlo todo.</p></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <p>Desde muy pequeña aprendí a responsabilizarme y a cuidar de los demás. Aquella manera de funcionar me ayudó en muchos momentos de mi vida.</p>
+    <p>Ahora puedo aprender algo nuevo: permitirme descansar, sentir, disfrutar, compartir y recibir cariño.</p>
+    <p class="serif" style="font-size:22px;color:var(--salviaOsc);font-style:italic;margin:0">No necesito dejar de ser fuerte para mostrar mi vulnerabilidad.</p>
+  </div>
+  <p class="muted small">Esta guía se basa en el trabajo que hacemos en consulta desde la Teoría del Efecto Consciente (TEC), la Atención Interna Sensorial (AIS) y la Terapia de Aceptación y Compromiso.</p>
+  <button class="btn bs" onclick="go('home')">Volver al inicio</button>
+</section>
+
+<!-- ============ REGISTRO ============ -->
+<section class="screen" id="reg">
+  <div class="kicker">Mi semana</div>
+  <h2>Un registro sencillo</h2>
+  <p class="muted small">Anoto solo lo que he practicado. No hace falta anotar cómo están las molestias.</p>
+  <div id="days"></div>
+  <div class="card">
+    <h3>Compartir con mi psicólogo</h3>
+    <p class="muted small">Solo si quiero. El texto no incluye nombres.</p>
+    <div class="cbox" id="sumBox"></div>
+    <div class="stack">
+      <a class="btn bwa" id="waLink" href="https://wa.me/" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <button class="btn bcopy" onclick="copiarResumen()">Copiar el resumen</button>
+    </div>
+  </div>
+  <button class="btn bs" id="nsBtn" onclick="nuevaSemana()">Empezar una semana nueva</button>
+  <div class="card" id="nsConf" style="display:none;margin-top:12px"><p>¿Quieres empezar una semana nueva? Las anotaciones de esta semana se borrarán de este teléfono.</p><div class="nav"><button class="btn bs" onclick="nsNo()">No</button><button class="btn bp" onclick="nsSi()">Sí, empezar</button></div></div>
+  <div style="height:12px"></div>
+  <button class="btn bs" onclick="go('home')">Volver al inicio</button>
+</section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- almacenamiento local (solo en el dispositivo) ---------- */
+var KEY='aprens_conmigo_v1', mem=null;
+function load(){
+  if(mem) return mem;
+  try{ var r=localStorage.getItem(KEY); mem=r?JSON.parse(r):null; }catch(e){ mem=null; }
+  if(!mem||!mem.start){ mem={start:iso(new Date()),days:{},hidePwa:false,avisos:false,notified:{}}; save(); }
+  return mem;
+}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(mem)); }catch(e){} }
+function iso(d){ var z=new Date(d.getTime()-d.getTimezoneOffset()*60000); return z.toISOString().slice(0,10); }
+function addDays(s,n){ var d=new Date(s+'T12:00:00'); d.setDate(d.getDate()+n); return iso(d); }
+function day(s){ var m=load(); if(!m.days[s]) m.days[s]={ais:0,gesto:false,nota:''}; return m.days[s]; }
+
+/* ---------- navegación ---------- */
+var current='home';
+function go(id){
+  if(current==='prac' && id!=='prac' && id!=='pdone') clearTimer();
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('on'); });
+  document.getElementById(id).classList.add('on');
+  document.getElementById('hback').style.display = id==='home' ? 'none':'block';
+  current=id; window.scrollTo(0,0);
+  if(id==='reg') renderReg();
+  if(id==='a4') phrase('A',0);
+  if(id==='b4') phrase('B',0);
+  if(id==='home') softBanner();
+}
+function toast(t){ var e=document.getElementById('toast'); e.textContent=t; e.classList.add('on'); setTimeout(function(){ e.classList.remove('on'); },2600); }
+
+/* ---------- frases ---------- */
+var PH={
+  A:['Estoy aquí conmigo.','No tengo que resolverlo todo ahora.','Puedo sentir sin tener que interpretar.','Puedo acompañar este momento.','No necesito exigirme estar bien.','Ahora me toca cuidarme también a mí.','Puedo tener miedo y seguir viviendo.','No necesito tener todas las respuestas hoy.','Estoy aquí conmigo, aunque esto que siento sea desagradable.'],
+  B:['Me he dado cuenta de que muchas veces hablamos de cosas que tenemos que hacer y pocas veces de cómo estamos.','Me gusta pasar tiempo contigo.','A veces me cuesta decirte lo que siento, pero quiero aprender a hacerlo.','Estos días estoy algo preocupada por mi salud y quería compartirlo contigo.','Me hace ilusión cuando podemos estar un rato juntas.','Quería decirte que te quiero.','Hoy me apetecía llamarte simplemente para saber cómo estás.','No necesito que me soluciones nada. Solo quería compartir contigo cómo me siento.','A veces me cuesta mostrar mi parte más vulnerable.','Gracias por este rato que hemos compartido.']
+};
+var pIdx={A:0,B:0};
+function phrase(k,d){
+  var n=PH[k].length; pIdx[k]=(pIdx[k]+d+n)%n;
+  document.getElementById('ph'+k).textContent='«'+PH[k][pIdx[k]]+'»';
+  document.getElementById('ph'+k+'c').textContent=(pIdx[k]+1)+' de '+n;
+}
+function copyText(t,msg){
+  function ok(){ toast(msg); }
+  try{
+    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(t).then(ok,function(){ fallbackCopy(t); ok(); }); return; }
+  }catch(e){}
+  fallbackCopy(t); ok();
+}
+function fallbackCopy(t){
+  try{ var ta=document.createElement('textarea'); ta.value=t; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);}catch(e){}
+}
+function copyPhrase(){ copyText(PH.B[pIdx.B],'Frase copiada. Puedes pegarla en un mensaje.'); }
+
+/* ---------- práctica AIS ---------- */
+var ICON={
+ stop:'<svg class="stepicon" viewBox="0 0 96 96"><circle cx="48" cy="48" r="44" fill="#E5EDE3"/><path d="M30 62h36M36 62V44a12 12 0 0 1 24 0v18" stroke="#456649" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="48" cy="30" r="7" fill="none" stroke="#456649" stroke-width="3.5"/></svg>',
+ breathe:'<svg class="stepicon" viewBox="0 0 96 96"><circle cx="48" cy="48" r="44" fill="#E5EDE3"/><path d="M22 42q13-10 26 0t26 0M22 56q13-10 26 0t26 0" stroke="#456649" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>',
+ feel:'<svg class="stepicon" viewBox="0 0 96 96"><circle cx="48" cy="48" r="44" fill="#E5EDE3"/><path d="M34 66V40a5 5 0 0 1 10 0v-6a5 5 0 0 1 10 0v4a5 5 0 0 1 10 0v18c0 8-6 12-14 12h-4c-6 0-12-4-12-2z" stroke="#456649" stroke-width="3.5" fill="#fff" stroke-linejoin="round"/></svg>',
+ company:'<svg class="stepicon" viewBox="0 0 96 96"><circle cx="48" cy="48" r="44" fill="#F6E6DB"/><path d="M48 70S24 56 24 40a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 16-24 30-24 30z" stroke="#9E5134" stroke-width="3.5" fill="#fff" stroke-linejoin="round"/></svg>',
+ go:'<svg class="stepicon" viewBox="0 0 96 96"><circle cx="48" cy="48" r="44" fill="#E5EDE3"/><path d="M26 60c10-16 22-24 44-24M58 26l12 10-12 10" stroke="#456649" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+var STEPS=[
+ {i:'stop',t:'Me detengo',p:['Durante unos segundos dejo de hacer cosas.','Me siento cómodamente y me permito estar conmigo.']},
+ {i:'breathe',t:'Respiro',p:['Respiro de manera natural, sin forzar la entrada ni la salida del aire.','Si me resulta cómodo, cierro los ojos.']},
+ {i:'feel',t:'Siento',p:['Noto una sensación del cuerpo, sin analizarla ni comprobarla.','Si la garganta o la respiración me activan demasiado, empiezo por el contacto de mis manos, mis pies o mi espalda con la silla.']},
+ {i:'company',t:'Me acompaño',p:['Me quedo unos instantes con lo que siento, con paciencia y cariño.','Si me ayuda, apoyo suavemente una mano sobre las piernas o el pecho.'],timer:true},
+ {i:'go',t:'Continúo viviendo',p:['Termino y vuelvo a lo que estaba haciendo.','No compruebo si la sensación ha desaparecido.']}
+];
+var ps=0, tDur=0, tLeft=0, tInt=null;
+function startPractice(){ ps=0; tDur=0; clearTimer(); go('prac'); renderStep(); }
+function renderStep(){
+  var s=STEPS[ps], d='';
+  for(var i=0;i<STEPS.length;i++) d+='<i'+(i===ps?' class="on"':'')+'></i>';
+  document.getElementById('pdots').innerHTML=d;
+  var h='<div class="stepnum">PASO '+(ps+1)+' DE 5</div>'+ICON[s.i]+'<div class="steptitle">'+s.t+'</div><div class="steptext">'+s.p.map(function(x){return '<p>'+x+'</p>';}).join('')+'</div>';
+  if(s.timer){
+    h+='<div class="steptext"><p class="muted small" style="margin-top:6px">Puedo usar una frase breve y volver a sentir.</p></div>'+
+      '<div class="phrase-card" style="min-height:0;padding:18px;font-size:22px;margin:8px 0">«'+PH.A[Math.floor(Math.random()*PH.A.length)]+'»</div>'+
+      '<div class="small muted" style="text-align:center;margin-top:12px">Temporizador opcional</div>'+
+      '<div class="opt"><button onclick="setTimer(0,this)" class="'+(tDur===0?'sel':'')+'">Sin tiempo</button><button onclick="setTimer(30,this)" class="'+(tDur===30?'sel':'')+'">30 s</button><button onclick="setTimer(60,this)" class="'+(tDur===60?'sel':'')+'">1 min</button></div>'+
+      '<div id="ringWrap"></div>';
+  }
+  document.getElementById('pbody').innerHTML=h;
+  var nav='';
+  if(ps<STEPS.length-1) nav+='<button class="btn bp" onclick="nextStep()">Siguiente paso</button>';
+  else nav+='<button class="btn bp" onclick="finishPractice()">He terminado</button>';
+  if(ps>0) nav+='<button class="btn bs" onclick="prevStep()">Paso anterior</button>';
+  document.getElementById('pnav').innerHTML=nav;
+  if(s.timer && tDur) runTimer();
+}
+function nextStep(){ clearTimer(); ps++; renderStep(); window.scrollTo(0,0); }
+function prevStep(){ clearTimer(); ps--; renderStep(); window.scrollTo(0,0); }
+function setTimer(sec,btn){
+  tDur=sec; clearTimer();
+  document.querySelectorAll('.opt button').forEach(function(b){ b.classList.remove('sel'); }); btn.classList.add('sel');
+  if(sec) runTimer(); else document.getElementById('ringWrap').innerHTML='';
+}
+function runTimer(){
+  tLeft=tDur; var C=2*Math.PI*74;
+  document.getElementById('ringWrap').innerHTML='<div class="ring"><svg width="170" height="170"><circle cx="85" cy="85" r="74" stroke="#E5EDE3" stroke-width="10" fill="none"/><circle id="arc" cx="85" cy="85" r="74" stroke="#6F8F72" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="0" style="transition:stroke-dashoffset 1s linear"/></svg><div class="lbl"><span id="tl">'+tLeft+'</span><small>segundos</small></div></div>';
+  tInt=setInterval(function(){
+    tLeft--; var a=document.getElementById('arc'), l=document.getElementById('tl');
+    if(!a){ clearTimer(); return; }
+    a.setAttribute('stroke-dashoffset', C*(1-tLeft/tDur)); l.textContent=Math.max(tLeft,0);
+    if(tLeft<=0){ clearTimer(); l.parentNode.innerHTML='<span style="font-size:22px">Ya está</span><small>cuando quieras, sigue</small>'; try{ if(navigator.vibrate) navigator.vibrate(120);}catch(e){} }
+  },1000);
+}
+function clearTimer(){ if(tInt){ clearInterval(tInt); tInt=null; } }
+function stopPractice(){ clearTimer(); go('pdone'); }
+function finishPractice(){ clearTimer(); go('pdone'); }
+function markAIS(){ var d=day(iso(new Date())); d.ais++; save(); toast('Anotado. Gracias por dedicarte este momento.'); go('home'); }
+function markGesto(){ var d=day(iso(new Date())); d.gesto=true; save(); toast('Anotado. Te has mostrado, y eso es lo que cuenta.'); go('home'); }
+
+/* ---------- registro semanal ---------- */
+var DN=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+function label(s){ var d=new Date(s+'T12:00:00'); return DN[d.getDay()].charAt(0).toUpperCase()+DN[d.getDay()].slice(1)+' '+d.getDate()+'/'+(d.getMonth()+1); }
+function renderReg(){
+  var m=load(), today=iso(new Date()), h='';
+  for(var i=0;i<7;i++){
+    var s=addDays(m.start,i), d=day(s), isT=s===today, fut=s>today;
+    h+='<div class="day'+(isT?' today':'')+'"'+(fut?' style="opacity:.55"':'')+'><div class="dayh"><b>'+label(s)+'</b>'+(isT?'<small>HOY</small>':'')+'</div>'+
+      '<div class="row"><span>Momentos conmigo (AIS)</span><span class="stepper"><button aria-label="Restar" onclick="chg(\''+s+'\',-1)">−</button><output>'+d.ais+'</output><button aria-label="Sumar" onclick="chg(\''+s+'\',1)">+</button></span></div>'+
+      '<div class="row"><span>Gesto de conexión</span><button class="tog'+(d.gesto?' yes':'')+'" onclick="tg(\''+s+'\')">'+(d.gesto?'Sí':'—')+'</button></div>'+
+      '<textarea placeholder="Si quiero, una frase sobre el día…" oninput="nota(\''+s+'\',this.value)">'+esc(d.nota)+'</textarea></div>';
+  }
+  document.getElementById('days').innerHTML=h; resumen();
+}
+function esc(t){ return (t||'').replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+function chg(s,n){ var d=day(s); d.ais=Math.max(0,d.ais+n); save(); renderReg(); }
+function tg(s){ var d=day(s); d.gesto=!d.gesto; save(); renderReg(); }
+function nota(s,v){ day(s).nota=v.slice(0,400); save(); resumen(); }
+function resumen(){
+  var m=load(), t='Mi semana · Aprender a estar conmigo y con quien quiero\n\n', tot=0, g=0;
+  for(var i=0;i<7;i++){ var s=addDays(m.start,i), d=day(s); tot+=d.ais; if(d.gesto) g++;
+    t+=label(s)+': '+d.ais+' momento'+(d.ais===1?'':'s')+' conmigo'+(d.gesto?' · gesto de conexión':'')+(d.nota?'\n   «'+d.nota.trim()+'»':'')+'\n'; }
+  t+='\nEn total: '+tot+' momentos de práctica AIS y '+g+' día'+(g===1?'':'s')+' con algún gesto de conexión.';
+  document.getElementById('sumBox').textContent=t; setWA(t); return t;
+}
+function copiarResumen(){ copyText(resumen(),'Resumen copiado.'); }
+function setWA(t){ var a=document.getElementById('waLink'); if(a) a.href='https://wa.me/?text='+encodeURIComponent(t); }
+function nuevaSemana(){ document.getElementById('nsConf').style.display='block'; document.getElementById('nsBtn').style.display='none'; }
+function nsNo(){ document.getElementById('nsConf').style.display='none'; document.getElementById('nsBtn').style.display='flex'; }
+function nsSi(){ var m=load(); m.start=iso(new Date()); m.days={}; save(); nsNo(); renderReg(); toast('Semana nueva preparada.'); }
+
+/* ---------- momentos del día (sugerencias amables, sin obligación) ---------- */
+var MOM=[{n:'al levantarte',a:7,b:10},{n:'después del paseo de la mañana',a:10,b:13},{n:'durante la tarde',a:16,b:19},{n:'antes de acostarte',a:21,b:23}];
+function momentoActual(){ var h=new Date().getHours(); for(var i=0;i<MOM.length;i++) if(h>=MOM[i].a&&h<MOM[i].b) return i; return -1; }
+function softBanner(){
+  var el=document.getElementById('softBanner'), i=momentoActual();
+  if(i<0){ el.style.display='none'; return; }
+  el.innerHTML='<b>Si te va bien, ahora puede ser un buen momento</b>Un minuto para estar contigo, '+MOM[i].n+'. Y si ahora no puedes, no pasa nada.';
+  el.style.display='block';
+}
+function activarAvisos(){
+  try{
+    if(!('Notification' in window)){ toast('Este navegador no permite avisos. Puedes usar una alarma suave del móvil.'); return; }
+    Notification.requestPermission().then(function(p){
+      if(p==='granted'){ var m=load(); m.avisos=true; save(); toast('De acuerdo. Te avisaré con suavidad mientras la guía esté abierta.'); }
+      else toast('Sin problema. Puedes usar una alarma suave del móvil.');
+    }).catch(function(){});
+  }catch(e){ toast('Este navegador no permite avisos. Puedes usar una alarma suave del móvil.'); }
+}
+function revisarAvisos(){
+  softBanner();
+  try{
+    var m=load(); if(!m.avisos||!('Notification' in window)||Notification.permission!=='granted') return;
+    var i=momentoActual(), k=iso(new Date())+'_'+i; if(i<0||m.notified[k]) return;
+    m.notified={}; m.notified[k]=1; save();
+    new Notification('Un momento para ti',{body:'Si te va bien, dedícate un minuto '+MOM[i].n+'. Sin prisa.'});
+  }catch(e){}
+}
+function ocultarPwa(){ var m=load(); m.hidePwa=true; save(); document.getElementById('pwaBox').style.display='none'; }
+
+(function init(){
+  var m=load();
+  if(m.hidePwa || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)) document.getElementById('pwaBox').style.display='none';
+  softBanner(); revisarAvisos();
+  setInterval(revisarAvisos,60000);
+})();
+</script>
+</body>
+</html>
