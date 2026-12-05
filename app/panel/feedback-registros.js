@@ -1053,18 +1053,22 @@
       if (h != null) { es.push("{completaste|completó} " + h + " actividad" + (h === 1 ? "" : "es") + " de la agenda"); ca.push("{vares completar|va completar} " + h + " activitat" + (h === 1 ? "" : "s") + " de l'agenda"); }
       if (cy != null) { es.push("{condujiste tú|estuvo al volante} el " + cy + "% del tiempo"); ca.push("{vares conduir tu|va dur el volant} el " + cy + "% del temps"); }
       if (f != null) { es.push("con un foco medio de " + coma(f) + "/10"); ca.push("amb un focus mitjà de " + coma(f) + "/10"); }
-      var dh = num(r.dia_hechas), dt = num(r.dia_total), dsg = num(r.dia_sin_ganas), dsn = num(r.dia_sintiendo);
+      var dh = num(r.dia_hechas), dt = num(r.dia_total), dsg = num(r.dia_sin_ganas), dsn = num(r.dia_sintiendo), dce = num(r.dia_centrado), dse = num(r.dia_secuestro), dar = num(r.dia_areas);
       var des = [], dca = [];
       if (dh != null && dt) {
         des.push("En tu día línea a línea {hiciste|hizo} " + dh + " de las " + dt + " cosas que {te propusiste|se propuso}");
         dca.push("Al teu dia línia a línia {vares fer|va fer} " + dh + " de les " + dt + " coses que {et vares proposar|es va proposar}");
         if (dsg) { des.push(dsg + " aunque no {te apetecía|le apetecía}"); dca.push(dsg + " encara que no {et venia de gust|li venia de gust}"); }
         if (dsn) { des.push(dsn + " sintiéndolo y {acompañándote|acompañándose}"); dca.push(dsn + " sentint-ho i {acompanyant-te|acompanyant-se}"); }
+        if (dce) { des.push(dce + " con la atención en {tu|su} ancla"); dca.push(dce + " amb l'atenció a {la teva|la seva} àncora"); }
+        if (dse) { des.push(dse + " con la atención secuestrada por el sobrepensamiento"); dca.push(dse + " amb l'atenció segrestada pel sobrepensament"); }
+        if (dar > 0) { des.push(dar >= 4 ? "y el día tocó " + dar + " áreas de vida, bien repartido" : "y el día tocó " + dar + " área" + (dar === 1 ? "" : "s") + " de vida; conviene acercarse a 4 o 5 para que el mono no se agarre a pocas ramas");
+          dca.push(dar >= 4 ? "i el dia va tocar " + dar + " àrees de vida, ben repartit" : "i el dia va tocar " + dar + " àrea" + (dar === 1 ? "" : "es") + " de vida; convé acostar-se a 4 o 5 perquè el mono no s'aferri a poques branques"); }
       }
       if (!es.length && !des.length) return null;
       var tes = [], tca = [];
       if (es.length) { tes.push(es.join(", ") + "."); tca.push(ca.join(", ") + "."); }
-      if (des.length) { tes.push(des.join(", ") + ". Hacer lo que tiene sentido, con intención y aunque no apetezca, es lo que sostiene la autoestima."); tca.push(dca.join(", ") + ". Fer allò que té sentit, amb intenció i encara que no vengui de gust, és el que sosté l'autoestima."); }
+      if (des.length) { tes.push(des.join(", ") + ". Hacer lo que tiene sentido, con intención y aunque no apetezca, es lo que sostiene la autoestima; y estar centrado en lo que haces te implica más y no te vacía por dentro."); tca.push(dca.join(", ") + ". Fer allò que té sentit, amb intenció i encara que no vengui de gust, és el que sosté l'autoestima; i estar centrat en el que fas t'implica més i no et buida per dins."); }
       return { es: tes.join(" ") + " Sostener la dirección del día, aunque la mente se vaya, es justamente lo que entrenamos.", ca: tca.join(" ") + " Sostenir la direcció del dia, encara que la ment se'n vagi, és justament el que entrenam.", temas: [] };
     },
     brujula_valores: function (xs, prev) {

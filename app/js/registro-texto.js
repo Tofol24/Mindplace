@@ -223,6 +223,9 @@
       var md = txt.match(/mi d[íi]a:\s*hecho\s*(\d+)\s*de\s*(\d+)/i); if (md) { rec.dia_hechas = +md[1]; rec.dia_total = +md[2]; }
       var sgn = txt.match(/aunque no apetec[íi]a:\s*(\d+)/i); if (sgn) rec.dia_sin_ganas = +sgn[1];
       var snt = txt.match(/·\s*sinti[ée]ndolo:\s*(\d+)/i); if (snt) rec.dia_sintiendo = +snt[1];
+      var cen = txt.match(/·\s*centrado:\s*(\d+)/i); if (cen) rec.dia_centrado = +cen[1];
+      var sec2 = txt.match(/me fui con los pensamientos:\s*(\d+)/i); if (sec2) rec.dia_secuestro = +sec2[1];
+      var ard = txt.match(/[áa]reas de vida:\s*(\d+)/i); if (ard) rec.dia_areas = +ard[1];
       var pp = txt.match(/parada de pensamiento:\s*(\d+)/i); if (pp) rec.parada = +pp[1];
       var stp = txt.match(/\bSTOP:\s*(\d+)/i); if (stp) rec.stop = +stp[1];
       var sec = txt.split(/BR[UÚ]JULA DE VALORES/i)[1];
