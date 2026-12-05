@@ -162,6 +162,13 @@ input[type=range]{width:100%; accent-color:var(--azul); height:26px;}
 .prop input{margin-bottom:6px;}
 .prop .pr2{display:flex; gap:6px; align-items:center;}
 .prop select{flex:1; padding:8px; font-size:13px;}
+.prop .pan{display:block; font-size:11px; font-weight:600; color:var(--gris); margin:8px 0 3px;}
+.prop .pan-in{font-size:12.5px; padding:7px 10px; margin-bottom:0;}
+.ltx small[hidden]{display:none;}
+.lancla{display:block; font-size:11.5px; color:#446587; margin-top:2px;}
+.areas-dia{margin-bottom:12px;}
+.areas-dia .adch{display:flex; flex-wrap:wrap; gap:5px; margin:8px 0;}
+.areas-dia .adch span{font-size:11.5px; font-weight:600; background:var(--lilaLt); color:var(--lila); border-radius:14px; padding:3px 9px;}
 .chipsel{display:flex; flex-wrap:wrap; gap:6px;}
 .cs{border:2px solid #E0E7EF; background:#fff; border-radius:20px; padding:6px 12px; font-size:12.5px; cursor:pointer; color:#3d3a36; font-family:var(--sans);}
 .cs[aria-pressed=true]{border-color:var(--azul); background:var(--azulLt); color:var(--azul); font-weight:600;}
@@ -278,7 +285,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-
   <section class="view on" id="v-dia">
     <div class="hero">
       <h1>Mi día, línea a línea</h1>
-      <p>Apunta, una debajo de otra, las cosas que vas a hacer hoy. No hace falta planificar toda la semana: basta con el día, o incluso solo con la mañana. En cada una puedes anotar con qué parte de tu vida conecta y para qué la haces, porque cuando algo tiene sentido se puede hacer con intención, aunque no apetezca.</p>
+      <p>Apunta, una debajo de otra, las cosas que vas a hacer hoy. No hace falta planificar toda la semana: basta con el día, o incluso solo con la mañana. En cada una puedes anotar con qué parte de tu vida conecta y para qué la haces, porque cuando algo tiene sentido se puede hacer con intención, aunque no apetezca. Y cuanto más centrado estás en lo que haces, más te implicas y menos te vacía por dentro.</p>
       <div class="frase">No se trata de tener ganas, sino de hacerlo estando contigo, sintiendo lo que haya y acompañándote. Eso es lo que poco a poco va llenando el día y sosteniendo la autoestima.</div>
     </div>
     <div class="card">
@@ -291,7 +298,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-
         <button type="button" class="btn bp" onclick="addLinea()">Añadir</button>
       </div>
       <p id="micAviso" style="display:none;font-size:12px;color:var(--gris);line-height:1.5;margin-top:8px;"></p>
-      <p style="font-size:11.5px;color:var(--gris);line-height:1.5;margin-top:8px;">Para pasar a otra línea, pulsa Intro, haz una pausa al dictar o di «nueva línea». También puedes decirlo todo seguido: lo separo en líneas y te propongo el momento del día y la parte de tu vida de cada una. Cuando acabes, pulsa «Añadir» y lo revisas.</p>
+      <p style="font-size:11.5px;color:var(--gris);line-height:1.5;margin-top:8px;">Por la mañana, al levantarte, cuenta en orden lo que te comprometes a hacer hoy. Para pasar a otra línea, pulsa Intro, haz una pausa al dictar o di «nueva línea». También puedes decirlo todo seguido: lo separo en líneas y te propongo el momento del día y la parte de tu vida de cada una. También te propongo dónde centrar la atención en cada cosa. Cuando acabes, pulsa «Añadir» y lo revisas.</p>
       <div id="diaProp"></div>
       <div id="diaHabit"></div>
     </div>
@@ -688,7 +695,29 @@ function diaDe(date){
 }
 function lineasDe(date){ var d=db.dia&&db.dia[date]; return (d&&Array.isArray(d.lineas))?d.lineas:[]; }
 function fechaMenos(n){ var x=new Date(); x.setDate(x.getDate()-n); return x.getFullYear()+'-'+p2(x.getMonth()+1)+'-'+p2(x.getDate()); }
-function nuevaLinea(t,fr,area,para){ return {id:uid(), t:t, fr:fr, area:area||'', para:para||'', hecha:false, ganas:'', como:'', llena:''}; }
+function nuevaLinea(t,fr,area,para,ancla){ return {id:uid(), t:t, fr:fr, area:area||'', para:para||'', ancla:(ancla!=null)?ancla:intuirAncla(t), hecha:false, centro:'', ganas:'', como:'', llena:''}; }
+/* Dónde centrar la atención en cada actividad (ancla), propuesto por palabras clave. Editable. */
+var ANCLAS=[
+  [['llam','hablar','visitar','quedar con','quedo con','madre','mama','padre','papa','amig','pareja','novi','hijo','hija','familia','herman','abuel'],'en su voz y en lo que notas en el cuerpo al escuchar'],
+  [['duch','bano','banar'],'en el agua y la temperatura sobre la piel'],
+  [['cocin'],'en las manos, los olores y los colores'],
+  [['desayun','comer','comida','cenar','cena','merend','almorz','como '],'en el sabor, la textura y el ritmo al masticar'],
+  [['camin','pasear','paseo','andar'],'en los pies al apoyar y en la respiración'],
+  [['correr','bici','nadar','gimnasio','entren','ejercicio','fuerza','yoga','estir','pilates','bailar'],'en las sensaciones del cuerpo mientras se mueve'],
+  [['estudi','trabaj','clase','deberes','apuntes','curso','reunion','correo','email','examen'],'en la tarea, una cosa cada vez; si te vas, vuelve'],
+  [['leer','leo ','libro','lectura','periodico'],'en las palabras y en lo que te despiertan'],
+  [['cama','limpi','recog','orden','freg','barr','aspir','planch','tender','lavadora','compr'],'en las manos y en el movimiento'],
+  [['dormir','acostar','siesta','descans','relaj','medit','respir'],'en la respiración y en el peso del cuerpo'],
+  [['serie','pelicula','musica','cine','concierto'],'en lo que ves y escuchas, y en lo que sientes'],
+  [['dibuj','pintar','escribir','diario','guitarra','piano','manualidad'],'en las manos y en lo que vas creando']
+];
+function intuirAncla(t){
+  var n=' '+sinAcentos(t)+' ';
+  for(var i=0;i<ANCLAS.length;i++){ if(ANCLAS[i][0].some(function(k){ return n.indexOf(' '+k)>=0; })) return ANCLAS[i][1]; }
+  return 'en lo que estás haciendo y en cómo está tu cuerpo';
+}
+var CENTRO=[['si','Sí, estuve ahí'],['ratos','A ratos'],['fuera','Me fui con los pensamientos']];
+var CENTRO_TXT={si:'centrado',ratos:'centrado a ratos',fuera:'me fui con los pensamientos'};
 function diaVivo(m){ var el=document.getElementById('diaVivo'); if(el){ el.textContent=''; setTimeout(function(){ el.textContent=m; },30); } }
 function addLinea(revisar){
   var inp=document.getElementById('diaTxt'); var t=(inp.value||'').trim(); if(!t){ inp.focus(); return; }
@@ -709,13 +738,13 @@ function habituales(){
 }
 function addHabitual(i){
   var l=habCache[i]; if(!l) return;
-  diaDe(todayStr()).lineas.push(nuevaLinea(l.t, l.fr||diaFr||frPorHora(), l.area, l.para));
+  diaDe(todayStr()).lineas.push(nuevaLinea(l.t, l.fr||diaFr||frPorHora(), l.area, l.para, l.ancla));
   save(); renderDia(); diaVivo('Añadido: '+l.t);
 }
 function traerAyer(){
   var ay=lineasDe(fechaMenos(1)); if(!ay.length) return;
   var hoy={}, d=diaDe(todayStr()); d.lineas.forEach(function(l){ hoy[l.t.toLowerCase()]=1; });
-  var n=0; ay.forEach(function(l){ if(!hoy[l.t.toLowerCase()]){ d.lineas.push(nuevaLinea(l.t,l.fr,l.area,l.para)); n++; } });
+  var n=0; ay.forEach(function(l){ if(!hoy[l.t.toLowerCase()]){ d.lineas.push(nuevaLinea(l.t,l.fr,l.area,l.para,l.ancla)); n++; } });
   save(); renderDia(); diaVivo(n?('He traído '+n+' de ayer.'):'Ya tenías todo lo de ayer.');
 }
 function linea(id){ return diaDe(diaFecha||todayStr()).lineas.filter(function(l){ return l.id===id; })[0]; }
@@ -730,11 +759,12 @@ function setLinea(id,campo,val){
   var l=linea(id); if(!l) return;
   l[campo]=(l[campo]===val)?'':val; save(); renderDia(); focoEn('[data-l="'+id+'"][data-c="'+campo+'"][data-v="'+val+'"]');
 }
-function setLineaTxt(id,campo,val){ var l=linea(id); if(!l) return; l[campo]=campo==='para'?val.slice(0,120):val; save();
+function setLineaTxt(id,campo,val){ var l=linea(id); if(!l) return; l[campo]=(campo==='para'||campo==='ancla')?val.slice(0,120):val; save();
+  if(campo==='ancla'){ var an=document.getElementById('ancla_'+id); if(an){ an.textContent='🎯 Atención: '+l.ancla; an.hidden=!l.ancla; } return; }
   var m=document.getElementById('meta_'+id); if(m){ var t=metaLinea(l); m.innerHTML=t; m.hidden=!t; } }
 function metaLinea(l){
   var meta=[]; if(l.area) meta.push('🧭 '+esc(l.area)); if(l.para) meta.push('para '+esc(l.para));
-  if(l.hecha){ if(COMO_TXT[l.como]) meta.push(COMO_TXT[l.como]); if(LLENA_TXT[l.llena]) meta.push(LLENA_TXT[l.llena]); }
+  if(l.hecha){ if(CENTRO_TXT[l.centro]) meta.push(CENTRO_TXT[l.centro]); if(COMO_TXT[l.como]) meta.push(COMO_TXT[l.como]); if(LLENA_TXT[l.llena]) meta.push(LLENA_TXT[l.llena]); }
   return meta.join(' · ');
 }
 /* Deshacer: tras añadir o quitar, una barra permite volver atrás (hasta la siguiente acción). */
@@ -782,6 +812,7 @@ function renderDia(){
   } else {
     var nH=L.filter(function(l){return l.hecha;}).length;
     h+='<div class="aviso" style="margin-bottom:12px;">📅 <b>'+fechaBonita()+'</b> · '+nH+' de '+L.length+' hecho</div>';
+    h+=areasDiaHTML(L);
     FRANJAS.forEach(function(f){
       var ls=L.filter(function(l){ return (l.fr||'manana')===f.id; }); if(!ls.length) return;
       h+='<div class="card"><div class="frhd"><span class="fico">'+f.icon+'</span>'+f.txt+'</div>';
@@ -790,7 +821,7 @@ function renderDia(){
         var ab=(diaAbierta===l.id);
         h+='<div class="linea'+(l.hecha?' hecha':'')+'"><div class="lrow">'+
           '<button type="button" class="lchk" data-chk="'+l.id+'" aria-pressed="'+l.hecha+'" onclick="togHecha(\''+l.id+'\')"><span aria-hidden="true">✓</span><span class="sr">Hecho: '+esc(l.t)+'</span></button>'+
-          '<div class="ltx"><span>'+esc(l.t)+'</span><small id="meta_'+l.id+'"'+(meta?'':' hidden')+'>'+meta+'</small></div>'+
+          '<div class="ltx"><span>'+esc(l.t)+'</span><small id="meta_'+l.id+'"'+(meta?'':' hidden')+'>'+meta+'</small><small class="lancla" id="ancla_'+l.id+'"'+(l.ancla?'':' hidden')+'>🎯 Atención: '+esc(l.ancla||'')+'</small></div>'+
           '<button type="button" class="lbor" onclick="delLinea(\''+l.id+'\')" aria-label="Quitar '+esc(l.t)+'">🗑️</button>'+
           '<button type="button" class="lmas" data-mas="'+l.id+'" aria-expanded="'+ab+'" onclick="togPanel(\''+l.id+'\')">'+(ab?'Cerrar':'Sentido')+'<span class="sr"> de '+esc(l.t)+'</span></button></div>';
         if(ab){
@@ -798,10 +829,15 @@ function renderDia(){
             '<label class="minilbl" for="ar_'+l.id+'" style="display:block;">¿Con qué parte de tu vida conecta?</label>'+
             '<select id="ar_'+l.id+'" onchange="setLineaTxt(\''+l.id+'\',\'area\',this.value);renderDia();focoEn(\'#ar_'+l.id+'\')">'+optsArea(l.area,'— sin área —')+'</select>'+
             '<label class="minilbl" for="pa_'+l.id+'" style="display:block;">¿Para qué lo haces? Lo que le da sentido</label>'+
-            '<input type="text" id="pa_'+l.id+'" maxlength="120" value="'+esc(l.para)+'" placeholder="Ej.: para cuidarme, para estar con los míos…" oninput="setLineaTxt(\''+l.id+'\',\'para\',this.value)">';
+            '<input type="text" id="pa_'+l.id+'" maxlength="120" value="'+esc(l.para)+'" placeholder="Ej.: para cuidarme, para estar con los míos…" oninput="setLineaTxt(\''+l.id+'\',\'para\',this.value)">'+
+            '<label class="minilbl" for="an_'+l.id+'" style="display:block;">¿Dónde centras la atención mientras lo haces?</label>'+
+            '<input type="text" id="an_'+l.id+'" maxlength="120" value="'+esc(l.ancla||'')+'" placeholder="Ej.: en el agua sobre la piel, en su voz…" oninput="setLineaTxt(\''+l.id+'\',\'ancla\',this.value)">';
           if(l.hecha){
-            h+=chipsLinea(l,'ganas',GANAS,'¿Te apetecía?')+chipsLinea(l,'como',COMO,'¿Cómo lo has hecho?')+chipsLinea(l,'llena',LLENA,'¿Te ha llenado?');
-            if(l.ganas==='no'&&l.como==='sentido') h+='<div class="lbien">Lo has hecho aunque no te apetecía, y estando contigo. Esto es lo que sostiene la autoestima: hacer lo que tiene sentido para ti, con intención, a pesar de las ganas.</div>';
+            h+=chipsLinea(l,'centro',CENTRO,'¿Estuviste centrado en tu ancla, o te quedaste enganchado sobrepensando?')+
+               chipsLinea(l,'ganas',GANAS,'¿Te apetecía?')+chipsLinea(l,'como',COMO,'¿Cómo lo has hecho?')+chipsLinea(l,'llena',LLENA,'¿Te ha llenado?');
+            if(l.centro==='si') h+='<div class="lbien">Has estado centrado en lo que hacías. Cuando la atención está en lo que haces, te implicas más, y eso llena por dentro en lugar de vaciar.</div>';
+            else if(l.centro==='fuera') h+='<div class="lbien" style="background:var(--azulLt);color:var(--azul);">Darte cuenta de que te has ido ya es volver. La próxima vez, en cuanto lo notes: para, respira y vuelve a tu ancla. Es la parada de pensamiento.</div>';
+            else if(l.ganas==='no'&&l.como==='sentido') h+='<div class="lbien">Lo has hecho aunque no te apetecía, y estando contigo. Esto es lo que sostiene la autoestima: hacer lo que tiene sentido para ti, con intención, a pesar de las ganas.</div>';
             else if(l.como==='auto'||l.como==='evitar') h+='<div class="lbien" style="background:var(--azulLt);color:var(--azul);">Darte cuenta ya es un paso. La próxima vez, antes de empezar, para un momento, nota cómo está el cuerpo y recuerda para qué lo haces.</div>';
           } else {
             h+='<p style="font-size:12px;color:var(--gris);line-height:1.5;margin-top:10px;">Antes de empezar, para un momento: nota cómo está el cuerpo, recuerda para qué lo haces y hazlo acompañándote, con las ganas que haya.</p>';
@@ -816,11 +852,40 @@ function renderDia(){
   document.getElementById('diaBody').innerHTML=h;
   document.getElementById('diaSemana').innerHTML=semanaDiaHTML();
 }
+
+/* Áreas del día: cuántas ramas toca el día. Con menos de 4, el mono se agarra a pocas. */
+var sugCache=[];
+function areasDe(L){ var a=[]; L.forEach(function(l){ if(l.area && a.indexOf(l.area)<0) a.push(l.area); }); return a; }
+function areasDiaHTML(L){
+  var a=areasDe(L), n=a.length;
+  var h='<div class="card areas-dia"><div class="ctit">🌳 Las ramas de tu día</div>';
+  h+='<div style="font-size:13.5px;line-height:1.55;">Tu día toca <b>'+n+'</b> '+(n===1?'área':'áreas')+' de tu vida.</div>';
+  if(n) h+='<div class="adch">'+a.map(function(x){ return '<span>🧭 '+esc(x)+'</span>'; }).join('')+'</div>';
+  if(n>=4){
+    h+='<div class="frase" style="margin-top:6px;">Tu día se reparte entre varias ramas. Así el mono tiene dónde agarrarse sin obsesionarse con ninguna.</div>';
+    sugCache=[];
+  } else {
+    h+='<div style="font-size:12.5px;color:var(--gris);line-height:1.55;margin-top:6px;">Cuando el día se apoya en solo una o dos ramas, el mono se agarra fuerte a ellas y es más fácil que aparezca la obsesión o el vacío. Lo que buscamos es que el día toque al menos 4 o 5 áreas. Puedes añadir algo pequeño de alguna de estas:</div>';
+    var faltan=db.valores.filter(function(v){ return a.indexOf(v.area)<0; });
+    faltan.sort(function(x,y){ return x.prox-y.prox; });
+    sugCache=faltan.slice(0,4).map(function(v){ var pool=SUG_CONDUCTA[v.area]; return {t:pool?pool[0]:('Algo pequeño de '+v.area.toLowerCase()), area:v.area}; });
+    if(sugCache.length) h+='<div class="chipsel" style="margin-top:8px;">'+sugCache.map(function(x,i){ return '<button type="button" class="habit" onclick="addSug('+i+')">+ '+esc(x.t)+' <small style="color:var(--lila);">· '+esc(x.area)+'</small></button>'; }).join('')+'</div>';
+  }
+  return h+'</div>';
+}
+function addSug(i){
+  var x=sugCache[i]; if(!x) return;
+  var f0=todayStr(), nl=nuevaLinea(x.t, diaFr||frPorHora(), x.area); diaDe(f0).lineas.push(nl);
+  save(); renderDia(); mostrarDeshacer('Has añadido «'+nl.t+'».',function(){ quitarIds(f0,[nl.id]); }); diaVivo('Añadido: '+nl.t+' · '+x.area); focoEn('#bDeshacer')||focoEn('#diaTxt');
+}
 function statsDiaSemana(){
-  var s={total:0,hechas:0,sinGanas:0,sentido:0,conComo:0,areas:{},llenan:[]};
+  var s={total:0,hechas:0,sinGanas:0,sentido:0,conComo:0,areas:{},llenan:[],centro:0,ratos:0,fuera:0,conCentro:0,dias:0,ramas:0,cenN:0,cenL:0,noN:0,noL:0};
+  for(var j=0;j<7;j++){ var Lj=lineasDe(fechaMenos(j)); if(Lj.length){ s.dias++; s.ramas+=areasDe(Lj).length; } }
   for(var i=0;i<7;i++){ lineasDe(fechaMenos(i)).forEach(function(l){
     s.total++; if(!l.hecha) return; s.hechas++;
     if(l.ganas==='no') s.sinGanas++;
+    if(l.centro){ s.conCentro++; if(l.centro==='si') s.centro++; if(l.centro==='ratos') s.ratos++; if(l.centro==='fuera') s.fuera++;
+      if(l.llena!=null && l.llena!==''){ var lleno=(l.llena==='1'||l.llena==='2'); if(l.centro==='si'){ s.cenN++; if(lleno) s.cenL++; } else { s.noN++; if(lleno) s.noL++; } } }
     if(l.como){ s.conComo++; if(l.como==='sentido') s.sentido++; }
     if(l.area) s.areas[l.area]=(s.areas[l.area]||0)+1;
     if(l.llena==='2' && s.llenan.indexOf(l.t)<0) s.llenan.push(l.t);
@@ -832,6 +897,9 @@ function semanaDiaHTML(){
   var h='<div class="card"><div class="ctit">Tus últimos 7 días, línea a línea</div><div class="treetxt" style="margin-top:0;">';
   h+='Has hecho <b>'+s.hechas+'</b> de las <b>'+s.total+'</b> cosas que te propusiste.';
   if(s.sinGanas) h+=' <b>'+s.sinGanas+'</b> '+(s.sinGanas===1?'la hiciste':'las hiciste')+' aunque no te apetecía.';
+  if(s.conCentro){ var pc=[]; if(s.centro) pc.push('centrado en tu ancla en <b>'+s.centro+'</b>'); if(s.ratos) pc.push('a ratos en <b>'+s.ratos+'</b>'); if(s.fuera) pc.push('con los pensamientos en <b>'+s.fuera+'</b>'); h+=' Estuviste '+pc.join(', ')+'.'; }
+  if(s.cenN && s.noN){ h+='<br><br>Cuando estuviste centrado, te llenó <b>'+s.cenL+' de '+s.cenN+'</b> veces; cuando no, <b>'+s.noL+' de '+s.noN+'</b>. Estar en lo que haces te implica más y te vacía menos por dentro.'; }
+  if(s.dias) h+=' De media, tus días han tocado <b>'+(Math.round(s.ramas/s.dias*10)/10).toString().replace('.',',')+'</b> áreas de vida.';
   if(s.conComo) h+=' De las que apuntaste cómo, <b>'+s.sentido+'</b> '+(s.sentido===1?'fue':'fueron')+' sintiéndolo y acompañándote.';
   var ar=Object.keys(s.areas).sort(function(a,b){ return s.areas[b]-s.areas[a]; });
   if(ar.length) h+='<br><br>Partes de tu vida que han estado presentes: '+ar.map(function(a){ return esc(a)+' ('+s.areas[a]+')'; }).join(', ')+'.';
@@ -842,14 +910,15 @@ function semanaDiaHTML(){
 }
 function resumenDiaLineas(){
   var L=lineasDe(todayStr()); if(!L.length) return [];
-  var out=['— MI DÍA, LÍNEA A LÍNEA —'], nH=0, nSG=0, nS=0;
+  var out=['— MI DÍA, LÍNEA A LÍNEA —'], nH=0, nSG=0, nS=0, nC=0, nF=0;
   FRANJAS.forEach(function(f){ L.filter(function(l){ return (l.fr||'manana')===f.id; }).forEach(function(l){
     var x=[]; if(l.area) x.push(l.area); if(l.para) x.push('para '+l.para);
-    if(l.hecha){ nH++; if(l.ganas==='no'){ x.push('sin ganas'); nSG++; } else if(l.ganas==='si') x.push('con ganas');
+    if(l.ancla) x.push('atención '+l.ancla);
+    if(l.hecha){ nH++; if(CENTRO_TXT[l.centro]){ x.push(CENTRO_TXT[l.centro]); if(l.centro==='si') nC++; if(l.centro==='fuera') nF++; } if(l.ganas==='no'){ x.push('sin ganas'); nSG++; } else if(l.ganas==='si') x.push('con ganas');
       if(COMO_TXT[l.como]){ x.push(COMO_TXT[l.como]); if(l.como==='sentido') nS++; } if(LLENA_TXT[l.llena]) x.push(LLENA_TXT[l.llena]); }
     out.push('  '+(l.hecha?'✓':'○')+' '+f.icon+' '+l.t+(x.length?' ('+x.join(', ')+')':''));
   }); });
-  out.push('Mi día: hecho '+nH+' de '+L.length+' · aunque no apetecía: '+nSG+' · sintiéndolo: '+nS);
+  out.push('Mi día: hecho '+nH+' de '+L.length+' · aunque no apetecía: '+nSG+' · sintiéndolo: '+nS+' · centrado: '+nC+' · me fui con los pensamientos: '+nF+' · áreas de vida: '+areasDe(L).length);
   out.push('');
   return out;
 }
@@ -921,7 +990,7 @@ function intuirLineas(texto){
     t=t.replace(/^[\s,.:;-]+|[\s,.:;-]+$/g,'');
     if(t.length<2) return;
     t=t.charAt(0).toUpperCase()+t.slice(1);
-    out.push({t:t.slice(0,120), fr:cur, area:intuirArea(p), largo:t.length>120});
+    out.push({t:t.slice(0,120), fr:cur, area:intuirArea(p), ancla:intuirAncla(p), largo:t.length>120});
   });
   return out;
 }
@@ -935,7 +1004,8 @@ function renderProp(){
     h+='<div class="prop"><label class="sr" for="pt_'+i+'">Línea '+(i+1)+'</label><input type="text" id="pt_'+i+'" maxlength="120" value="'+esc(x.t)+'" oninput="propuesta['+i+'].t=this.value">'+
       '<div class="pr2"><label class="sr" for="pf_'+i+'">Momento de la línea '+(i+1)+'</label><select id="pf_'+i+'" onchange="propuesta['+i+'].fr=this.value">'+optsFr(x.fr)+'</select>'+
       '<label class="sr" for="pa2_'+i+'">Área de la línea '+(i+1)+'</label><select id="pa2_'+i+'" onchange="propuesta['+i+'].area=this.value">'+optsArea(x.area,'— sin área —')+'</select>'+
-      '<button type="button" class="iconbtn" onclick="quitarProp('+i+')">✕<span class="sr"> Quitar línea '+(i+1)+'</span></button></div></div>';
+      '<button type="button" class="iconbtn" onclick="quitarProp('+i+')">✕<span class="sr"> Quitar línea '+(i+1)+'</span></button></div>'+
+      '<label class="pan" for="pn_'+i+'">🎯 Atención</label><input type="text" class="pan-in" id="pn_'+i+'" maxlength="120" value="'+esc(x.ancla||'')+'" oninput="propuesta['+i+'].ancla=this.value"></div>';
   });
   h+='<div class="dia-add" style="margin-top:10px;"><button type="button" class="btn bcopy bsm" onclick="propuesta=null;renderProp();focoEn(\'#diaTxt\')">Descartar</button>'+
      '<button type="button" class="btn bpg" id="propOk" onclick="aceptarProp()">Añadir '+(propuesta.length===1?'la línea':'las '+propuesta.length+' líneas')+'</button></div>';
@@ -945,7 +1015,7 @@ function quitarProp(i){ propuesta.splice(i,1); renderProp(); focoEn(propuesta.le
 function aceptarProp(){
   if(!propuesta) return;
   var f0=todayStr(), d=diaDe(f0), n=0, ids=[];
-  propuesta.forEach(function(x){ var t=(x.t||'').trim(); if(t){ var nl=nuevaLinea(t.slice(0,120), x.fr, x.area); ids.push(nl.id); d.lineas.push(nl); n++; } });
+  propuesta.forEach(function(x){ var t=(x.t||'').trim(); if(t){ var nl=nuevaLinea(t.slice(0,120), x.fr, x.area, '', x.ancla); ids.push(nl.id); d.lineas.push(nl); n++; } });
   propuesta=null; save(); renderProp(); renderDia();
   if(n) mostrarDeshacer(n===1?'Has añadido 1 línea.':'Has añadido '+n+' líneas.',function(){ quitarIds(f0,ids); }); diaVivo(n===0?'No se ha añadido nada.':n===1?'Añadida 1 línea.':'Añadidas '+n+' líneas.'); focoEn('#diaTxt');
 }
@@ -1568,7 +1638,10 @@ function renderResumen(){ document.getElementById('msgBox').textContent=construi
       hechas:nSi, conRegistro:nT, monoLadoPct: monoN?Math.round(100*mono.lado/monoN):null, ais:aisTot,
       dia_total:lineasDe(date).length, dia_hechas:lineasDe(date).filter(function(l){return l.hecha;}).length,
       dia_sin_ganas:lineasDe(date).filter(function(l){return l.hecha&&l.ganas==='no';}).length,
-      dia_sintiendo:lineasDe(date).filter(function(l){return l.hecha&&l.como==='sentido';}).length });
+      dia_sintiendo:lineasDe(date).filter(function(l){return l.hecha&&l.como==='sentido';}).length,
+      dia_centrado:lineasDe(date).filter(function(l){return l.hecha&&l.centro==='si';}).length,
+      dia_secuestro:lineasDe(date).filter(function(l){return l.hecha&&l.centro==='fuera';}).length,
+      dia_areas:areasDe(lineasDe(date)).length });
     Aprens.mountBar();
   }}catch(e){}
 }
