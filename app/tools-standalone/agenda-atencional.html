@@ -178,6 +178,10 @@ input[type=range]{width:100%; accent-color:var(--azul); height:26px;}
 .lpanel{padding:2px 12px 12px; border-top:1px dashed #e2dacb;}
 .lpanel .minilbl{margin-top:11px;}
 .lbien{background:var(--verdeLt); color:#3f5f38; border-radius:10px; padding:9px 11px; font-size:12.5px; line-height:1.5; margin-top:10px;}
+.undo{display:flex; align-items:center; gap:10px; background:#FFF8E8; border:1px solid var(--oro); color:#6b5a3a; border-radius:12px; padding:10px 12px; font-size:13px; line-height:1.4; margin-bottom:12px;}
+.undo span{flex:1; min-width:0;}
+.undo button{flex:0 0 auto; border:2px solid #8a6a1f; background:#fff; color:#6b4f12; border-radius:18px; padding:6px 12px; font-size:12.5px; font-weight:700; cursor:pointer;}
+.lbor{flex:0 0 auto; border:1px solid #E0E7EF; background:#fff; border-radius:9px; padding:6px 8px; font-size:13px; cursor:pointer;}
 .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
 /* bottom nav */
 .nav{position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid #E5EBF2; display:flex; padding:6px 4px calc(6px + env(safe-area-inset-bottom)); box-shadow:0 -2px 14px rgba(74,63,48,.08); z-index:60;}
@@ -291,6 +295,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-
       <div id="diaProp"></div>
       <div id="diaHabit"></div>
     </div>
+    <div id="diaDeshacer"></div>
     <div id="diaBody"></div>
     <div class="ok-msg sr" id="diaVivo" role="status" aria-live="polite"></div>
     <div id="diaSemana"></div>
@@ -690,8 +695,10 @@ function addLinea(revisar){
   var ls=intuirLineas(t); if(!ls.length){ inp.focus(); return; }
   inp.value='';
   if(ls.length>1||revisar===true||ls[0].largo){ propuesta=(propuesta||[]).concat(ls); renderProp(); diaVivo((ls.length===1?'He preparado 1 línea':'He separado '+ls.length+' líneas')+'. Revísalo antes de añadir.'); focoEn('#propTit')||focoEn('#pt_0'); return; }
-  diaDe(todayStr()).lineas.push(nuevaLinea(ls[0].t, ls[0].fr, ls[0].area));
-  save(); renderDia(); diaVivo('Añadido: '+ls[0].t+(ls[0].area?' · '+ls[0].area:''));
+  var nl=nuevaLinea(ls[0].t, ls[0].fr, ls[0].area), f0=todayStr();
+  diaDe(f0).lineas.push(nl);
+  save(); renderDia(); mostrarDeshacer('Has añadido «'+nl.t+'».',function(){ quitarIds(f0,[nl.id]); });
+  diaVivo('Añadido: '+ls[0].t+(ls[0].area?' · '+ls[0].area:''));
   focoEn('#diaTxt');
 }
 function habituales(){
@@ -730,9 +737,23 @@ function metaLinea(l){
   if(l.hecha){ if(COMO_TXT[l.como]) meta.push(COMO_TXT[l.como]); if(LLENA_TXT[l.llena]) meta.push(LLENA_TXT[l.llena]); }
   return meta.join(' · ');
 }
+/* Deshacer: tras añadir o quitar, una barra permite volver atrás (hasta la siguiente acción). */
+var deshacer=null;
+function mostrarDeshacer(txt,fn){ deshacer={txt:txt,fn:fn}; pintarDeshacer(); }
+function pintarDeshacer(){
+  var el=document.getElementById('diaDeshacer'); if(!el) return;
+  el.innerHTML=deshacer?'<div class="undo"><span>'+esc(deshacer.txt)+'</span><button type="button" id="bDeshacer" onclick="hacerDeshacer()">↶ Deshacer</button><button type="button" aria-label="Cerrar aviso" onclick="deshacer=null;pintarDeshacer()">✕</button></div>':'';
+}
+function hacerDeshacer(){ if(!deshacer) return; var f=deshacer.fn; deshacer=null; f(); save(); renderDia(); diaVivo('Deshecho.'); focoEn('#diaTxt'); }
+function quitarIds(fecha,ids){ var d=diaDe(fecha); d.lineas=d.lineas.filter(function(l){ return ids.indexOf(l.id)<0; }); }
 function delLinea(id){
-  var d=diaDe(diaFecha||todayStr()); d.lineas=d.lineas.filter(function(l){ return l.id!==id; });
-  if(diaAbierta===id) diaAbierta=null; save(); renderDia(); diaVivo('Quitado.'); focoEn('#diaTxt');
+  var fecha=diaFecha||todayStr(), d=diaDe(fecha), idx=-1, quitada=null;
+  d.lineas.forEach(function(l,i){ if(l.id===id){ idx=i; quitada=l; } });
+  if(!quitada) return;
+  d.lineas.splice(idx,1);
+  if(diaAbierta===id) diaAbierta=null; save(); renderDia();
+  mostrarDeshacer('Has quitado «'+quitada.t+'».',function(){ var dd=diaDe(fecha); dd.lineas.splice(Math.min(idx,dd.lineas.length),0,quitada); });
+  diaVivo('Quitado: '+quitada.t+'. Puedes deshacerlo.'); focoEn('#bDeshacer')||focoEn('#diaTxt');
 }
 function focoEn(sel){ var el=document.querySelector(sel); if(el){ el.focus(); return true; } return false; }
 function pickDiaFr(id){ diaFr=id; renderDia(); focoEn('[data-dfr="'+id+'"]'); }
@@ -770,6 +791,7 @@ function renderDia(){
         h+='<div class="linea'+(l.hecha?' hecha':'')+'"><div class="lrow">'+
           '<button type="button" class="lchk" data-chk="'+l.id+'" aria-pressed="'+l.hecha+'" onclick="togHecha(\''+l.id+'\')"><span aria-hidden="true">✓</span><span class="sr">Hecho: '+esc(l.t)+'</span></button>'+
           '<div class="ltx"><span>'+esc(l.t)+'</span><small id="meta_'+l.id+'"'+(meta?'':' hidden')+'>'+meta+'</small></div>'+
+          '<button type="button" class="lbor" onclick="delLinea(\''+l.id+'\')" aria-label="Quitar '+esc(l.t)+'">🗑️</button>'+
           '<button type="button" class="lmas" data-mas="'+l.id+'" aria-expanded="'+ab+'" onclick="togPanel(\''+l.id+'\')">'+(ab?'Cerrar':'Sentido')+'<span class="sr"> de '+esc(l.t)+'</span></button></div>';
         if(ab){
           h+='<div class="lpanel">'+
@@ -922,9 +944,10 @@ function renderProp(){
 function quitarProp(i){ propuesta.splice(i,1); renderProp(); focoEn(propuesta.length?'#propOk':'#diaTxt'); }
 function aceptarProp(){
   if(!propuesta) return;
-  var d=diaDe(todayStr()), n=0;
-  propuesta.forEach(function(x){ var t=(x.t||'').trim(); if(t){ d.lineas.push(nuevaLinea(t.slice(0,120), x.fr, x.area)); n++; } });
-  propuesta=null; save(); renderProp(); renderDia(); diaVivo(n===0?'No se ha añadido nada.':n===1?'Añadida 1 línea.':'Añadidas '+n+' líneas.'); focoEn('#diaTxt');
+  var f0=todayStr(), d=diaDe(f0), n=0, ids=[];
+  propuesta.forEach(function(x){ var t=(x.t||'').trim(); if(t){ var nl=nuevaLinea(t.slice(0,120), x.fr, x.area); ids.push(nl.id); d.lineas.push(nl); n++; } });
+  propuesta=null; save(); renderProp(); renderDia();
+  if(n) mostrarDeshacer(n===1?'Has añadido 1 línea.':'Has añadido '+n+' líneas.',function(){ quitarIds(f0,ids); }); diaVivo(n===0?'No se ha añadido nada.':n===1?'Añadida 1 línea.':'Añadidas '+n+' líneas.'); focoEn('#diaTxt');
 }
 /* Dictado: reconocimiento de voz del navegador si existe; si no (iPhone), el micrófono del teclado. */
 var recDia=null;
