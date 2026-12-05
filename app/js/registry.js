@@ -210,6 +210,10 @@ window.APRENS_TOOLS = [
     desc:"Para agorafobia y evitación social: recuperar la calle poco a poco. Escalera de exposición gradual en vivo con las dos llaves (QUÉ conductual · CÓMO acompañamiento AIS) y registro antes/pico/después, exposición en imaginación, y las herramientas de dentro (respiración curiosa, parar la rumiación, abrazo sentido, estar con el sobresalto) más estructura del día. Registro diario para el psicólogo por WhatsApp.",
     migrada:true, iframe:"tools-standalone/salidas-paso-a-paso.html" },
 
+  { id:"en_marcha", emoji:"☀️", nombre:"En marcha · mañanas y fuerza en casa",
+    desc:"Activación conductual: rutina de mañana de lunes a viernes (levantarse, desayunar en compañía, una tarea de casa y después el rato libre) con plan de la tarde por si el desayuno no sale, y fuerza en casa de 15 a 20 minutos sin material, guiada con temporizador, voz y figuras animadas, en tres niveles y versión corta, con consigna de atención AIS en cada ejercicio y ajuste por molestias. Ánimo y energía antes y después de cada sesión, motivos propios para los días que cuesta y registro diario para el psicólogo por WhatsApp.",
+    migrada:true, iframe:"tools-standalone/en-marcha.html" },
+
   { id:"escalera_conducir_ar", emoji:"🚗", nombre:"السُّلَّم · Conducir juntos (árabe)",
     desc:"Versión en árabe de la escalera de exposición a la conducción, pensada para hacerla en familia: la pareja como coterapeuta (guía de firmeza y compasión: qué hacer antes, durante y después, frases que ayudan y frases a evitar), escalera por niveles empezando la primera semana con trayectos cortos dentro del pueblo, pasos en que conduce ella para aceptar ser acompañado, herramientas AIS y parar la rumiación. Registro de cada salida y envío al psicólogo en castellano.",
     migrada:true, iframe:"tools-standalone/escalera-conducir-ar.html" },

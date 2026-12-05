@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1B4F8C">
+<title>En marcha · mañanas y fuerza en casa · APRENS</title>
+<style>
+:root{
+  --azul:#1B4F8C;--azulLt:#D6E4F0;--verde:#2E7D5E;--verdeLt:#D4EDDA;
+  --naranja:#B85F22;--naranjaLt:#FBE7D7;--gris:#5B6472;--fondo:#F0F4F8;--oro:#A8771F;--lila:#6A3FB0;
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{font-family:var(--sans);background:linear-gradient(160deg,#EDF3FB 0%,#F7F4EF 100%);min-height:100vh;color:#1a1a2e;margin:0;padding-bottom:env(safe-area-inset-bottom)}
+.header{background:var(--azul);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:11px;box-shadow:0 2px 12px rgba(27,79,140,.3);position:sticky;top:0;z-index:50}
+.hlogo{width:36px;height:36px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--azul);font-size:12px;font-family:var(--serif);flex:none}
+.htitle{font-family:var(--serif);font-size:17px;font-weight:700}
+.hsub{font-size:11px;opacity:.85;margin-top:1px}
+.hback{margin-left:auto;background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:20px;padding:8px 14px;font-size:13px;font-family:var(--sans);font-weight:600;cursor:pointer}
+.hback[hidden]{display:none}
+.wrap{max-width:680px;margin:0 auto;padding:20px 16px calc(60px + env(safe-area-inset-bottom))}
+.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 4px 24px rgba(27,79,140,.08);margin-bottom:16px}
+.hero{border-top:4px solid var(--oro)}
+.ctit{font-weight:700;font-size:13px;color:var(--azul);margin:0 0 12px;text-transform:uppercase;letter-spacing:.5px}
+h1{font-family:var(--serif);font-size:25px;margin:0 0 8px;color:var(--azul);line-height:1.2}
+h2{font-family:var(--serif);font-size:20px;margin:0 0 10px;color:var(--azul)}
+h3{font-size:15px;margin:14px 0 6px;color:var(--azul)}
+p{line-height:1.6;margin:0 0 12px;font-size:15px}
+.mut{color:var(--gris)}.sm{font-size:13px}
+.btn{border:none;border-radius:30px;font-family:var(--sans);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;-webkit-appearance:none;touch-action:manipulation;font-size:15px;padding:13px 24px;text-decoration:none}
+.bp{background:var(--azul);color:#fff}
+.bv{background:var(--verde);color:#fff}
+.bs{background:var(--azulLt);color:var(--azul)}
+.bn{background:#fff;color:var(--azul);border:2px solid var(--azulLt)}
+.bw{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>.btn{flex:1 1 140px}
+.menu{display:grid;gap:12px}
+.mi{display:flex;gap:14px;align-items:center;background:#fff;border:2px solid var(--azulLt);border-radius:16px;padding:16px;cursor:pointer;text-align:left;font-family:var(--sans);font-size:15px;color:#1a1a2e;width:100%}
+.mi:hover,.mi:focus-visible{border-color:var(--azul)}
+.mi .ic{font-size:28px;flex:none;width:40px;text-align:center}
+.mi b{display:block;color:var(--azul);font-size:16px;margin-bottom:2px}
+.mi span.d{color:var(--gris);font-size:13px;line-height:1.4}
+:focus-visible{outline:3px solid var(--naranja);outline-offset:2px}
+/* checklist */
+.chk{display:flex;gap:12px;align-items:flex-start;padding:13px 4px;border-bottom:1px solid #EEF1F5;cursor:pointer}
+.chk:last-child{border-bottom:0}
+.chk input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--verde);flex:none}
+.chk .t{font-size:15px;line-height:1.45}
+.chk .t small{display:block;color:var(--gris);font-size:13px}
+.chk.ok .t>b{color:var(--verde)}
+.nota{background:var(--naranjaLt);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.55;margin:12px 0}
+.nota.v{background:var(--verdeLt)}
+.nota.a{background:var(--azulLt)}
+label.f{display:block;font-weight:600;font-size:14px;margin:12px 0 6px;color:#2a2f3a}
+input[type=text],input[type=time],select,textarea{width:100%;font:inherit;font-size:15px;padding:11px 12px;border:2px solid var(--azulLt);border-radius:12px;background:#fff;color:#1a1a2e}
+textarea{min-height:80px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.chip{border:2px solid var(--azulLt);background:#fff;color:var(--azul);border-radius:20px;padding:8px 13px;font:inherit;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--azul);color:#fff;border-color:var(--azul)}
+.rng{display:flex;align-items:center;gap:12px}
+.rng input{flex:1;accent-color:var(--azul);height:30px}
+.rng output{min-width:34px;text-align:center;font-weight:700;color:var(--azul);font-size:18px}
+/* ejercicios */
+.ej{border:2px solid #EEF1F5;border-radius:14px;padding:14px;margin-bottom:10px}
+.ej h3{margin:0 0 4px}
+.ej .var{font-size:14px;margin:4px 0}
+.ej ul{margin:6px 0 8px;padding-left:20px;font-size:14px;line-height:1.5}
+.ej a{color:var(--azul);font-weight:600;font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:10px;padding:2px 8px;background:var(--azulLt);color:var(--azul)}
+/* temporizador */
+.timer{text-align:center}
+.fase{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--gris)}
+.ring{position:relative;width:160px;height:160px;margin:6px 0;flex:none}
+.ring svg{width:100%;height:100%}
+.tvis{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .num b{font-size:48px;font-variant-numeric:tabular-nums;color:var(--azul);line-height:1}
+.ring .num span{font-size:13px;color:var(--gris);margin-top:4px}
+.tnom{font-family:var(--serif);font-size:22px;color:var(--azul);margin:4px 0}
+.tvar{font-size:15px;margin:0 0 6px}
+.tcue{font-size:14px;color:var(--gris);line-height:1.5;margin:0 0 10px}
+.tnext{font-size:14px;background:var(--fondo);border-radius:12px;padding:10px;margin:10px 0}
+.timer.des .ring .num b{color:var(--verde)}
+.bar{height:8px;background:#EEF1F5;border-radius:4px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--verde);width:0}
+/* semana */
+.sem{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.sem .dia{border-radius:12px;background:var(--fondo);padding:8px 2px;font-size:12px}
+.sem .dia.hoy{outline:2px solid var(--azul)}
+.sem .dia b{display:block;font-size:13px;color:var(--azul)}
+.sem .dia .m{font-size:18px;margin-top:4px;min-height:22px}
+.ley{font-size:12px;color:var(--gris);margin-top:10px;line-height:1.6}
+pre.msg{white-space:pre-wrap;font-family:var(--sans);font-size:14px;line-height:1.5;background:var(--fondo);border-radius:12px;padding:14px;margin:0 0 12px}
+.ok-msg{color:var(--verde);font-weight:600;font-size:14px;min-height:20px;margin-top:8px}
+.fig{display:block;margin:0 auto;color:var(--azul)}
+.tfig{width:120px;min-height:120px}
+.foco{background:var(--naranjaLt);border-left:4px solid var(--naranja);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.5;text-align:left;margin:8px 0}
+.adap{font-size:13px;color:#9A4A12;font-weight:600;margin:2px 0}
+.ej .fig{float:right;margin:0 0 6px 10px}
+.ej::after{content:"";display:block;clear:both}
+.hist{list-style:none;padding:0;margin:0}
+.hist li{padding:9px 0;border-bottom:1px solid #EEF1F5;font-size:14px;line-height:1.45}
+.hist li:last-child{border-bottom:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="hlogo" aria-hidden="true">AP</div>
+  <div>
+    <div class="htitle">En marcha</div>
+    <div class="hsub">Mañanas con estructura y fuerza en casa</div>
+  </div>
+  <button class="hback" id="hback" type="button" hidden>← Inicio</button>
+</header>
+<main class="wrap" id="app" tabindex="-1"></main>
+<div class="sr" aria-live="polite" id="vivo"></div>
+
+<script>
+/* ================= Datos ================= */
+var KEY='aprens_en_marcha_v1';
+var DIAS_SEM=['Lu','Ma','Mi','Ju','Vi','Sá','Do'];
+var TAREAS_DEF=['Hacer la cama','Recoger la cocina','Poner o tender una lavadora','Barrer o pasar la aspiradora','Ordenar mi habitación','Ayudar con la comida'];
+var VALORES=['Cuidarme','Estar con mi familia','Tener más energía','Cumplir lo que me propongo','Sentirme capaz','Tener un día con sentido'];
+
+/* Niveles: tiempo de trabajo y descanso por ejercicio (segundos) */
+var NIVELES={
+  suave:{n:'Suave',w:30,r:30,d:'30 s de trabajo · 30 s de descanso'},
+  medio:{n:'Medio',w:40,r:20,d:'40 s de trabajo · 20 s de descanso'},
+  mas:{n:'Más',w:45,r:15,d:'45 s de trabajo · 15 s de descanso'}
+};
+var PAUSA_RONDA=60;
+
+var CALENT=[
+  {n:'Marcha en el sitio',f:'marcha',d:60,c:'Sube las rodillas a tu ritmo y mueve los brazos. Que el cuerpo se vaya despertando.'},
+  {n:'Círculos de brazos',f:'brazos',d:30,c:'Hacia delante y luego hacia atrás, amplios y lentos.'},
+  {n:'Círculos de cadera',f:'cadera',d:30,c:'Manos en la cintura, dibuja círculos grandes hacia un lado y hacia el otro.'},
+  {n:'Sentadilla suave',f:'sent',d:30,c:'Bajas solo un poco y subes, sin prisa, para ir preparando las piernas.'},
+  {n:'Respira y nota el cuerpo',f:'respira',d:30,c:'Inspira por la nariz y nota cómo se mueve la barriga. ¿Qué notas ahora en las piernas y en los brazos?'}
+];
+var VUELTA=[
+  {n:'Estira la parte delantera del muslo',f:'cuadri',d:30,c:'De pie, cerca de una pared para apoyarte, lleva el talón hacia el glúteo. 15 s cada pierna.'},
+  {n:'Estira el pecho en el marco de una puerta',f:'pecho',d:30,c:'Antebrazo apoyado en el marco y gira suave el cuerpo hacia el otro lado. 15 s cada lado.'},
+  {n:'Postura de descanso',f:'nino',d:30,c:'De rodillas, siéntate sobre los talones y lleva los brazos estirados hacia delante, con la frente hacia el suelo.'},
+  {n:'Respiración curiosa',f:'respira',d:30,c:'Quédate quieta un momento. Nota la respiración en la barriga, el calor del cuerpo, el corazón. Solo observa, sin cambiar nada.'}
+];
+var EJ=[
+  {id:'sent',n:'Sentadilla',ic:'🪑',musc:'Piernas y glúteos',
+   v:{suave:'Sentarte y levantarte de una silla sin ayudarte con las manos.',medio:'Sentadilla libre, bajando como si fueras a sentarte.',mas:'Sentadilla con pausa de 2 segundos abajo.'},
+   c:['Pies a la anchura de las caderas.','Lleva la cadera hacia atrás, como para sentarte.','Las rodillas siguen la dirección de los pies.','Sube empujando el suelo con todo el pie.'],
+   foco:'Lleva la atención a los muslos y a los glúteos: nota cómo trabajan cuando subes.',z:'rodilla',
+   q:'sentadilla tecnica principiantes en casa'},
+  {id:'flex',n:'Flexiones',ic:'💪',musc:'Pecho, hombros y brazos',
+   v:{suave:'Flexiones contra la pared.',medio:'Flexiones con las manos en una mesa firme o en la encimera.',mas:'Flexiones en el suelo con las rodillas apoyadas.'},
+   c:['Manos un poco más abiertas que los hombros.','El cuerpo en línea, como una tabla.','Baja despacio y empuja para volver.'],
+   foco:'Atención en el pecho y en los brazos: nota el empuje cuando te alejas de la pared o del suelo.',z:'muneca',
+   q:'flexiones en pared inclinadas principiantes'},
+  {id:'puente',n:'Puente de glúteo',ic:'🌉',musc:'Glúteos y parte de atrás de las piernas',
+   v:{suave:'Puente con los dos pies apoyados.',medio:'Puente con pausa de 2 segundos arriba.',mas:'Puente alternando: un pie apoyado y la otra pierna estirada.'},
+   c:['Boca arriba, rodillas dobladas y pies en el suelo.','Sube la cadera apretando los glúteos.','Baja despacio, vértebra a vértebra.'],
+   foco:'Atención en los glúteos: nota cómo se aprietan arriba y cómo se sueltan al bajar.',z:'espalda',
+   q:'puente de gluteo ejercicio tecnica'},
+  {id:'zanc',n:'Zancada hacia atrás',ic:'🚶',musc:'Piernas y equilibrio',
+   v:{suave:'Zancada corta agarrada al respaldo de una silla.',medio:'Zancada hacia atrás sin apoyo, alternando piernas.',mas:'Zancada alternando y bajando en 3 segundos.'},
+   c:['Da un paso largo hacia atrás.','Baja la rodilla de atrás hacia el suelo, sin llegar a tocarlo.','Vuelve empujando con la pierna de delante.'],
+   foco:'Atención en la pierna de delante y en el equilibrio: nota el pie bien apoyado en el suelo.',z:'rodilla',
+   q:'zancada hacia atras principiantes tecnica'},
+  {id:'nad',n:'Nadador boca abajo',ic:'🏊',musc:'Espalda y postura',
+   v:{suave:'Boca abajo, levanta un brazo y la pierna contraria, y alterna.',medio:'Levanta los dos brazos y las dos piernas a la vez, 2 segundos arriba.',mas:'Brazos y piernas arriba y haz pequeños movimientos de nadar.'},
+   c:['La mirada hacia el suelo, el cuello largo.','Sube poco: lo importante es el control, no la altura.','Respira durante todo el movimiento.'],
+   foco:'Atención en la espalda: nota cómo se activa a lo largo de la columna, sin forzar el cuello.',z:'espalda',
+   q:'ejercicio superman espalda principiantes'},
+  {id:'plan',n:'Plancha',ic:'🧱',musc:'Abdomen y zona media',
+   v:{suave:'Plancha de pie con las manos en la pared.',medio:'Plancha con antebrazos y rodillas en el suelo.',mas:'Plancha completa con antebrazos y puntas de los pies.'},
+   c:['Codos debajo de los hombros.','Abdomen firme, como si fueras a toser.','Si te cuesta, para unos segundos y vuelve a empezar.'],
+   foco:'Atención en la barriga: nota el abdomen firme y la respiración que sigue entrando y saliendo.',z:'muneca espalda',
+   q:'plancha abdominal principiantes rodillas'}
+];
+EJ.forEach(function(e){e.f=e.id;});
+
+/* Molestias: qué cambia en cada ejercicio si algo molesta hoy */
+var MOLESTIAS={rodilla:'Rodilla',muneca:'Muñeca u hombro',espalda:'Espalda'};
+var ADAPT={
+  sent:{rodilla:{v:'Sentarte y levantarte de una silla, bajando solo hasta donde no moleste.'}},
+  zanc:{rodilla:{n:'Elevación de talones',f:'talones',v:'De pie, agarrada al respaldo de una silla, sube de puntillas y baja despacio.',
+    c:'Sube en dos segundos y baja en tres. El peso repartido en los dos pies.',foco:'Atención en los gemelos: nota cómo se activan al subir y cómo se alargan al bajar.'}},
+  flex:{muneca:{v:'Flexiones contra la pared, con los puños cerrados o solo hasta donde no moleste.'}},
+  plan:{muneca:{v:'Plancha de pie con los antebrazos apoyados en la pared.'},espalda:{v:'Plancha de pie con los antebrazos apoyados en la pared.'}},
+  nad:{espalda:{n:'Gato y vaca',f:'gato',v:'A cuatro patas, redondea la espalda y después déjala caer suave, al ritmo de la respiración.',
+    c:'Movimiento lento y cómodo, sin buscar el máximo.',foco:'Atención en la columna: nota cómo se mueve vértebra a vértebra con la respiración.'}},
+  puente:{espalda:{v:'Puente con los dos pies apoyados, subiendo solo un poco y sin arquear la espalda.'}}
+};
+function ejHoy(e,nivel,mol){
+  var o={id:e.id,n:e.n,f:e.f,v:e.v[nivel],c:e.c.join(' '),foco:e.foco,adap:''};
+  var por=[];
+  (mol||[]).forEach(function(m){var a=ADAPT[e.id]&&ADAPT[e.id][m];if(!a)return;
+    for(var k in a)o[k]=a[k];por.push(MOLESTIAS[m].toLowerCase());});
+  if(por.length)o.adap='Adaptado por molestia en '+por.join(' y ');
+  return o;
+}
+
+/* ================= Figuras animadas =================
+   Muñeco de líneas en 120×120. Cada postura: cabeza, hombro, piernas (pie-rodilla-cadera-rodilla-pie)
+   y brazos (mano-codo-hombro-codo-mano). Con dos posturas se anima de una a otra. */
+var POSES={
+  sent:[{h:[58,17],l:[[58,106],[60,84],[58,62],[60,84],[58,106]],a:[[84,40],[72,36],[58,30],[72,36],[84,40]]},
+        {h:[68,40],l:[[58,106],[72,82],[44,78],[72,82],[58,106]],a:[[94,54],[80,52],[66,52],[80,52],[94,54]]}],
+  flex:[{h:[96,56],l:[[14,104],[34,92],[54,78],[34,92],[14,104]],a:[[88,106],[87,84],[86,62],[87,84],[88,106]]},
+        {h:[98,82],l:[[14,104],[34,100],[56,94],[34,100],[14,104]],a:[[88,106],[76,96],[88,88],[76,96],[88,106]]}],
+  puente:[{h:[14,96],l:[[94,106],[80,84],[60,102],[80,84],[94,106]],a:[[56,106],[42,104],[26,100],[42,104],[56,106]]},
+          {h:[14,96],l:[[94,106],[82,80],[60,80],[82,80],[94,106]],a:[[56,106],[42,104],[26,100],[42,104],[56,106]]}],
+  zanc:[{h:[58,17],l:[[60,106],[60,84],[58,62],[56,84],[56,106]],a:[[66,62],[70,48],[58,30],[70,48],[66,62]]},
+        {h:[58,38],l:[[80,106],[80,84],[58,82],[46,102],[30,106]],a:[[66,82],[70,68],[58,50],[70,68],[66,82]]}],
+  nad:[{h:[18,96],l:[[106,104],[86,103],[64,102],[86,103],[106,104]],a:[[4,103],[16,102],[30,100],[16,102],[4,103]]},
+       {h:[18,90],l:[[106,92],[86,98],[64,102],[86,98],[106,92]],a:[[4,88],[16,93],[30,96],[16,93],[4,88]]}],
+  plan:[{h:[96,74],l:[[14,102],[34,95],[54,88],[34,95],[14,102]],a:[[102,104],[88,104],[86,80],[88,104],[102,104]]},
+        {h:[96,73],l:[[14,102],[34,94],[54,86],[34,94],[14,102]],a:[[102,104],[88,104],[86,79],[88,104],[102,104]]}],
+  marcha:[{h:[58,17],l:[[56,106],[58,84],[58,62],[72,70],[70,90]],a:[[50,58],[48,44],[58,30],[68,44],[72,56]]},
+          {h:[58,17],l:[[70,90],[72,70],[58,62],[58,84],[56,106]],a:[[72,56],[68,44],[58,30],[48,44],[50,58]]}],
+  brazos:[{h:[60,17],l:[[48,106],[52,84],[60,62],[68,84],[72,106]],a:[[34,8],[40,20],[60,30],[80,20],[86,8]]},
+          {h:[60,17],l:[[48,106],[52,84],[60,62],[68,84],[72,106]],a:[[28,44],[38,36],[60,30],[82,36],[92,44]]}],
+  cadera:[{h:[60,17],l:[[48,106],[50,84],[54,62],[68,84],[72,106]],a:[[50,62],[42,48],[60,30],[78,48],[60,62]]},
+          {h:[60,17],l:[[48,106],[52,84],[66,62],[70,84],[72,106]],a:[[60,62],[42,48],[60,30],[78,48],[70,62]]}],
+  talones:[{h:[58,17],l:[[56,106],[58,84],[58,62],[58,84],[56,106]],a:[[82,62],[76,46],[58,30],[76,46],[82,62]]},
+           {h:[58,11],l:[[58,100],[58,78],[58,56],[58,78],[58,100]],a:[[82,62],[76,42],[58,24],[76,42],[82,62]]}],
+  gato:[{h:[94,70],l:[[22,104],[28,104],[34,76],[28,104],[22,104]],a:[[84,104],[84,90],[82,76],[84,90],[84,104]],sp:[58,68]},
+        {h:[94,74],l:[[22,104],[28,104],[34,76],[28,104],[22,104]],a:[[84,104],[84,90],[82,76],[84,90],[84,104]],sp:[58,84]}],
+  respira:[{h:[60,17],l:[[48,106],[52,84],[60,62],[68,84],[72,106]],a:[[56,58],[46,46],[60,30],[74,46],[64,58]]}],
+  cuadri:[{h:[58,17],l:[[58,106],[58,84],[58,62],[50,82],[62,74]],a:[[94,40],[84,36],[58,30],[60,50],[62,72]]}],
+  pecho:[{h:[60,17],l:[[52,106],[54,84],[60,62],[66,84],[68,106]],a:[[36,26],[38,40],[60,30],[78,46],[74,60]]}],
+  nino:[{h:[86,96],l:[[22,106],[44,104],[28,90],[44,104],[22,106]],a:[[112,104],[96,104],[76,90],[96,104],[112,104]]}]
+};
+var MOV_RED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pts(a){return a.map(function(p){return p[0]+','+p[1];}).join(' ');}
+function fig(k,tam,lbl){
+  var P=POSES[k]||POSES.respira,A=P[0],B=P[1],anim=B&&!MOV_RED;
+  var dur=(k==='plan'||k==='gato'||k==='respira')?'4s':'2.4s';
+  function an(attr,va,vb){return anim?'<animate attributeName="'+attr+'" values="'+va+';'+vb+';'+va+'" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="'+dur+'" repeatCount="indefinite"/>':'';}
+  function tronco(p){return pts(p.sp?[p.a[2],p.sp,p.l[2]]:[p.a[2],p.l[2]]);}
+  var st='fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"';
+  var g='<line x1="6" y1="110" x2="114" y2="110" stroke="#C9D3E0" stroke-width="3" stroke-dasharray="3 6"/>'+
+    '<polyline '+st+' points="'+pts(A.l)+'">'+(B?an('points',pts(A.l),pts(B.l)):'')+'</polyline>'+
+    '<polyline '+st+' points="'+tronco(A)+'">'+(B?an('points',tronco(A),tronco(B)):'')+'</polyline>'+
+    '<polyline '+st+' points="'+pts(A.a)+'">'+(B?an('points',pts(A.a),pts(B.a)):'')+'</polyline>'+
+    '<circle r="9" fill="#A8771F" cx="'+A.h[0]+'" cy="'+A.h[1]+'">'+(B?an('cx',A.h[0],B.h[0])+an('cy',A.h[1],B.h[1]):'')+'</circle>';
+  if(k==='respira')g+='<circle cx="60" cy="54" r="6" fill="#B85F22" opacity=".5">'+(MOV_RED?'':'<animate attributeName="r" values="4;10;4" dur="5s" repeatCount="indefinite"/>')+'</circle>';
+  tam=tam||120;
+  return '<svg class="fig" width="'+tam+'" height="'+tam+'" viewBox="0 0 120 120" '+(lbl?'role="img" aria-label="'+esc(lbl)+'"':'aria-hidden="true"')+'>'+g+'</svg>';
+}
+
+/* ================= Estado ================= */
+function pad(n){return (n<10?'0':'')+n;}
+function clave(d){d=d||new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function lunes(d){var x=new Date(d||new Date());x.setHours(12,0,0,0);var w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);return x;}
+function fechaLarga(k){var p=k.split('-');var d=new Date(+p[0],p[1]-1,+p[2]);var t=d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});return t.charAt(0).toUpperCase()+t.slice(1);}
+
+function cargar(){
+  try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&typeof o==='object'){o.cfg=o.cfg||{};o.dias=o.dias||{};return o;}}}catch(e){}
+  return {cfg:{},dias:{}};
+}
+var S=cargar();
+var C=S.cfg;
+if(!C.hora)C.hora='09:00';
+if(!C.quien)C.quien='mi madre';
+if(!C.tareas)C.tareas=TAREAS_DEF.slice(0,3);
+if(!C.planB)C.planB='20:00';
+if(!NIVELES[C.nivel])C.nivel='suave';
+if([1,2,3].indexOf(C.rondas)<0)C.rondas=2;
+if(!Array.isArray(C.molestias))C.molestias=[];
+if(C.voz==null)C.voz=true;
+if(!C.valores)C.valores=[];
+function guardar(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function dia(k){k=k||clave();if(!S.dias[k])S.dias[k]={man:{},fuerza:[]};var d=S.dias[k];d.man=d.man||{};d.fuerza=d.fuerza||[];return d;}
+
+/* ================= Utilidades ================= */
+function $(s){return document.querySelector(s);}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function vivo(t){var v=$('#vivo');v.textContent='';setTimeout(function(){v.textContent=t;},30);}
+function rango(id,lbl,val,min,max){
+  val=(val==null?5:val);
+  return '<label class="f" for="'+id+'">'+lbl+'</label><div class="rng"><input type="range" id="'+id+'" min="'+(min||0)+'" max="'+(max||10)+'" value="'+val+'" oninput="this.nextElementSibling.value=this.value"><output for="'+id+'">'+val+'</output></div>';
+}
+function yt(q){return 'https://www.youtube.com/results?search_query='+encodeURIComponent(q);}
+
+/* ================= Navegación ================= */
+var VIEW='inicio';
+function go(v){
+  // Salir de una sesión en marcha no la tira: se cierra como parcial y se ofrece guardarla.
+  if(VIEW==='sesion'&&v!=='sesion'&&v!=='post'&&RUN&&!RUN.res){terminar(false);return;}
+  // Salir de la pantalla final sin pulsar «Guardar» la guarda igualmente.
+  if(VIEW==='post'&&v!=='post'&&RUN&&RUN.res)guardarSesion(true);
+  VIEW=v;render();window.scrollTo(0,0);
+  var a=$('#app');if(a)a.focus({preventScroll:true});
+}
+$('#hback').addEventListener('click',function(){go('inicio');});
+
+function render(){
+  if(VIEW==='sesion'&&RUN&&RUN.res)VIEW='post';
+  if((VIEW==='sesion'||VIEW==='post')&&!RUN)VIEW='fuerza';
+  $('#hback').hidden=(VIEW==='inicio');
+  var f=VISTAS[VIEW]||VISTAS.inicio;
+  $('#app').innerHTML=f();
+  if(POST[VIEW])POST[VIEW]();
+}
+/* Repinta la vista actual sin perder lo que se está escribiendo ni el foco. */
+function repintar(foco){
+  var vals={};
+  document.querySelectorAll('#app input[id],#app textarea[id]').forEach(function(el){vals[el.id]=el.type==='checkbox'?el.checked:el.value;});
+  render();
+  Object.keys(vals).forEach(function(id){var el=document.getElementById(id);if(!el)return;
+    if(el.type==='checkbox')el.checked=vals[id];else{el.value=vals[id];if(el.nextElementSibling&&el.nextElementSibling.tagName==='OUTPUT')el.nextElementSibling.value=el.value;}});
+  if(foco){var f=document.querySelector(foco);if(f)f.focus();}
+}
+var POST={};
+
+/* ================= Vistas ================= */
+var VISTAS={};
+
+VISTAS.inicio=function(){
+  var d=dia(),hechos=pasosHechos(d),sem=resumenSemana();
+  return '<section class="card hero">'+
+    '<h1>Pequeños pasos, cada día</h1>'+
+    '<p>No esperamos a tener ganas para empezar. Empezamos con algo pequeño y concreto, y las ganas y la energía suelen llegar después, asociadas a lo que vamos haciendo.</p>'+
+    '<p class="mut sm">Aquí tienes las dos cosas que acordamos en consulta: la rutina de las mañanas, de lunes a viernes, y unos ejercicios de fuerza en casa, de 15 a 20 minutos, dos o tres veces por semana.</p>'+
+    '</section>'+
+    '<nav class="menu" aria-label="Apartados">'+
+      mi('manana','☀️','Mi mañana','Hoy: '+hechos+' de 4 pasos'+(d.man.planB?' · plan de la tarde hecho':''))+
+      mi('fuerza','🏋️','Fuerza en casa','Sesión guiada con temporizador. Esta semana: '+sem.fuerza+' de 2 o 3')+
+      mi('ejercicios','📖','Los ejercicios','Cómo se hace cada uno, por niveles, con vídeos de ejemplo')+
+      mi('semana','📅','Mi semana','Lo que has ido haciendo, día a día')+
+      mi('enviar','💬','Enviar a mi psicólogo','Tu registro por WhatsApp')+
+      mi('para','🧭','¿Para qué lo hago?','Tus motivos, para cuando cueste')+
+    '</nav>';
+};
+function mi(v,ic,t,d){return '<button type="button" class="mi" onclick="go(\''+v+'\')"><span class="ic" aria-hidden="true">'+ic+'</span><span><b>'+t+'</b><span class="d">'+esc(d)+'</span></span></button>';}
+
+/* ---- Mañana ---- */
+function pasosHechos(d){var m=d.man,n=0;['lev','des','tar','rato'].forEach(function(k){if(m[k])n++;});return n;}
+VISTAS.manana=function(){
+  var d=dia(),m=d.man,hoy=new Date(),finde=(hoy.getDay()===0||hoy.getDay()===6);
+  var tareas=C.tareas.map(function(t){return '<button type="button" class="chip" aria-pressed="'+(m.tarea===t)+'" onclick="elegirTarea(this)" data-t="'+esc(t)+'">'+esc(t)+'</button>';}).join('');
+  return '<section class="card">'+
+    '<h2>Mi mañana</h2>'+
+    '<p class="mut sm">'+esc(fechaLarga(clave()))+'</p>'+
+    (finde?'<div class="nota a">Hoy es fin de semana. La rutina es de lunes a viernes, pero si te apetece mantenerla, también cuenta.</div>':'')+
+    chk('lev','Me levanto a las '+esc(C.hora),'Pies en el suelo, persiana arriba y a la cocina.',m.lev)+
+    chk('des','Desayuno con '+esc(C.quien),'Un rato juntas, sin prisa.',m.des)+
+    chk('tar','Hago una tarea de casa',m.tarea?'Hoy: '+m.tarea:'Elige cuál aquí abajo.',m.tar)+
+    '<div class="chips" role="group" aria-label="Tarea de casa de hoy">'+tareas+'</div>'+
+    chk('rato','Después, mi rato: lectura o móvil','Ahora sí, el rato es tuyo, porque ya has hecho lo anterior.',m.rato)+
+    '</section>'+
+    '<section class="card">'+
+    '<p class="ctit">Si el desayuno no ha salido</p>'+
+    '<p class="sm">Hay días que no sale, y eso no borra la semana. Tienes un segundo momento para estar con ella:</p>'+
+    chk('planB','A las '+esc(C.planB)+' voy a buscar a '+esc(C.quien)+' y compartimos un rato','Un paseo, cenar juntas, ver algo, hablar un poco.',m.planB)+
+    '</section>'+
+    '<section class="card">'+
+    '<p class="ctit">Si hoy cuesta mucho</p>'+
+    '<p class="sm">No hace falta hacerlo todo. Haz solo el primer paso, el más pequeño: poner los pies en el suelo y llegar a la cocina. Muchas veces, una vez en marcha, el resto viene detrás. Y si no viene, mañana vuelves a empezar por el primer paso.</p>'+
+    rango('animoDia','¿Cómo está tu ánimo hoy? (0 muy bajo · 10 muy bien)',d.animo)+
+    '<label class="f" for="notaDia">Algo que quieras apuntar de hoy</label><textarea id="notaDia" placeholder="Lo que te ha ayudado, lo que ha costado…">'+esc(d.nota||'')+'</textarea>'+
+    '<div class="row" style="margin-top:14px"><button class="btn bv" type="button" onclick="guardarDia()">Guardar el día</button></div>'+
+    '<div class="ok-msg" id="okDia" role="status"></div>'+
+    '</section>'+
+    '<section class="card"><p class="ctit">Ajustar mi rutina</p>'+
+    '<label class="f" for="cfgHora">Hora de levantarme</label><input type="time" id="cfgHora" value="'+esc(C.hora)+'">'+
+    '<label class="f" for="cfgQuien">Desayuno con</label><input type="text" id="cfgQuien" value="'+esc(C.quien)+'">'+
+    '<label class="f" for="cfgPlanB">Hora del plan de la tarde</label><input type="time" id="cfgPlanB" value="'+esc(C.planB)+'">'+
+    '<label class="f" for="cfgTareas">Mis tareas de casa (una por línea)</label><textarea id="cfgTareas">'+esc(C.tareas.join('\n'))+'</textarea>'+
+    '<p class="sm mut">Ideas: '+esc(TAREAS_DEF.join(' · '))+'</p>'+
+    '<button class="btn bs" type="button" onclick="guardarCfg()">Guardar cambios</button><div class="ok-msg" id="okCfg" role="status"></div>'+
+    '</section>';
+};
+function chk(k,t,sub,on){
+  return '<label class="chk'+(on?' ok':'')+'"><input type="checkbox" data-k="'+k+'" '+(on?'checked':'')+' onchange="marcar(this)"><span class="t"><b>'+t+'</b><small>'+esc(sub)+'</small></span></label>';
+}
+function marcar(el){
+  var d=dia(),k=el.getAttribute('data-k');d.man[k]=el.checked;
+  if(k==='tar'&&el.checked&&!d.man.tarea)d.man.tarea=C.tareas[0]||'';
+  guardar();el.closest('.chk').classList.toggle('ok',el.checked);
+  var n=pasosHechos(d);
+  if(el.checked)vivo(k==='planB'?'Plan de la tarde hecho.':(n===4?'Mañana completa. Bien hecho.':'Hecho. Llevas '+n+' de 4.'));
+  if(k==='tar')subTarea();
+}
+function subTarea(){var m=dia().man,el=document.querySelector('input[data-k=tar]');if(el)el.closest('.chk').querySelector('small').textContent=m.tarea?'Hoy: '+m.tarea:'Elige cuál aquí abajo.';}
+function elegirTarea(b){
+  var d=dia();d.man.tarea=b.getAttribute('data-t');guardar();
+  document.querySelectorAll('.chip[data-t]').forEach(function(c){c.setAttribute('aria-pressed',String(c===b));});
+  subTarea();vivo('Tarea de hoy: '+d.man.tarea);
+}
+function guardarDia(){
+  var d=dia();d.animo=+$('#animoDia').value;d.nota=$('#notaDia').value.trim();guardar();
+  $('#okDia').textContent='Guardado. Puedes enviarlo desde «Enviar a mi psicólogo».';
+}
+function guardarCfg(){
+  C.hora=$('#cfgHora').value||C.hora;C.quien=$('#cfgQuien').value.trim()||C.quien;C.planB=$('#cfgPlanB').value||C.planB;
+  var t=$('#cfgTareas').value.split('\n').map(function(x){return x.trim();}).filter(Boolean);if(t.length)C.tareas=t.slice(0,10);
+  guardar();repintar('#cfgHora');$('#okCfg').textContent='Cambios guardados.';
+}
+
+/* ---- Fuerza: preparación ---- */
+function duracion(nv,r){
+  var L=NIVELES[nv],s=0;CALENT.forEach(function(e){s+=e.d;});VUELTA.forEach(function(e){s+=e.d;});
+  s+=r*EJ.length*L.w + r*(EJ.length-1)*L.r + (r-1)*PAUSA_RONDA;
+  return Math.round(s/60);
+}
+VISTAS.fuerza=function(){
+  var nivs=Object.keys(NIVELES).map(function(k){return '<button type="button" class="chip" aria-pressed="'+(C.nivel===k)+'" data-nivel="'+k+'" onclick="setNivel(\''+k+'\')">'+NIVELES[k].n+'</button>';}).join('');
+  var rs=[1,2,3].map(function(r){return '<button type="button" class="chip" aria-pressed="'+(C.rondas===r)+'" data-rondas="'+r+'" onclick="setRondas('+r+')">'+(r===1?'Versión corta · 1 vuelta':r+' vueltas')+'</button>';}).join('');
+  var lista=EJ.map(function(e){var o=ejHoy(e,C.nivel,C.molestias);return '<li><b>'+esc(o.n)+'</b>: '+esc(o.v)+(o.adap?' <span class="adap">('+esc(o.adap.toLowerCase())+')</span>':'')+'</li>';}).join('');
+  var mol=Object.keys(MOLESTIAS).map(function(k){return '<button type="button" class="chip" aria-pressed="'+(C.molestias.indexOf(k)>=0)+'" data-mol="'+k+'" onclick="togMol(\''+k+'\')">'+MOLESTIAS[k]+'</button>';}).join('');
+  var sug=sugerencia();
+  return '<section class="card">'+
+    '<h2>Fuerza en casa</h2>'+
+    '<p>No se trata de cambiar el cuerpo ni de castigarlo. Se trata de tener más energía, sentir las piernas y los brazos más fuertes y comprobar que puedes cumplir con lo que te propones.</p>'+
+    '<p class="ctit">Nivel</p><div class="chips" role="group" aria-label="Nivel">'+nivs+'</div>'+
+    '<p class="sm mut">'+NIVELES[C.nivel].d+'. Empieza por Suave; cuando te resulte fácil dos sesiones seguidas, sube.</p>'+
+    (sug?'<div class="nota v">'+sug+'</div>':'')+
+    '<p class="ctit" style="margin-top:14px">Vueltas al circuito</p><div class="chips" role="group" aria-label="Vueltas">'+rs+'</div>'+
+    '<div class="nota a"><b>Duración aproximada: '+duracion(C.nivel,C.rondas)+' minutos.</b> Calentamiento de 3 minutos, el circuito de 6 ejercicios y 2 minutos para volver a la calma.'+(duracion(C.nivel,C.rondas)>20?' Con 3 vueltas pasa un poco de los 20 minutos: elígelo los días que te notes con energía.':'')+'</div>'+
+    '<p class="sm mut">Los días de poca energía, la versión corta dura unos 10 minutos. Mejor 10 minutos que ninguno.</p>'+
+    '<p class="ctit" style="margin-top:14px">¿Te molesta algo hoy?</p><div class="chips" role="group" aria-label="Molestias de hoy">'+mol+'</div>'+
+    '<p class="sm mut">Si marcas una zona, los ejercicios que la cargan se cambian por una versión más suave. Si es dolor, y no una simple molestia, mejor no entrenar hoy y comentarlo.</p>'+
+    '<ol style="padding-left:20px;font-size:14px;line-height:1.6;margin:0 0 6px">'+lista+'</ol>'+
+    '</section>'+
+    '<section class="card">'+
+    '<p class="ctit">Antes de empezar</p>'+
+    rango('preAnimo','Ánimo ahora (0 a 10)',5)+
+    rango('preEnergia','Energía ahora (0 a 10)',5)+
+    '<label class="chk"><input type="checkbox" id="voz" '+(C.voz?'checked':'')+'><span class="t"><b>Que me lo diga en voz alta</b><small>El móvil te dirá cada ejercicio, así no hace falta mirar la pantalla.</small></span></label>'+
+    '<div class="nota">Si notas dolor (no esfuerzo, sino dolor), mareo o falta de aire que no se pasa, para. Puedes saltar cualquier ejercicio.</div>'+
+    '<button class="btn bv bw" type="button" onclick="empezar()">▶ Empezar la sesión</button>'+
+    '</section>';
+};
+function setNivel(k){C.nivel=k;guardar();repintar('[data-nivel='+k+']');}
+function setRondas(r){C.rondas=r;guardar();repintar('[data-rondas="'+r+'"]');}
+function togMol(k){var i=C.molestias.indexOf(k);if(i>=0)C.molestias.splice(i,1);else C.molestias.push(k);guardar();repintar('[data-mol='+k+']');}
+function sesionesFuerza(){
+  var out=[];Object.keys(S.dias).sort().forEach(function(k){(S.dias[k].fuerza||[]).forEach(function(f){out.push({k:k,f:f});});});return out;
+}
+function sugerencia(){
+  var todas=sesionesFuerza(),h=todas.slice(-2),ult=todas[todas.length-1];
+  if(ult&&ult.f.esfuerzo!=null&&ult.f.esfuerzo>=8)return 'La última sesión te costó mucho. '+(C.nivel==='suave'?'Puedes mantener este nivel o elegir la versión corta':'Puedes mantener el nivel o bajar uno')+': lo importante es volver.';
+  if(C.nivel!=='mas'&&h.length===2&&h.every(function(x){return x.f.nivel===C.nivel&&x.f.completa&&x.f.rondas>=2&&x.f.esfuerzo!=null&&x.f.esfuerzo<=4;}))
+    return 'Las dos últimas sesiones en este nivel te han resultado fáciles. Puedes probar el nivel siguiente.';
+  return '';
+}
+
+/* ---- Fuerza: sesión guiada ---- */
+var RUN=null,TICK=null,WAKE=null,ACTX=null;
+function pasos(){
+  var L=NIVELES[C.nivel],R=C.rondas,P=[];
+  CALENT.forEach(function(e,i){P.push({k:'cal',n:e.n,f:e.f,d:e.d,c:e.c,et:'Calentamiento · '+(i+1)+' de '+CALENT.length});});
+  for(var r=1;r<=R;r++){
+    EJ.forEach(function(e,i){
+      var o=ejHoy(e,C.nivel,C.molestias);
+      P.push({k:'ej',n:o.n,f:o.f,v:o.v,c:o.c,foco:o.foco,adap:o.adap,d:L.w,et:'Vuelta '+r+' de '+R+' · ejercicio '+(i+1)+' de '+EJ.length,ej:o.id});
+      if(i<EJ.length-1)P.push({k:'des',n:'Descansa',d:L.r,et:'Descanso'});
+    });
+    if(r<R)P.push({k:'des',n:'Descanso largo',d:PAUSA_RONDA,et:'Bebe un poco de agua'});
+  }
+  VUELTA.forEach(function(e,i){P.push({k:'vc',n:e.n,f:e.f,d:e.d,c:e.c,et:'Vuelta a la calma · '+(i+1)+' de '+VUELTA.length});});
+  return P;
+}
+function empezar(){
+  C.voz=$('#voz').checked;guardar();
+  RUN={dia:clave(),nivel:C.nivel,rondas:C.rondas,mol:C.molestias.slice(),P:pasos(),i:-1,fin:0,resto:0,pausa:false,ult:-1,hechos:{},ini:Date.now(),antes:{animo:+$('#preAnimo').value,energia:+$('#preEnergia').value}};
+  try{ACTX=ACTX||new (window.AudioContext||window.webkitAudioContext)();if(ACTX.state==='suspended')ACTX.resume();}catch(e){ACTX=null;}
+  pedirWake();
+  VIEW='sesion';render();siguiente();
+  TICK=setInterval(tick,200);
+}
+function pedirWake(){
+  try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(w){
+    if(!RUN||RUN.res){try{w.release();}catch(e){}return;}
+    WAKE=w;w.addEventListener('release',function(){if(WAKE===w)WAKE=null;});
+  }).catch(function(){});}catch(e){}
+}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&RUN&&!RUN.res&&!WAKE)pedirWake();});
+function soltarWake(){try{if(WAKE)WAKE.release();}catch(e){}WAKE=null;}
+function pitido(f,ms){
+  if(!ACTX)return;
+  try{var o=ACTX.createOscillator(),g=ACTX.createGain();o.frequency.value=f;o.connect(g);g.connect(ACTX.destination);
+    g.gain.setValueAtTime(.2,ACTX.currentTime);g.gain.exponentialRampToValueAtTime(.001,ACTX.currentTime+ms/1000);
+    o.start();o.stop(ACTX.currentTime+ms/1000);}catch(e){}
+}
+function decir(t){
+  if(!C.voz||!window.speechSynthesis)return;
+  try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=1;speechSynthesis.speak(u);}catch(e){}
+}
+function siguiente(){ if(RUN)irA(RUN.i+1); }
+function irA(idx){
+  if(!RUN||RUN.res)return;
+  RUN.i=idx;
+  if(RUN.i>=RUN.P.length){terminar(true);return;}
+  var p=RUN.P[RUN.i];RUN.fin=Date.now()+p.d*1000;RUN.ult=-1;RUN.pausa=false;
+  pitido(p.k==='des'?520:880,250);
+  if(p.k==='des'){var nx=RUN.P[RUN.i+1];decir(p.n+'. Ahora viene: '+(nx?nx.n:'')+'.');}
+  else decir(p.n+'. '+(p.v||'')+(p.foco?' '+p.foco:''));
+  pintarSesion();
+}
+function anterior(){
+  if(!RUN)return;
+  var j=RUN.i-1;while(j>0&&RUN.P[j].k==='des')j--;
+  if(j<0)j=0;irA(j);
+}
+function tick(){
+  if(!RUN||RUN.pausa)return;
+  var rem=Math.ceil((RUN.fin-Date.now())/1000);
+  if(rem<=0){var cur=RUN.P[RUN.i];if(cur.k==='ej')RUN.hechos[RUN.i]=true;siguiente();return;}
+  if(rem!==RUN.ult){RUN.ult=rem;if(rem<=3)pitido(660,120);actualizarNum(rem);}
+}
+function pausar(){
+  if(!RUN)return;
+  if(!RUN.pausa){RUN.pausa=true;RUN.resto=RUN.fin-Date.now();try{speechSynthesis.cancel();}catch(e){}}
+  else{RUN.pausa=false;RUN.fin=Date.now()+RUN.resto;}
+  var b=$('#bPausa');if(b)b.textContent=RUN.pausa?'▶ Seguir':'⏸ Pausa';
+  vivo(RUN.pausa?'En pausa':'Seguimos');
+}
+function pararSesion(silencio){
+  clearInterval(TICK);TICK=null;soltarWake();try{speechSynthesis.cancel();}catch(e){}
+  if(silencio)RUN=null;
+}
+function terminar(completa){
+  if(!RUN||RUN.res)return;
+  var hechos=Object.keys(RUN.hechos).length,total=RUN.P.filter(function(p){return p.k==='ej';}).length;
+  RUN.res={completa:completa,hechos:hechos,total:total,min:Math.max(1,Math.round((Date.now()-RUN.ini)/60000))};
+  pararSesion(false);
+  if(completa){pitido(880,200);setTimeout(function(){pitido(1100,350);},250);decir('Sesión terminada. Muy bien.');}
+  VIEW='post';render();window.scrollTo(0,0);
+}
+VISTAS.sesion=function(){
+  return '<section class="card timer" id="tm">'+
+    '<div class="fase" id="tFase"></div>'+
+    '<div class="bar" aria-hidden="true"><i id="tBar"></i></div>'+
+    '<div class="tvis"><div class="ring"><svg width="230" height="230" viewBox="0 0 230 230" aria-hidden="true"><circle cx="115" cy="115" r="100" fill="none" stroke="#EEF1F5" stroke-width="14"/><circle id="tArc" cx="115" cy="115" r="100" fill="none" stroke="#1B4F8C" stroke-width="14" stroke-linecap="round" stroke-dasharray="628.3" stroke-dashoffset="0"/></svg>'+
+    '<div class="num"><b id="tNum" aria-hidden="true">0</b><span>segundos</span></div></div><div class="tfig" id="tFig"></div></div>'+
+    '<div class="tnom" id="tNom" aria-live="polite"></div>'+
+    '<p class="adap" id="tAdap"></p>'+
+    '<p class="tvar" id="tVar"></p><div class="foco" id="tFoco" hidden></div><p class="tcue" id="tCue"></p>'+
+    '<div class="tnext" id="tNext"></div>'+
+    '<div class="row"><button class="btn bs" type="button" onclick="anterior()" aria-label="Volver al ejercicio anterior">⏮ Atrás</button>'+
+    '<button class="btn bp" type="button" id="bPausa" onclick="pausar()">⏸ Pausa</button>'+
+    '<button class="btn bs" type="button" onclick="siguiente()" aria-label="Saltar al siguiente">Saltar ⏭</button></div>'+
+    '<button class="btn bn bw" type="button" style="margin-top:12px" onclick="terminar(false)">Terminar aquí</button>'+
+    '</section>';
+};
+function pintarSesion(){
+  if(!RUN||VIEW!=='sesion')return;
+  var p=RUN.P[RUN.i],nx=RUN.P[RUN.i+1];
+  $('#tm').className='card timer'+(p.k==='des'?' des':'');
+  $('#tFase').textContent=p.et;
+  $('#tNom').textContent=p.n;
+  var v=$('#tVar'),c=$('#tCue');
+  var q=(p.k==='des'&&nx)?nx:p;
+  if(p.k==='des'&&nx){v.textContent='Ahora viene: '+nx.n+(nx.v?'. '+nx.v:'');c.textContent='';}
+  else{v.textContent=p.v||'';c.textContent=p.c||'';}
+  $('#tFig').innerHTML=q.f?fig(q.f,120,'Dibujo de: '+q.n):'';
+  $('#tAdap').textContent=q.adap||'';
+  var fo=$('#tFoco');fo.hidden=!(p.k==='ej'&&p.foco);fo.textContent=p.k==='ej'&&p.foco?'🧭 '+p.foco:'';
+  $('#tNext').textContent=nx?(p.k==='des'?'Prepárate y respira.':'Después: '+nx.n+(nx.k==='des'?' ('+nx.d+' s)':'')):'Último paso de la sesión.';
+  $('#tArc').setAttribute('stroke',p.k==='des'?'#2E7D5E':'#1B4F8C');
+  $('#tBar').style.width=Math.round(RUN.i/RUN.P.length*100)+'%';
+  actualizarNum(p.d);
+  var b=$('#bPausa');if(b)b.textContent='⏸ Pausa';
+}
+function actualizarNum(rem){
+  var p=RUN&&RUN.P[RUN.i];if(!p)return;
+  var n=$('#tNum'),a=$('#tArc');if(!n)return;
+  n.textContent=rem;a.setAttribute('stroke-dashoffset',String(628.3*(1-rem/p.d)));
+}
+
+/* ---- Fuerza: después ---- */
+VISTAS.post=function(){
+  var r=RUN&&RUN.res;if(!r)return VISTAS.fuerza();
+  return '<section class="card hero">'+
+    '<h2>'+(r.completa?'Sesión hecha':'Has hecho una parte, y cuenta')+'</h2>'+
+    '<p>'+r.hechos+' de '+r.total+' ejercicios · unos '+r.min+' minutos · nivel '+NIVELES[RUN.nivel].n+'.</p>'+
+    '<p class="sm mut">Fíjate en cómo estás ahora comparado con antes de empezar. Esa diferencia es la que te ayuda a volver la próxima vez.</p>'+
+    rango('postAnimo','Ánimo ahora (0 a 10)',RUN.antes.animo)+
+    rango('postEnergia','Energía ahora (0 a 10)',RUN.antes.energia)+
+    rango('esfuerzo','¿Cuánto esfuerzo te ha supuesto? (0 nada · 10 máximo)',5)+
+    '<p class="f">¿Qué notas ahora en el cuerpo? <span class="mut sm">(puedes marcar varias)</span></p>'+
+    '<div class="chips" role="group" aria-label="Lo que notas en el cuerpo">'+SENS.map(function(x){return '<button type="button" class="chip" aria-pressed="false" data-sens="'+esc(x)+'" onclick="togChip(this)">'+esc(x)+'</button>';}).join('')+'</div>'+
+    '<p class="sm mut">Para un momento y lleva la atención adentro: ¿dónde has notado más el esfuerzo? Notarlo también es parte del entrenamiento.</p>'+
+    '<p class="f">¿Qué ejercicio te ha costado más?</p>'+
+    '<div class="chips" role="group" aria-label="El que más ha costado">'+costaron().map(function(x){return '<button type="button" class="chip" aria-pressed="false" data-costo="'+esc(x)+'" onclick="unChip(this)">'+esc(x)+'</button>';}).join('')+'</div>'+
+    '<label class="f" for="postNota">¿Algo que quieras apuntar?</label><textarea id="postNota" placeholder="Qué ha ido bien, qué ha costado, si algo ha molestado…"></textarea>'+
+    '<button class="btn bv bw" type="button" style="margin-top:14px" onclick="guardarSesion()">Guardar la sesión</button>'+
+    '</section>';
+};
+var SENS=['Más despierta','Calor','Fuerza','Ligereza','Tranquilidad','Cansancio','Tensión'];
+function costaron(){var v={},o=[];RUN.P.forEach(function(p){if(p.k==='ej'&&!v[p.n]){v[p.n]=1;o.push(p.n);}});return o;}
+function togChip(b){b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));}
+function unChip(b){var on=b.getAttribute('aria-pressed')!=='true';b.parentNode.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed',String(on));}
+function guardarSesion(auto){
+  if(!RUN||!RUN.res)return;
+  var r=RUN.res,d=dia(RUN.dia);
+  function num(id,def){var el=$(id);return el?+el.value:def;}
+  d.fuerza.push({h:new Date().toTimeString().slice(0,5),nivel:RUN.nivel,rondas:RUN.rondas,hechos:r.hechos,total:r.total,min:r.min,completa:r.completa,
+    animoA:RUN.antes.animo,energiaA:RUN.antes.energia,animoD:num('#postAnimo',RUN.antes.animo),energiaD:num('#postEnergia',RUN.antes.energia),esfuerzo:num('#esfuerzo',null),mol:RUN.mol,
+    sens:[].map.call(document.querySelectorAll('[data-sens][aria-pressed=true]'),function(b){return b.getAttribute('data-sens');}),
+    costo:(document.querySelector('[data-costo][aria-pressed=true]')||{getAttribute:function(){return '';}}).getAttribute('data-costo'),nota:($('#postNota')?$('#postNota').value.trim():'')});
+  guardar();RUN=null;if(!auto)go('enviar');
+}
+
+/* ---- Ejercicios ---- */
+VISTAS.ejercicios=function(){
+  return '<section class="card"><h2>Los ejercicios</h2><p class="sm">Seis ejercicios con el peso de tu cuerpo, sin material. Cada uno tiene tres niveles y una consigna de atención: mientras lo haces, lleva la atención a la zona que trabaja. Los vídeos abren YouTube en otra pestaña, solo como ejemplo de cómo se hace.</p></section>'+
+    '<section class="card">'+EJ.map(function(e){
+      return '<article class="ej">'+fig(e.f,96,'Dibujo de: '+e.n)+'<h3>'+e.n+'</h3><span class="tag">'+e.musc+'</span>'+
+        '<p class="var"><b>Suave:</b> '+esc(e.v.suave)+'</p><p class="var"><b>Medio:</b> '+esc(e.v.medio)+'</p><p class="var"><b>Más:</b> '+esc(e.v.mas)+'</p>'+
+        '<ul>'+e.c.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>'+
+        '<div class="foco">🧭 '+esc(e.foco)+'</div>'+
+        '<a href="'+yt(e.q)+'" target="_blank" rel="noopener noreferrer">▶ Ver vídeos de ejemplo<span class="sr"> de '+e.n+' (se abre en YouTube)</span></a></article>';
+    }).join('')+'</section>';
+};
+
+/* ---- Semana ---- */
+function resumenSemana(){
+  var l=lunes(),out={dias:[],fuerza:0,mananas:0,planB:0};
+  for(var i=0;i<7;i++){var x=new Date(l);x.setDate(l.getDate()+i);var k=clave(x),d=S.dias[k];
+    var n=d?pasosHechos(d):0,f=d&&d.fuerza?d.fuerza.length:0,pb=!!(d&&d.man&&d.man.planB);
+    out.dias.push({k:k,n:n,f:f,pb:pb,dd:x.getDate(),i:i});out.fuerza+=f;if(i<5&&n>=3)out.mananas++;if(pb)out.planB++;}
+  return out;
+}
+VISTAS.semana=function(){
+  var s=resumenSemana(),hoy=clave();
+  var celdas=s.dias.map(function(d){
+    var m=d.n===4?'☀️':(d.n>0?d.n+'/4':(d.pb?'🌙':'·'));
+    var lab=DIAS_SEM[d.i]+' '+d.dd+': mañana '+d.n+' de 4'+(d.pb?', plan de la tarde hecho':'')+(d.f?', '+d.f+(d.f===1?' sesión de fuerza':' sesiones de fuerza'):'');
+    return '<div class="dia'+(d.k===hoy?' hoy':'')+'" role="listitem" aria-label="'+lab+'"><b aria-hidden="true">'+DIAS_SEM[d.i]+'</b><span aria-hidden="true">'+d.dd+'</span><div class="m" aria-hidden="true">'+m+'</div><div class="m" aria-hidden="true">'+(d.f?'🏋️':'')+'</div></div>';
+  }).join('');
+  var msg=s.fuerza>=2?'Ya llevas las sesiones de fuerza de la semana. Lo que venga ahora es extra.':(s.fuerza===1?'Una sesión de fuerza hecha. Con una más llegas al objetivo.':'Esta semana aún no hay sesión de fuerza. Elige un día y una hora concretos.');
+  return '<section class="card"><h2>Mi semana</h2>'+
+    '<div class="sem" role="list">'+celdas+'</div>'+
+    '<p class="ley">☀️ mañana completa · 2/4 pasos hechos · 🌙 plan de la tarde · 🏋️ sesión de fuerza</p></section>'+
+    '<section class="card"><p class="ctit">Resumen</p>'+
+    '<p>Mañanas de lunes a viernes con 3 o 4 pasos: <b>'+s.mananas+' de 5</b><br>Planes de la tarde: <b>'+s.planB+'</b><br>Sesiones de fuerza: <b>'+s.fuerza+'</b> (objetivo 2 o 3)</p>'+
+    '<div class="nota v">'+msg+'</div>'+
+    historial()+
+    '<p class="sm mut">No buscamos una semana perfecta. Buscamos que, cada vez, sea un poco más fácil volver al primer paso.</p></section>';
+};
+
+function historial(){
+  var h=sesionesFuerza();if(!h.length)return '';
+  var sub=0,n=0;h.forEach(function(x){if(x.f.animoD!=null&&x.f.animoA!=null){sub+=x.f.animoD-x.f.animoA;n++;}});
+  var media=n?Math.round(sub/n*10)/10:0;
+  var li=h.slice(-6).reverse().map(function(x){var f=x.f;
+    return '<li><b>'+esc(fechaLarga(x.k))+'</b> · '+(NIVELES[f.nivel]?NIVELES[f.nivel].n:'')+(f.completa?'':' · parcial')+'<br><span class="mut">Ánimo '+f.animoA+' → '+f.animoD+' · Energía '+f.energiaA+' → '+f.energiaD+'</span></li>';}).join('');
+  return '<p class="ctit" style="margin-top:16px">Mis últimas sesiones de fuerza</p><ul class="hist">'+li+'</ul>'+
+    (n>=2?'<div class="nota a">'+(media>=0.5?'De media, tu ánimo sube '+String(media).replace('.',',')+' puntos después de entrenar. Es la prueba de que la acción va antes que las ganas.':(media>-0.5?'De momento el ánimo se mantiene parecido antes y después. Sigue apuntándolo: a veces el cambio tarda unas semanas en verse.':'De media, el ánimo baja un poco después de entrenar. Coméntalo en consulta: quizá convenga bajar el nivel o cambiar el momento del día.'))+'</div>':'');
+}
+
+/* ---- Para qué ---- */
+VISTAS.para=function(){
+  var ch=VALORES.map(function(v){return '<button type="button" class="chip" aria-pressed="'+(C.valores.indexOf(v)>=0)+'" onclick="togValor(this)" data-v="'+esc(v)+'">'+esc(v)+'</button>';}).join('');
+  return '<section class="card"><h2>¿Para qué lo hago?</h2>'+
+    '<p>Hay dos tipos de motivación. La de fuera, que es hacerlo porque te lo piden o para que no te digan nada, y que suele durar poco. Y la de dentro, que es hacerlo porque te acerca a algo que para ti es importante. Esa es la que se sostiene los días que no hay ganas.</p>'+
+    '<p class="ctit">Lo que es importante para mí</p><div class="chips" role="group" aria-label="Lo que es importante para mí">'+ch+'</div>'+
+    '<label class="f" for="motivo">Con tus palabras: ¿para qué quieres levantarte por la mañana y hacer fuerza?</label>'+
+    '<textarea id="motivo" placeholder="Por ejemplo: para tener más energía y estar más con mi familia">'+esc(C.motivo||'')+'</textarea>'+
+    '<button class="btn bv" type="button" style="margin-top:12px" onclick="guardarMotivo()">Guardar</button><div class="ok-msg" id="okMot" role="status"></div></section>'+
+    '<section class="card"><p class="ctit">Para los días que cuesta</p>'+
+    '<p class="sm">Ser constante no quiere decir no fallar nunca. Quiere decir volver. Ya sabes que habrá días que no saldrá, y está bien saberlo de antemano: ese día haces el paso más pequeño, o el plan de la tarde, y al día siguiente vuelves a empezar.</p></section>';
+};
+function togValor(b){var v=b.getAttribute('data-v'),i=C.valores.indexOf(v);if(i>=0)C.valores.splice(i,1);else C.valores.push(v);guardar();b.setAttribute('aria-pressed',String(i<0));}
+function guardarMotivo(){C.motivo=$('#motivo').value.trim();guardar();$('#okMot').textContent='Guardado.';}
+
+/* ---- Enviar ---- */
+var NOMBRES_NIVEL={suave:'Suave',medio:'Medio',mas:'Más'};
+function textoHoy(){
+  var k=clave(),d=dia(k),m=d.man,L=[];
+  L.push('En marcha · '+fechaLarga(k));
+  L.push('');
+  L.push('Mañana: '+pasosHechos(d)+' de 4 pasos');
+  L.push((m.lev?'✔':'✘')+' Me levanto a las '+C.hora);
+  L.push((m.des?'✔':'✘')+' Desayuno con '+C.quien);
+  L.push((m.tar?'✔':'✘')+' Tarea de casa'+(m.tar&&m.tarea?': '+m.tarea:''));
+  L.push((m.rato?'✔':'✘')+' Mi rato (lectura o móvil)');
+  if(m.planB)L.push('✔ Plan de la tarde ('+C.planB+') con '+C.quien);
+  if(d.animo!=null)L.push('Ánimo del día: '+d.animo+'/10');
+  if(d.fuerza.length){
+    L.push('');
+    d.fuerza.forEach(function(f){
+      L.push('Fuerza ('+f.h+'): '+(f.completa?'sesión completa':'sesión parcial')+' · '+f.hechos+'/'+f.total+' ejercicios · '+f.min+' min · nivel '+NOMBRES_NIVEL[f.nivel]+', '+f.rondas+(f.rondas===1?' vuelta':' vueltas'));
+      L.push('Ánimo '+f.animoA+' → '+f.animoD+' · Energía '+f.energiaA+' → '+f.energiaD+(f.esfuerzo!=null?' · Esfuerzo '+f.esfuerzo+'/10':''));
+      if(f.mol&&f.mol.length)L.push('Molestias: '+f.mol.map(function(m){return MOLESTIAS[m]||m;}).join(', ')+' (ejercicios adaptados)');
+      if(f.sens&&f.sens.length)L.push('Después noto: '+f.sens.join(', '));
+      if(f.costo)L.push('Lo que más ha costado: '+f.costo);
+      if(f.nota)L.push('Nota: '+f.nota);
+    });
+  }
+  if(d.nota){L.push('');L.push('Nota del día: '+d.nota);}
+  var s=resumenSemana();
+  L.push('');
+  L.push('Esta semana: '+s.mananas+'/5 mañanas · '+s.fuerza+(s.fuerza===1?' sesión de fuerza':' sesiones de fuerza')+(s.planB?' · '+s.planB+(s.planB===1?' plan de la tarde':' planes de la tarde'):''));
+  L.push('');
+  L.push('(Enviado desde mi app de acompañamiento APRENS)');
+  return L.join('\n');
+}
+VISTAS.enviar=function(){
+  return '<section class="card"><h2>Enviar a mi psicólogo</h2>'+
+    '<p class="sm">Este es el resumen de hoy. Lo puedes enviar por WhatsApp o copiarlo.</p>'+
+    '<pre class="msg" id="msgBox">'+esc(textoHoy())+'</pre>'+
+    '<div class="row"><button class="btn bv" type="button" onclick="abrirWA()">💬 Enviar por WhatsApp</button>'+
+    '<button class="btn bs" type="button" id="bCopia" onclick="copiar(this)">📋 Copiar texto</button></div>'+
+    '<div class="ok-msg" id="okEnv" role="status"></div>'+
+    '<p class="sm mut" style="margin-top:12px">Lo que apuntas aquí se guarda solo en este móvil. Solo sale si tú lo envías.</p></section>';
+};
+function abrirWA(){
+  var t=$('#msgBox').textContent;
+  window.open('https://wa.me/?text='+encodeURIComponent((window.aprensConEnlace||String)(t)),'_blank');
+  $('#okEnv').textContent='Se ha abierto WhatsApp para enviarlo.';
+}
+function copiar(btn){
+  var t=$('#msgBox').textContent;
+  function ok(){btn.textContent='✓ Copiado';setTimeout(function(){btn.textContent='📋 Copiar texto';},2200);}
+  function ko(){$('#okEnv').textContent='No se ha podido copiar. Mantén pulsado el texto para seleccionarlo y copiarlo.';}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,ko);}
+  else{var r=document.createRange();r.selectNodeContents($('#msgBox'));var s=window.getSelection();s.removeAllRanges();s.addRange(r);var hecho=false;try{hecho=document.execCommand('copy');}catch(e){}s.removeAllRanges();if(hecho)ok();else ko();}
+}
+
+render();
+</script>
+<script src="../vendor/lz-string.min.js"></script>
+<script src="../js/enlace-panel.js"></script>
+<script src="../js/atras.js"></script>
+<script>if(window.AprensAtras) AprensAtras.vigilar({ vista:function(){ return VIEW; }, ir:function(v){ go(v); } });</script>
+</body>
+</html>
