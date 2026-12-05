@@ -176,6 +176,11 @@ var EJ=[
    c:['La mirada hacia el suelo, el cuello largo.','Sube poco: lo importante es el control, no la altura.','Respira durante todo el movimiento.'],
    foco:'Atención en la espalda: nota cómo se activa a lo largo de la columna, sin forzar el cuello.',z:'espalda',
    q:'ejercicio superman espalda principiantes'},
+  {id:'pared',n:'Sentadilla en la pared',ic:'🧱',musc:'Muslos y glúteos',
+   v:{suave:'Espalda apoyada en la pared y rodillas un poco dobladas. Aguanta quieta.',medio:'Baja hasta que los muslos queden casi paralelos al suelo y aguanta.',mas:'Muslos paralelos al suelo y, sin moverte, levanta un talón y luego el otro.'},
+   c:['Toda la espalda apoyada en la pared, también la parte baja.','Pies separados de la pared, a la anchura de las caderas.','Las rodillas encima de los tobillos, sin pasar de la punta de los pies.','Manos sobre los muslos. Si quema mucho, sube un poco y sigue.'],
+   foco:'Atención en los muslos: nota cómo se calientan mientras aguantas, y deja que la respiración siga entrando y saliendo despacio.',z:'rodilla',
+   q:'sentadilla isometrica en pared tecnica'},
   {id:'plan',n:'Plancha',ic:'🧱',musc:'Abdomen y zona media',
    v:{suave:'Plancha de pie con las manos en la pared.',medio:'Plancha con antebrazos y rodillas en el suelo.',mas:'Plancha completa con antebrazos y puntas de los pies.'},
    c:['Codos debajo de los hombros.','Abdomen firme, como si fueras a toser.','Si te cuesta, para unos segundos y vuelve a empezar.'],
@@ -188,6 +193,7 @@ EJ.forEach(function(e){e.f=e.id;});
 var MOLESTIAS={rodilla:'Rodilla',muneca:'Muñeca u hombro',espalda:'Espalda'};
 var ADAPT={
   sent:{rodilla:{v:'Sentarte y levantarte de una silla, bajando solo hasta donde no moleste.'}},
+  pared:{rodilla:{v:'Espalda en la pared, bajando muy poco: solo hasta donde no moleste.'}},
   zanc:{rodilla:{n:'Elevación de talones',f:'talones',v:'De pie, agarrada al respaldo de una silla, sube de puntillas y baja despacio.',
     c:'Sube en dos segundos y baja en tres. El peso repartido en los dos pies.',foco:'Atención en los gemelos: nota cómo se activan al subir y cómo se alargan al bajar.'}},
   flex:{muneca:{v:'Flexiones contra la pared, con los puños cerrados o solo hasta donde no moleste.'}},
@@ -229,6 +235,8 @@ var POSES={
           {h:[60,17],l:[[48,106],[52,84],[66,62],[70,84],[72,106]],a:[[60,62],[42,48],[60,30],[78,48],[70,62]]}],
   talones:[{h:[58,17],l:[[56,106],[58,84],[58,62],[58,84],[56,106]],a:[[82,62],[76,46],[58,30],[76,46],[82,62]]},
            {h:[58,11],l:[[58,100],[58,78],[58,56],[58,78],[58,100]],a:[[82,62],[76,42],[58,24],[76,42],[82,62]]}],
+  pared:[{h:[40,38],l:[[70,106],[70,82],[40,82],[70,82],[70,106]],a:[[64,80],[52,68],[40,50],[52,68],[64,80]],w:35},
+         {h:[40,37],l:[[70,106],[70,82],[40,82],[70,82],[70,106]],a:[[64,80],[52,68],[40,49],[52,68],[64,80]],w:35}],
   gato:[{h:[94,70],l:[[22,104],[28,104],[34,76],[28,104],[22,104]],a:[[84,104],[84,90],[82,76],[84,90],[84,104]],sp:[58,68]},
         {h:[94,74],l:[[22,104],[28,104],[34,76],[28,104],[22,104]],a:[[84,104],[84,90],[82,76],[84,90],[84,104]],sp:[58,84]}],
   respira:[{h:[60,17],l:[[48,106],[52,84],[60,62],[68,84],[72,106]],a:[[56,58],[46,46],[60,30],[74,46],[64,58]]}],
@@ -240,11 +248,12 @@ var MOV_RED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduc
 function pts(a){return a.map(function(p){return p[0]+','+p[1];}).join(' ');}
 function fig(k,tam,lbl){
   var P=POSES[k]||POSES.respira,A=P[0],B=P[1],anim=B&&!MOV_RED;
-  var dur=(k==='plan'||k==='gato'||k==='respira')?'4s':'2.4s';
+  var dur=(k==='plan'||k==='pared'||k==='gato'||k==='respira')?'4s':'2.4s';
   function an(attr,va,vb){return anim?'<animate attributeName="'+attr+'" values="'+va+';'+vb+';'+va+'" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="'+dur+'" repeatCount="indefinite"/>':'';}
   function tronco(p){return pts(p.sp?[p.a[2],p.sp,p.l[2]]:[p.a[2],p.l[2]]);}
   var st='fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"';
   var g='<line x1="6" y1="110" x2="114" y2="110" stroke="#C9D3E0" stroke-width="3" stroke-dasharray="3 6"/>'+
+    (A.w?'<line x1="'+(A.w-1)+'" y1="10" x2="'+(A.w-1)+'" y2="110" stroke="#9AA8BA" stroke-width="5"/>':'')+
     '<polyline '+st+' points="'+pts(A.l)+'">'+(B?an('points',pts(A.l),pts(B.l)):'')+'</polyline>'+
     '<polyline '+st+' points="'+tronco(A)+'">'+(B?an('points',tronco(A),tronco(B)):'')+'</polyline>'+
     '<polyline '+st+' points="'+pts(A.a)+'">'+(B?an('points',pts(A.a),pts(B.a)):'')+'</polyline>'+
@@ -423,8 +432,8 @@ VISTAS.fuerza=function(){
     '<p class="sm mut">'+NIVELES[C.nivel].d+'. Empieza por Suave; cuando te resulte fácil dos sesiones seguidas, sube.</p>'+
     (sug?'<div class="nota v">'+sug+'</div>':'')+
     '<p class="ctit" style="margin-top:14px">Vueltas al circuito</p><div class="chips" role="group" aria-label="Vueltas">'+rs+'</div>'+
-    '<div class="nota a"><b>Duración aproximada: '+duracion(C.nivel,C.rondas)+' minutos.</b> Calentamiento de 3 minutos, el circuito de 6 ejercicios y 2 minutos para volver a la calma.'+(duracion(C.nivel,C.rondas)>20?' Con 3 vueltas pasa un poco de los 20 minutos: elígelo los días que te notes con energía.':'')+'</div>'+
-    '<p class="sm mut">Los días de poca energía, la versión corta dura unos 10 minutos. Mejor 10 minutos que ninguno.</p>'+
+    '<div class="nota a"><b>Duración aproximada: '+duracion(C.nivel,C.rondas)+' minutos.</b> Calentamiento de 3 minutos, el circuito de '+EJ.length+' ejercicios y 2 minutos para volver a la calma.'+(duracion(C.nivel,C.rondas)>20?' Con 3 vueltas pasa un poco de los 20 minutos: elígelo los días que te notes con energía.':'')+'</div>'+
+    '<p class="sm mut">Los días de poca energía, la versión corta dura unos 11 minutos. Mejor 11 minutos que ninguno.</p>'+
     '<p class="ctit" style="margin-top:14px">¿Te molesta algo hoy?</p><div class="chips" role="group" aria-label="Molestias de hoy">'+mol+'</div>'+
     '<p class="sm mut">Si marcas una zona, los ejercicios que la cargan se cambian por una versión más suave. Si es dolor, y no una simple molestia, mejor no entrenar hoy y comentarlo.</p>'+
     '<ol style="padding-left:20px;font-size:14px;line-height:1.6;margin:0 0 6px">'+lista+'</ol>'+
@@ -612,7 +621,7 @@ function guardarSesion(auto){
 
 /* ---- Ejercicios ---- */
 VISTAS.ejercicios=function(){
-  return '<section class="card"><h2>Los ejercicios</h2><p class="sm">Seis ejercicios con el peso de tu cuerpo, sin material. Cada uno tiene tres niveles y una consigna de atención: mientras lo haces, lleva la atención a la zona que trabaja. Los vídeos abren YouTube en otra pestaña, solo como ejemplo de cómo se hace.</p></section>'+
+  return '<section class="card"><h2>Los ejercicios</h2><p class="sm">Siete ejercicios con el peso de tu cuerpo, sin material. Cada uno tiene tres niveles y una consigna de atención: mientras lo haces, lleva la atención a la zona que trabaja. Los vídeos abren YouTube en otra pestaña, solo como ejemplo de cómo se hace.</p></section>'+
     '<section class="card">'+EJ.map(function(e){
       return '<article class="ej">'+fig(e.f,96,'Dibujo de: '+e.n)+'<h3>'+e.n+'</h3><span class="tag">'+e.musc+'</span>'+
         '<p class="var"><b>Suave:</b> '+esc(e.v.suave)+'</p><p class="var"><b>Medio:</b> '+esc(e.v.medio)+'</p><p class="var"><b>Más:</b> '+esc(e.v.mas)+'</p>'+
