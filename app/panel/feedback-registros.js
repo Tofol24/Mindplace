@@ -1053,8 +1053,19 @@
       if (h != null) { es.push("{completaste|completó} " + h + " actividad" + (h === 1 ? "" : "es") + " de la agenda"); ca.push("{vares completar|va completar} " + h + " activitat" + (h === 1 ? "" : "s") + " de l'agenda"); }
       if (cy != null) { es.push("{condujiste tú|estuvo al volante} el " + cy + "% del tiempo"); ca.push("{vares conduir tu|va dur el volant} el " + cy + "% del temps"); }
       if (f != null) { es.push("con un foco medio de " + coma(f) + "/10"); ca.push("amb un focus mitjà de " + coma(f) + "/10"); }
-      if (!es.length) return null;
-      return { es: es.join(", ") + ". Sostener la dirección del día, aunque la mente se vaya, es justamente lo que entrenamos.", ca: ca.join(", ") + ". Sostenir la direcció del dia, encara que la ment se'n vagi, és justament el que entrenam.", temas: [] };
+      var dh = num(r.dia_hechas), dt = num(r.dia_total), dsg = num(r.dia_sin_ganas), dsn = num(r.dia_sintiendo);
+      var des = [], dca = [];
+      if (dh != null && dt) {
+        des.push("En tu día línea a línea {hiciste|hizo} " + dh + " de las " + dt + " cosas que {te propusiste|se propuso}");
+        dca.push("Al teu dia línia a línia {vares fer|va fer} " + dh + " de les " + dt + " coses que {et vares proposar|es va proposar}");
+        if (dsg) { des.push(dsg + " aunque no {te apetecía|le apetecía}"); dca.push(dsg + " encara que no {et venia de gust|li venia de gust}"); }
+        if (dsn) { des.push(dsn + " sintiéndolo y {acompañándote|acompañándose}"); dca.push(dsn + " sentint-ho i {acompanyant-te|acompanyant-se}"); }
+      }
+      if (!es.length && !des.length) return null;
+      var tes = [], tca = [];
+      if (es.length) { tes.push(es.join(", ") + "."); tca.push(ca.join(", ") + "."); }
+      if (des.length) { tes.push(des.join(", ") + ". Hacer lo que tiene sentido, con intención y aunque no apetezca, es lo que sostiene la autoestima."); tca.push(dca.join(", ") + ". Fer allò que té sentit, amb intenció i encara que no vengui de gust, és el que sosté l'autoestima."); }
+      return { es: tes.join(" ") + " Sostener la dirección del día, aunque la mente se vaya, es justamente lo que entrenamos.", ca: tca.join(" ") + " Sostenir la direcció del dia, encara que la ment se'n vagi, és justament el que entrenam.", temas: [] };
     },
     brujula_valores: function (xs, prev) {
       var r = ultimoDe(xs), c = num(pick(r.cercania_media, r.cercania_media_forma_de_relacionarme));

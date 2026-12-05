@@ -145,6 +145,10 @@
   /* Un mensaje → { toolId, nombre, record }. fechaDefecto: la del encabezado de WhatsApp. */
   function parseRegistroTexto(txt, fechaDefecto) {
     txt = String(txt || "").trim();
+    var original = txt;
+    /* Agenda atencional, «Mi día»: las líneas son texto libre del paciente; se quitan antes de
+       buscar firmas y números para que no se confundan con los contadores (se conserva «Mi día: hecho…»). */
+    txt = txt.replace(/— MI D[ÍI]A, L[ÍI]NEA A L[ÍI]NEA —[\s\S]*?(?=^Mi d[íi]a:\s*hecho\s*\d+\s*de\s*\d+)/im, "");
     var toolId = "registro_texto", nombre = "Registro (texto)";
     for (var i = 0; i < SIG.length; i++) { if (SIG[i][0].test(txt)) { toolId = SIG[i][1]; nombre = SIG[i][2]; break; } }
     var rec = { id: "txt-" + hashTxt(txt), date: fechaTexto(txt) || fechaDefecto || new Date().toISOString().slice(0, 10), fuente: "texto" };
@@ -216,6 +220,9 @@
       var med = txt.match(/a medias:\s*(\d+)/i); if (med) rec.acts_medias = +med[1];
       var nno = txt.match(/·\s*no:\s*(\d+)/i); if (nno) rec.acts_no = +nno[1];
       var cy = txt.match(/conduje yo el\s*(\d+)\s*%/i); if (cy) rec.conduje_yo_pct = +cy[1];
+      var md = txt.match(/mi d[íi]a:\s*hecho\s*(\d+)\s*de\s*(\d+)/i); if (md) { rec.dia_hechas = +md[1]; rec.dia_total = +md[2]; }
+      var sgn = txt.match(/aunque no apetec[íi]a:\s*(\d+)/i); if (sgn) rec.dia_sin_ganas = +sgn[1];
+      var snt = txt.match(/·\s*sinti[ée]ndolo:\s*(\d+)/i); if (snt) rec.dia_sintiendo = +snt[1];
       var pp = txt.match(/parada de pensamiento:\s*(\d+)/i); if (pp) rec.parada = +pp[1];
       var stp = txt.match(/\bSTOP:\s*(\d+)/i); if (stp) rec.stop = +stp[1];
       var sec = txt.split(/BR[UÚ]JULA DE VALORES/i)[1];
@@ -371,7 +378,7 @@
       if (tt2) { rec.respiros = +tt2[1]; rec.puertas = +tt2[2]; rec.noes = +tt2[3]; rec.cierres = +tt2[4]; }
     }
     if (toolId === "registro_texto") { var tt = tituloDe(txt); if (tt) rec.herramienta = tt; }
-    rec.texto = txt;
+    rec.texto = original;
     return { toolId: toolId, nombre: nombre, record: rec };
   }
 

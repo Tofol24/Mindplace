@@ -19,7 +19,7 @@ window.APRENS_TOOLS = [
   { id:"donde_esta_mono", emoji:"🔍", nombre:"¿Dónde está el mono?",
     desc:"¿No sabes cómo estás? Cuéntalo con tus palabras y el detective deduce dónde llevas al mono y qué herramienta usar.", migrada:true },
   { id:"agenda_atencional", emoji:"🗓️", nombre:"Agenda atencional",
-    desc:"Tu semana franja a franja: foco, sobrepensamiento y valores.",
+    desc:"Tu día línea a línea, con sentido y acompañándote, o tu semana franja a franja: foco, sobrepensamiento y valores.",
     migrada:true, iframe:"tools-standalone/agenda-atencional.html" },
   { id:"ais_curiosidad", emoji:"🌱", nombre:"AIS curiosidad",
     desc:"Explorar el cuerpo por dentro con curiosidad (linterna interior).",
