@@ -2,7 +2,7 @@
    Precache del app-shell → funciona 100% offline tras la primera visita.
    Estrategia: cache-first para el shell; para el resto, red con fallback a caché.
    Sube CACHE al cambiar archivos para forzar actualización. */
-const CACHE = "aprens-v296";
+const CACHE = "aprens-v297";
 // Caché aparte y versionada para las ilustraciones de los cuentos:
 // se llenan bajo demanda al abrir los cuentos y NO se reinstalan con cada
 // actualización global de la app (no entran en SHELL).
@@ -63,6 +63,7 @@ const SHELL = [
   "./tools-standalone/assets/editorial/screening-tec.webp",
   "./tools-standalone/mapa-interno.html",
   "./tools-standalone/assets/editorial/mapa-interno.webp",
+  "./tools-standalone/ancla-interna.html",
   "./tools-standalone/ais-muscular.html",
   "./tools-standalone/assets/editorial/ais-muscular.webp",
   "./tools-standalone/assets/editorial/ais-muscular-posturas.webp",

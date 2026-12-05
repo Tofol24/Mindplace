@@ -82,6 +82,10 @@ window.APRENS_TOOLS = [
     desc:"El cuerpo como mapa: cuello, pecho y barriga (interocepción AIS).",
     migrada:true, iframe:"tools-standalone/mapa-interno.html" },
 
+  { id:"ancla_interna", emoji:"⚓", nombre:"Ancla interna",
+    desc:"Notar el cuerpo por dentro para que lo de fuera pese menos: respiración curiosa, dentro y fuera, el latido, volumen de fuera, termómetro y el cuento de Nil (neurodivergencia e hipersensibilidad).",
+    migrada:true, iframe:"tools-standalone/ancla-interna.html" },
+
   { id:"honestidad_emocional", emoji:"🤍", nombre:"Honestidad emocional",
     desc:"Acompañar lo que sientes antes de explicarlo: sentir, describir, suspender el porqué, compartir y elegir (AIS).",
     migrada:true, iframe:"honestidad/index.html" },

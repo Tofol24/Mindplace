@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1B4F8C">
+<title>Ancla interna · APRENS</title>
+<style>
+/* VOICE everyday, sereno, clínico APRENS
+   IDEA un ancla: el cuerpo encuentra apoyo dentro y deja de vigilar fuera
+   PICTURE figura corporal con garganta, pecho y barriga que se iluminan, y el mapa de progreso dentro/fuera
+   COLOUR sistema APRENS: azul #1B4F8C, verde, oro, naranja; fondo degradado
+   TYPE serif y sans del sistema (sin Google Fonts: offline + RGPD)
+   LAYOUT columna de 720px: propósito, progreso, ejercicios en pestañas, envío; en móvil igual, apilado */
+:root{color-scheme:light dark;--azul:#1B4F8C;--verde:#2E7D5E;--naranja:#E07B39;--rojo:#C0392B;--oro:#C8973A;
+--azulLt:light-dark(#D6E4F0,#1c3150);--azulTx:light-dark(#1B4F8C,#a9c8ee);--verdeLt:light-dark(#D4EDDA,#173a2c);
+--gris:light-dark(#5f6672,#9aa3b2);--ink:light-dark(#1a1a2e,#e8ecf3);--card:light-dark(#fff,#162033);
+--line:light-dark(#E3EAF3,#2a3850);--soft:light-dark(#F0F4F8,#0f1928);--bg1:light-dark(#EDF3FB,#0b1321);--bg2:light-dark(#F7F4EF,#121a29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;color:var(--ink);background:var(--bg1);background-image:linear-gradient(160deg,var(--bg1) 0%,var(--bg2) 100%);background-attachment:fixed;overflow-x:clip}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--azul);z-index:60}
+.header{background:var(--azul);color:#fff;padding:14px max(5vw,16px,env(safe-area-inset-right,0px)) 14px max(5vw,16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:11px;box-shadow:0 2px 12px rgba(27,79,140,.3);position:sticky;top:env(safe-area-inset-top,0px);z-index:50}
+.hlogo{width:36px;height:36px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--azul);font-size:13px;font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;flex:none}
+.htitle{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-size:17px;font-weight:700}
+.hsub{font-size:12px;opacity:.8}
+.wrap{max-width:720px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) calc(60px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+h1,h3{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.1;color:var(--azulTx)}
+h3{font-size:22px;color:var(--azulTx)}
+p{margin:.6em 0}
+.hero,.card{background:var(--card);border-radius:18px;padding:24px;box-shadow:0 4px 24px rgba(27,79,140,.08);margin-bottom:18px}
+.hero{border-top:4px solid var(--oro);padding:28px 24px 22px}
+.ctit{font-weight:600;font-size:13px;color:var(--azulTx);margin-bottom:14px;text-transform:uppercase;letter-spacing:.5px}
+.frase{font-style:italic;color:var(--azulTx);font-size:15px;background:var(--azulLt);border-radius:0 10px 10px 0;border-left:4px solid var(--oro);padding:13px 16px;margin:14px 0}
+.aviso{background:var(--azulLt);border-left:4px solid var(--azul);border-radius:0 10px 10px 0;padding:12px 16px;font-size:14px;color:var(--azulTx);margin:0 0 16px}
+.nota{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--gris);margin-top:14px}
+.btn{border:none;border-radius:30px;font-family:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;-webkit-appearance:none;touch-action:manipulation;min-height:44px;text-decoration:none;transition:filter .2s,transform .1s}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.pill:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.bp{background:var(--azul);color:#fff;padding:12px 26px;font-size:15px;box-shadow:0 4px 14px rgba(27,79,140,.3)}
+.bpg{background:var(--verde);color:#fff;padding:12px 26px;font-size:15px;box-shadow:0 4px 14px rgba(46,125,94,.3)}
+.bs{background:var(--card);color:var(--azulTx);border:2px solid var(--azul);padding:9px 20px;font-size:14px}
+.bsm{padding:7px 16px;font-size:14px;min-height:40px}
+.bwa{background:#25D366;color:#063b1c;padding:12px 24px;font-size:15px}
+.bcopy{background:var(--card);color:var(--gris);border:2px solid var(--line);padding:10px 20px;font-size:15px}
+.bstop{background:var(--rojo);color:#fff;padding:12px 26px;font-size:15px}
+@media(hover:hover){.btn:hover{filter:brightness(1.07)}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pill{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:30px;padding:8px 16px;font:500 14px system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;cursor:pointer;min-height:40px}
+.pill[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+.aud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--gris)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--soft);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-size:28px;line-height:1.1;color:var(--azulTx);white-space:nowrap}
+.stat span{font-size:13px;color:var(--gris)}
+.strip{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin-bottom:6px}
+.day{aspect-ratio:1;border-radius:7px;background:var(--soft);border:1px solid var(--line);display:flex;align-items:flex-end;justify-content:center;font-size:11px;color:var(--gris);padding-bottom:2px}
+.day.l1{background:color-mix(in srgb,var(--verde) 30%,var(--card))}.day.l2{background:color-mix(in srgb,var(--verde) 60%,var(--card));color:#fff}.day.l3{background:var(--verde);color:#fff}
+.stripcap{font-size:13px;color:var(--gris);margin:0 0 16px}
+.leg{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin-bottom:6px}
+.leg i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.fig{position:relative;min-height:220px}
+.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.empty{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--gris);font-size:15px;background:var(--soft);border-radius:14px}
+.counts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--gris);margin-top:12px}
+.counts b{color:var(--ink)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.tabs .snd{margin-left:auto}
+.exhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cnt{font-size:14px;color:var(--verde);font-weight:600;white-space:nowrap}
+.para{font-size:16px}
+.para b{color:var(--azulTx)}
+.how{font-size:15px;color:var(--gris)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center;margin:16px 0}
+.stagebox{position:relative;height:300px;background:var(--soft);border-radius:16px;overflow:hidden}
+.stagebox svg,.stagebox canvas{position:absolute;inset:0;width:100%;height:100%}
+.z{fill:var(--oro);opacity:.12;transition:opacity .45s}
+.z.on{opacity:.95}
+#rring,#dring{transition:r .25s linear}
+.phase{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-size:24px;line-height:1.2;color:var(--azulTx);min-height:2.4em}
+.big{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-size:56px;line-height:1;color:var(--azulTx);font-variant-numeric:tabular-nums}
+.sub{font-size:14px;color:var(--gris)}
+label.f{display:block;font-size:15px;font-weight:500;margin:14px 0 6px}
+input[type=range]{width:100%;accent-color:var(--azul);height:32px}
+input[type=number],input[type=text],textarea{font:16px system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+input[type=number]{width:7em}
+input:focus,textarea:focus{outline:none;border-color:var(--azul)}
+.out{font-weight:600;color:var(--azulTx);font-variant-numeric:tabular-nums}
+.acts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.act{border:2px solid transparent;border-radius:14px;padding:10px 4px;font:600 13px system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;cursor:pointer;color:#fff;min-height:64px;line-height:1.2}
+.act span{display:block;font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-size:22px}
+.act[aria-pressed=true]{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.result{background:var(--verdeLt);border-radius:14px;padding:16px;margin-top:14px}
+.result .big{color:var(--verde)}
+.cbox{background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:16px;font-size:14px;line-height:1.7;max-height:300px;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0}
+.acc{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.sw{display:flex;gap:12px;align-items:flex-start;font-size:15px;cursor:pointer}
+.sw input{width:22px;height:22px;accent-color:var(--verde);flex:none;margin-top:2px}
+.story{background:var(--soft);border-radius:16px;padding:16px;margin-top:14px}
+.storyart{width:100%;height:auto;display:block;border-radius:14px;margin-bottom:12px}
+#kWaves{transition:opacity .6s}#kBelly{transition:opacity .6s}
+.story h4{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-size:21px;color:var(--azulTx);margin:4px 0 6px}
+.storytxt p{font-size:17px;line-height:1.7;margin:.7em 0}
+.storytxt ol{padding-left:22px;font-size:16px}
+.kdots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.kdots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.kdots i.on{background:var(--oro)}
+.foot{font-size:13px;color:var(--gris);text-align:center;margin-top:8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--verde);color:#fff;padding:12px 20px;border-radius:30px;font-weight:600;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.2);z-index:80;max-width:calc(100% - 32px)}
+details{margin-top:12px;font-size:15px}
+summary{cursor:pointer;color:var(--azulTx);font-weight:600}
+details ul{padding-left:20px;margin:8px 0;color:var(--gris)}
+@media(max-width:600px){.stage{grid-template-columns:1fr}.stagebox{height:240px}.hero,.card{padding:20px 16px}.tabs .snd{margin-left:0}.day{font-size:10px}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="hlogo">ap</div>
+  <div><div class="htitle">Ancla interna</div><div class="hsub">APRENS Psicologia · Notar el cuerpo, bajar la alerta</div></div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Notar tu cuerpo por dentro para que lo de fuera pese menos</h1>
+    <p id="heroTxt"></p>
+    <p class="frase" id="manadaTxt"></p>
+    <div class="aud" role="group" aria-label="Textos adaptados para">
+      <span>Textos para:</span>
+      <button class="pill" data-aud="nino">Niños</button>
+      <button class="pill" data-aud="adol">Adolescentes</button>
+      <button class="pill" data-aud="adulto">Adultos</button>
+    </div>
+    <details>
+      <summary>Por qué estos ejercicios</summary>
+      <ul>
+        <li>Cuando el cuerpo se nota poco o de forma confusa, el organismo no encuentra apoyo dentro y vigila más lo de fuera. Por eso los ruidos, las luces, los olores o los cambios se viven con más intensidad.</li>
+        <li>Entrenar la escucha del cuerpo con ejercicios sencillos y repetidos ha ayudado a bajar la ansiedad en personas autistas adultas, sin depender mucho de las palabras.</li>
+        <li>La atención funciona como un volumen: aquí se aprende a darle más peso a lo de dentro y a elegir a qué de fuera hacer caso.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="card" id="prog">
+    <div class="ctit">Tu progreso</div>
+    <div id="demoBar" class="aviso" hidden>Estás viendo un ejemplo de cómo queda tras dos semanas. Al hacer tu primer ejercicio, el ejemplo se borra. <button class="btn bs bsm" id="demoOff">Empezar de cero</button></div>
+    <div class="stats">
+      <div class="stat"><b id="stHoy">0 de 3</b><span>Prácticas hoy (densidad)</span></div>
+      <div class="stat"><b id="stRacha">0</b><span>Días seguidos (continuidad)</span></div>
+      <div class="stat"><b id="stLat">–</b><span>Escucha del latido</span></div>
+      <div class="stat"><b id="stVol">–</b><span>Molestia antes → después</span></div>
+    </div>
+    <div class="strip" id="strip"></div>
+    <p class="stripcap">Últimos 14 días. Más verde, más prácticas ese día.</p>
+    <div class="leg"><span><i style="background:var(--verde)"></i>Claridad con la que notas tu cuerpo</span><span><i style="background:var(--naranja)"></i>Cuánto te molesta lo de fuera</span></div>
+    <div class="fig" id="chartBox">
+      <svg id="chart" role="img" aria-label="Evolución de la claridad interna y la molestia externa"></svg>
+      <div class="empty" id="chartEmpty">Haz tu primer registro en el Termómetro y aquí verás cómo cambian las dos líneas.<button class="btn bs bsm" id="demoOn">Ver un ejemplo</button></div>
+    </div>
+    <div class="counts" id="counts"></div>
+  </section>
+
+  <nav class="tabs" aria-label="Ejercicios">
+    <button class="pill" data-tab="resp">Respiración curiosa</button>
+    <button class="pill" data-tab="df">Dentro y fuera</button>
+    <button class="pill" data-tab="lat">El latido</button>
+    <button class="pill" data-tab="vol">Volumen de fuera</button>
+    <button class="pill" data-tab="chk">Termómetro</button>
+    <button class="pill" data-tab="cuento">Cuento de Nil</button>
+    <button class="pill snd" id="sndBtn" aria-pressed="true">Sonido: sí</button>
+  </nav>
+
+  <section class="card ex" id="ex-resp">
+    <div class="exhead"><h3>Respiración curiosa</h3><span class="cnt" id="c-resp"></span></div>
+    <p class="para"><b>Para qué:</b> darle a tu cuerpo un ancla dentro. La respiración es el anzuelo: la usamos para llevar la atención a la barriga y acompañarla, no para obligarte a estar tranquilo.</p>
+    <p class="how">Sigue el círculo y la luz. Al inhalar, la atención baja de la garganta al pecho y a la barriga. Te quedas ahí. Al exhalar, lento, la atención sube y sale. Ritmo 3 · 2 · 7 · 1 segundos.</p>
+    <div class="stage">
+      <div class="stagebox" id="rFig"></div>
+      <div>
+        <div class="phase" id="rPhase">Cuando quieras, empieza.</div>
+        <div class="big" id="rSec">13 s</div>
+        <p class="sub" id="rCyc">Un ciclo dura 13 segundos.</p>
+        <label class="f">Ciclos</label>
+        <div class="row" id="rN"><button class="pill" data-n="3">3</button><button class="pill" data-n="5">5</button><button class="pill" data-n="8">8</button></div>
+        <div class="row" style="margin-top:16px"><button class="btn bp" id="rGo">Empezar</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card ex" id="ex-df" hidden>
+    <div class="exhead"><h3>Dentro y fuera</h3><span class="cnt" id="c-df"></span></div>
+    <p class="para"><b>Para qué:</b> entrenar la flexibilidad de la atención. Poder ir fuera cuando hace falta y volver dentro cuando quieres, sin quedarte atrapado en lo de fuera.</p>
+    <p class="how">Cuando veas la figura, nota cómo sube y baja tu barriga. Cuando aparezca el punto dorado, síguelo con la mirada y escucha el sonido. Una campana marca cada cambio. Son 4 vueltas de 12 + 12 segundos.</p>
+    <div class="stage">
+      <div class="stagebox"><div id="dFig" style="position:absolute;inset:0"></div><canvas id="dCv" hidden></canvas></div>
+      <div>
+        <div class="phase" id="dPhase">Preparado para ir y volver.</div>
+        <div class="big" id="dSec">96 s</div>
+        <p class="sub" id="dRound">4 vueltas</p>
+        <div class="row" style="margin-top:16px"><button class="btn bp" id="dGo">Empezar</button></div>
+        <div id="dAsk" hidden>
+          <label class="f">¿Dónde te costó más quedarte?</label>
+          <div class="row"><button class="pill" data-d="Dentro">Dentro</button><button class="pill" data-d="Fuera">Fuera</button><button class="pill" data-d="Igual">Igual</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card ex" id="ex-lat" hidden>
+    <div class="exhead"><h3>El latido</h3><span class="cnt" id="c-lat"></span></div>
+    <p class="para"><b>Para qué:</b> afinar la escucha del cuerpo. Cuanto más se parece lo que notas a lo que pasa de verdad, más fiable es tu ancla interna.</p>
+    <p class="how">Primero cuentas los latidos que notas sin tocarte. Después los cuentas con los dedos en el cuello o la muñeca. La app compara los dos números.</p>
+    <div id="lStep"></div>
+    <div class="nota">Si notar el corazón te inquieta, para y vuelve a la respiración curiosa. No hace falta acertar: lo que entrena es escuchar.</div>
+  </section>
+
+  <section class="card ex" id="ex-vol" hidden>
+    <div class="exhead"><h3>Volumen de fuera</h3><span class="cnt" id="c-vol"></span></div>
+    <p class="para"><b>Para qué:</b> enseñar al cuerpo que puede estar con lo de fuera sin tener que vigilarlo todo. No se trata de aguantar, se trata de acompañarte mientras suena.</p>
+    <p class="how">Elige un nivel en el que puedas estar. Durante un minuto, mano en la barriga y respiración lenta. Si es demasiado, para: parar también es acompañarte.</p>
+    <label class="f">Qué estímulo</label>
+    <div class="row" id="vCanal"><button class="pill" data-c="sonido">Sonido suave</button><button class="pill" data-c="visual">Puntos en movimiento</button></div>
+    <label class="f" for="vNivel">Nivel: <span class="out" id="vNivelO">2</span> de 10</label>
+    <input type="range" id="vNivel" min="1" max="10" value="2">
+    <label class="f" for="vAntes">¿Cuánto te molesta lo de fuera ahora? <span class="out" id="vAntesO">5</span></label>
+    <input type="range" id="vAntes" min="0" max="10" value="5">
+    <div class="stage" id="vStage" hidden>
+      <div class="stagebox"><div id="vFig" style="position:absolute;inset:0"></div><canvas id="vCv" hidden></canvas></div>
+      <div>
+        <div class="phase">Mano en la barriga. Lo de fuera está, y tú estás contigo.</div>
+        <div class="big" id="vSec">60 s</div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:16px"><button class="btn bp" id="vGo">Empezar 1 minuto</button></div>
+    <div id="vAfter" hidden>
+      <label class="f" for="vDesp">¿Y ahora, cuánto te molesta? <span class="out" id="vDespO">5</span></label>
+      <input type="range" id="vDesp" min="0" max="10" value="5">
+      <div class="row" style="margin-top:12px"><button class="btn bpg" id="vSave">Guardar</button></div>
+    </div>
+    <div id="vMsg"></div>
+    <div class="nota">Usa el móvil con volumen bajo. Sube de nivel solo cuando al terminar la molestia sea baja (3 o menos). No hay luces que parpadeen.</div>
+  </section>
+
+  <section class="card ex" id="ex-chk" hidden>
+    <div class="exhead"><h3>Termómetro</h3><span class="cnt" id="c-chk"></span></div>
+    <p class="para"><b>Para qué:</b> aprender a detectar cómo está tu cuerpo antes de saturarte. Mejor 3 veces al día: al levantarte, a media tarde y antes de dormir.</p>
+    <label class="f">¿Cómo está tu cuerpo ahora?</label>
+    <div class="acts" id="cAct">
+      <button class="act" data-a="1" style="background:#2E7D5E"><span>1</span>Tranquilo</button>
+      <button class="act" data-a="2" style="background:#5b8f4e"><span>2</span>Bien</button>
+      <button class="act" data-a="3" style="background:#b8862f"><span>3</span>Algo activado</button>
+      <button class="act" data-a="4" style="background:#cf6a2c"><span>4</span>Muy activado</button>
+      <button class="act" data-a="5" style="background:#C0392B"><span>5</span>Saturado</button>
+    </div>
+    <label class="f" for="cInt">¿Con qué claridad notas tu cuerpo por dentro? <span class="out" id="cIntO">5</span></label>
+    <input type="range" id="cInt" min="0" max="10" value="5">
+    <label class="f" for="cExt">¿Cuánto te molesta lo de fuera (ruido, luz, olores, gente)? <span class="out" id="cExtO">5</span></label>
+    <input type="range" id="cExt" min="0" max="10" value="5">
+    <div class="row" style="margin-top:16px"><button class="btn bpg" id="cSave">Guardar registro</button></div>
+  </section>
+
+  <section class="card ex" id="ex-cuento" hidden>
+    <div class="exhead"><h3>Nil, el mono que lo oía todo</h3><span class="cnt" id="kPag"></span></div>
+    <p class="para"><b>Para qué:</b> entender por qué lo de fuera a veces pesa tanto, y que no es falta de ganas de estar con los demás. Nil no deja de ser Nil: aprende a acompañarse y a recargarse.</p>
+    <div class="story">
+      <svg class="storyart" viewBox="0 0 320 150" aria-hidden="true"><rect width="320" height="150" rx="14" fill="var(--soft)"/><path d="M0 120q80-30 160-8t160-10v48H0z" fill="color-mix(in srgb,var(--verde) 35%,var(--card))"/><path d="M40 150V60q0-10 8-10t8 10v90M250 150V50q0-10 9-10t9 10v100" fill="color-mix(in srgb,var(--verde) 70%,var(--card))"/><path d="M40 62q-40 8-34 34M56 62q36 0 40 30M250 54q-36 6-40 34M268 54q40 4 44 36" stroke="color-mix(in srgb,var(--verde) 70%,var(--card))" stroke-width="5" fill="none"/><g id="kNil"><circle cx="160" cy="78" r="18" fill="#9a6b45"/><circle cx="141" cy="74" r="8" fill="#9a6b45"/><circle cx="179" cy="74" r="8" fill="#9a6b45"/><ellipse cx="160" cy="83" rx="11" ry="9" fill="#e8c9a3"/><circle cx="155" cy="76" r="2.2" fill="#2a1a10"/><circle cx="165" cy="76" r="2.2" fill="#2a1a10"/><ellipse cx="160" cy="112" rx="16" ry="18" fill="#9a6b45"/><ellipse id="kBelly" cx="160" cy="114" rx="9" ry="10" fill="var(--oro)" opacity=".25"/></g><g id="kWaves" stroke="var(--naranja)" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M118 60q-8 14 0 28M108 54q-12 20 0 40M202 60q8 14 0 28M212 54q12 20 0 40"/></g></svg>
+      <h4 id="kTit"></h4>
+      <div id="kTxt" class="storytxt"></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px"><button class="btn bs bsm" id="kPrev">Anterior</button><div class="kdots" id="kDots"></div><button class="btn bp" id="kNext">Siguiente</button></div>
+    </div>
+    <details>
+      <summary>Para familias y profesionales: qué explica el cuento</summary>
+      <ul>
+        <li><b>Lo oía todo:</b> hipersensibilidad a ruidos, luces, olores y multitudes.</li>
+        <li><b>Lo de dentro no se oía:</b> dificultad para notar frío, calor, hambre o activación (interocepción).</li>
+        <li><b>El cuerpo se siente solo:</b> sin un ancla interna fiable, el organismo no se siente acompañado aunque esté rodeado de gente, y vigila.</li>
+        <li><b>Las gafas de alerta:</b> se capta todo, pero se interpreta en una sola clave, la de amenaza.</li>
+        <li><b>Querer que todo sea igual:</b> la rigidez como forma de reducir la imprevisibilidad, no como capricho.</li>
+        <li><b>La mano en la barriga:</b> atención interna sensorial (AIS) sobre la zona ventral; la conciencia como compañía.</li>
+        <li><b>El rincón de recargar:</b> espacios para prevenir la saturación. Si la saturación se repite, el rechazo a lo externo y a los demás puede aprenderse como alivio; prevenirla protege también el vínculo.</li>
+        <li><b>El objetivo:</b> no convertir a nadie en neurotípico, sino darle herramientas para acompañarse, conocerse y adaptarse mejor.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="card">
+    <div class="ctit">Enviar a tu psicólogo/a</div>
+    <div class="aviso">El resumen se crea con tus prácticas. Cópialo o ábrelo en WhatsApp para enviarlo.</div>
+    <label class="f" for="sIni">Tus iniciales (opcional)</label>
+    <input type="text" id="sIni" maxlength="6" style="width:8em">
+    <label class="f" for="sCom">Algo que quieras contar</label>
+    <textarea id="sCom" rows="2"></textarea>
+    <div class="cbox" id="msgBox"></div>
+    <div class="acc">
+      <a class="btn bwa" id="waLink" href="https://wa.me/" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <button class="btn bcopy" id="copyBtn">Copiar texto</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="ctit">Tus datos</div>
+    <label class="sw"><input type="checkbox" id="saveChk"><span>Guardar mi progreso en este dispositivo. Si lo desmarcas, el progreso se borra al cerrar. Solo queda en este dispositivo, nadie más lo ve.</span></label>
+    <div class="row" style="margin-top:14px"><button class="btn bcopy" id="delBtn">Borrar todo</button></div>
+  </section>
+
+  <p class="foot">Herramienta de práctica entre sesiones de Centre APRENS. No sustituye la terapia. Si un ejercicio te satura, para y vuelve a la respiración.</p>
+</main>
+<div class="toast" id="toast" hidden></div>
+
+<script src="../js/aprens-core.js"></script>
+<script>
+{
+if(window.Aprens){try{Aprens.config({toolId:'ancla_interna',toolName:'Ancla interna',toolVersion:1})}catch(e){}}
+const KEY='ancla-aprens-v1';
+const $=id=>document.getElementById(id);
+const S={aud:'adol',save:true,demo:false,snd:true,tab:'resp',rN:5,canal:'sonido',act:0};
+let R=[];
+const TX={
+  nino:{hero:'Tu cuerpo te manda mensajes: frío, calor, hambre, el corazón, la barriga. Cuando aprendes a escucharlos, tu cuerpo se siente acompañado y los ruidos y las luces de fuera molestan menos.',man:'Tu cuerpo es como un animalito de manada: cuando se siente acompañado, está más tranquilo. Aquí aprendes a acompañarlo tú.'},
+  adol:{hero:'Tu cuerpo manda señales todo el rato: temperatura, latido, respiración, tensión. Si aprendes a notarlas, el cuerpo encuentra un ancla dentro y deja de vigilar tanto lo de fuera, y por eso los ruidos, las luces o los cambios se llevan mejor.',man:'Somos como un mamífero de manada: cuando se siente acompañado, vigila menos. Aquí aprendes a ser esa compañía para ti.'},
+  adulto:{hero:'Estos ejercicios entrenan la interocepción, la capacidad de notar las señales internas del cuerpo. Cuando esa señal es más clara y fiable, el organismo tiene un ancla interna, baja la alerta y lo externo (ruidos, olores, luces, cambios) se vuelve más manejable.',man:'El organismo funciona como un mamífero de manada: acompañado, vigila menos. La conciencia, atendiendo a la zona ventral, puede ser esa compañía.'}
+};
+const NAMES={resp:'Respiración curiosa',df:'Dentro y fuera',lat:'El latido',vol:'Volumen de fuera',chk:'Termómetro'};
+const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const fmt=n=>(Math.round(n*10)/10).toString().replace('.',',');
+const dm=t=>{const d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)};
+
+function persist(){if(!S.save||S.demo)return;try{localStorage.setItem(KEY,JSON.stringify({R,aud:S.aud}))}catch(e){}}
+function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2400)}
+function isoHoy(t){const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function add(rec){if(S.demo){R=[];S.demo=false}rec.t=Date.now();R.push(rec);persist();
+ if(window.Aprens&&S.save){try{Aprens.save(Object.assign({id:rec.t,date:isoHoy(rec.t),ts:rec.t,param:'densidad',ejercicio:NAMES[rec.ex]},rec))}catch(e){}}
+ renderAll();toast('Guardado: '+NAMES[rec.ex])}
+
+/* audio */
+let AC=null;
+function ac(){if(!S.snd)return null;try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return null}return AC}
+function tone(f1,f2,dur,vol,type){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type=type||'sine';o.frequency.setValueAtTime(f1,t);o.frequency.linearRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.05,t+Math.min(.4,dur/3));g.gain.setValueAtTime(vol||.05,t+Math.max(.4,dur-.5));g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.05)}
+const bell=()=>tone(523,523,1.3,.07,'triangle');
+function noise(level){const a=ac();if(!a)return()=>{};const len=a.sampleRate*2,b=a.createBuffer(1,len,a.sampleRate),d=b.getChannelData(0);let last=0;for(let i=0;i<len;i++){last=(last+.02*(Math.random()*2-1))/1.02;d[i]=last*3.5}const s=a.createBufferSource();s.buffer=b;s.loop=true;const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1500;const g=a.createGain(),t=a.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.006*Math.pow(level,1.6),t+2);s.connect(lp).connect(g).connect(a.destination);s.start();return()=>{const n=a.currentTime;g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(g.gain.value,n);g.gain.linearRampToValueAtTime(0,n+.6);s.stop(n+.7)}}
+
+/* figura y estímulos */
+function fig(p){return `<svg viewBox="0 0 200 270" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle id="${p}ring" cx="100" cy="150" r="64" fill="none" stroke="var(--azul)" stroke-width="3" opacity=".4"/><g fill="var(--azulLt)" stroke="var(--azul)" stroke-width="2"><circle cx="100" cy="46" r="25"/><path d="M89 70h22v14H89z"/><path d="M60 98q0-12 14-14h52q14 2 14 14l4 116q0 10-12 10H68q-12 0-12-10z"/></g><circle id="${p}z0" class="z" cx="100" cy="80" r="10"/><circle id="${p}z1" class="z" cx="100" cy="128" r="22"/><circle id="${p}z2" class="z" cx="100" cy="184" r="27"/></svg>`}
+function zones(p,i){for(let k=0;k<3;k++){const z=$(p+'z'+k);if(z)z.classList.toggle('on',k===i)}}
+function dots(cv,n,sp,single){const ctx=cv.getContext('2d'),dpr=window.devicePixelRatio||1;cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr;const pts=Array.from({length:n},()=>({x:Math.random(),y:Math.random(),a:Math.random()*6.28}));const t0=performance.now();let raf;
+ const f=now=>{const W=cv.width,H=cv.height,t=(now-t0)/1000;ctx.clearRect(0,0,W,H);ctx.fillStyle='rgba(200,151,58,.85)';
+  if(single){ctx.beginPath();ctx.arc(W/2+W*.36*Math.sin(t*.55),H/2+H*.3*Math.sin(t*.83),14*dpr,0,6.29);ctx.fill()}
+  else for(const p of pts){p.a+=(Math.random()-.5)*.12;p.x=(p.x+Math.cos(p.a)*sp*.002+1)%1;p.y=(p.y+Math.sin(p.a)*sp*.002+1)%1;ctx.beginPath();ctx.arc(p.x*W,p.y*H,5*dpr,0,6.29);ctx.fill()}
+  raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f);return()=>cancelAnimationFrame(raf)}
+
+/* 1 · respiración curiosa: 3·2·7·1 */
+$('rFig').innerHTML=fig('r');
+let rRun=null;
+function rStop(done){if(!rRun)return;cancelAnimationFrame(rRun.raf);const c=done?S.rN:rRun.cyc;rRun=null;zones('r',-1);$('rring').setAttribute('r',64);$('rGo').textContent='Empezar';$('rGo').className='btn bp';
+ $('rPhase').textContent=c?'Bien hecho. Te has acompañado '+c+(c===1?' ciclo.':' ciclos.'):'Cuando quieras, empieza.';$('rSec').textContent='13 s';if(c)add({ex:'resp',n:c})}
+function rStart(){const t0=performance.now();rRun={cyc:0,ph:-1};
+ const f=now=>{const el=(now-t0)/1000,cyc=Math.floor(el/13);if(cyc>=S.rN)return rStop(true);rRun.cyc=cyc;const w=el%13;let ph,p,left;
+  if(w<3){ph=0;p=w/3;left=3-w}else if(w<5){ph=1;p=1;left=5-w}else if(w<12){ph=2;p=(w-5)/7;left=12-w}else{ph=3;p=0;left=13-w}
+  const r=ph===0?64+30*p:ph===1?94:ph===2?94-30*p:64;$('rring').setAttribute('r',r.toFixed(1));
+  zones('r',ph===0?(p<1/3?0:p<2/3?1:2):ph===1?2:ph===2?(p<.4?2:p<.7?1:p<.9?0:-1):-1);
+  if(ph!==rRun.ph){rRun.ph=ph;$('rPhase').textContent=['Inhala · la atención baja hacia la barriga','Quédate · acompaña la barriga','Exhala lento · la atención sube y sale','Pausa'][ph];
+   if(ph===0)tone(196,262,3,.04);if(ph===2)tone(262,165,7,.04)}
+  $('rSec').textContent=Math.ceil(left)+' s';$('rCyc').textContent='Ciclo '+(cyc+1)+' de '+S.rN;rRun.raf=requestAnimationFrame(f)};
+ rRun.raf=requestAnimationFrame(f);$('rGo').textContent='Parar';$('rGo').className='btn bstop'}
+$('rGo').onclick=()=>{ac();rRun?rStop(false):rStart()};
+$('rN').onclick=e=>{const b=e.target.closest('[data-n]');if(!b||rRun)return;S.rN=+b.dataset.n;pressed('rN','n',S.rN);$('rCyc').textContent=S.rN+' ciclos · '+Math.round(S.rN*13/6)/10+' min'};
+
+/* 2 · dentro y fuera */
+$('dFig').innerHTML=fig('d');
+let dRun=null;const ROUNDS=4,SEG=12;
+function dShow(inside){$('dFig').hidden=!inside;$('dCv').hidden=inside;if(dRun){dRun.stopDots&&dRun.stopDots();dRun.stopDots=inside?null:dots($('dCv'),1,0,true)}}
+function dStop(){if(!dRun)return;clearInterval(dRun.iv);dRun.stopDots&&dRun.stopDots();const r=dRun.round;dRun=null;dShow(true);zones('d',-1);$('dGo').textContent='Empezar';$('dGo').className='btn bp';$('dSec').textContent=ROUNDS*SEG*2+' s';
+ if(r>0){S.dDone=r;$('dAsk').hidden=false;$('dPhase').textContent=r+(r===1?' vuelta hecha.':' vueltas hechas.')}else $('dPhase').textContent='Preparado para ir y volver.'}
+function dStart(){$('dAsk').hidden=true;const t0=performance.now();dRun={round:0,seg:-1};
+ dRun.iv=setInterval(()=>{const el=(performance.now()-t0)/1000,seg=Math.floor(el/SEG);if(seg>=ROUNDS*2){dRun.round=ROUNDS;bell();return dStop()}
+  const inside=seg%2===0;if(seg!==dRun.seg){dRun.seg=seg;dRun.round=Math.floor(seg/2);bell();dShow(inside);$('dPhase').textContent=inside?'Dentro · nota la barriga subir y bajar':'Fuera · sigue el punto y escucha';$('dRound').textContent='Vuelta '+(Math.floor(seg/2)+1)+' de '+ROUNDS;if(inside)zones('d',2)}
+  if(!inside&&Math.floor(el*10)%40===0)tone(660,660,.6,.03,'sine');
+  $('dSec').textContent=Math.ceil(ROUNDS*SEG*2-el)+' s'},100);
+ $('dGo').textContent='Parar';$('dGo').className='btn bstop'}
+$('dGo').onclick=()=>{ac();dRun?dStop():dStart()};
+$('dAsk').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;add({ex:'df',n:(S.dDone||1)*2,dif:b.dataset.d});$('dAsk').hidden=true;$('dPhase').textContent='Anotado. Ir y volver es la habilidad que entrenas.'};
+
+/* 3 · el latido */
+let L={step:0,e:null,r:null};
+function lCount(next,label){let s=25;$('lStep').innerHTML=`<div class="stage"><div><div class="phase">${label}</div><p class="sub">Cuenta en silencio hasta que suene la campana.</p></div><div class="big" id="lSec">25</div></div>`;
+ const iv=setInterval(()=>{s--;const el=$('lSec');if(el)el.textContent=s;if(s<=0){clearInterval(iv);bell();L.step=next;lRender()}},1000)}
+function lRender(){const st=$('lStep');
+ if(L.step===0)st.innerHTML='<div class="row" style="margin:16px 0"><button class="btn bp" id="l1">Escuchar sin tocarme · 25 s</button></div>';
+ if(L.step===1)st.innerHTML='<label class="f" for="lE">¿Cuántos latidos has notado?</label><div class="row"><input type="number" id="lE" min="0" max="80" inputmode="numeric"><button class="btn bp" id="l2">Ahora con los dedos · 25 s</button></div>';
+ if(L.step===2)st.innerHTML='<label class="f" for="lR">¿Cuántos has contado con los dedos?</label><div class="row"><input type="number" id="lR" min="1" max="80" inputmode="numeric"><button class="btn bpg" id="l3">Ver resultado</button></div>';
+ if(L.step===3){const a=L.acc,m=a>=.85?'Muy fina. Tu cuerpo y tú os estáis entendiendo.':a>=.6?'Vas notando bastante. Con práctica se afina.':'Es normal al principio. Lo importante es escuchar, no acertar.';
+  st.innerHTML=`<div class="result"><div class="sub">Lo que notaste: ${L.e} · lo que había: ${L.r}</div><div class="big">${Math.round(a*100)}%</div><p>${m}</p></div><div class="row" style="margin-top:14px"><button class="btn bs" id="l0">Otra vez</button></div>`}
+ const b1=$('l1'),b2=$('l2'),b3=$('l3'),b0=$('l0');
+ if(b1)b1.onclick=()=>{ac();lCount(1,'Escucha tu corazón por dentro, sin tocarte')};
+ if(b2)b2.onclick=()=>{const v=+$('lE').value;if($('lE').value===''){$('lE').focus();return}L.e=v;lCount(2,'Dedos en el cuello o la muñeca, cuenta')};
+ if(b3)b3.onclick=()=>{const v=+$('lR').value;if(!v){$('lR').focus();return}L.r=v;L.acc=Math.max(0,1-Math.abs(v-L.e)/v);L.step=3;add({ex:'lat',e:L.e,r:L.r,acc:L.acc});lRender()};
+ if(b0)b0.onclick=()=>{L={step:0};lRender()}}
+lRender();
+
+/* 4 · volumen de fuera */
+$('vFig').innerHTML=fig('v');
+let vRun=null;
+const bindOut=(i,o)=>{$(i).oninput=()=>$(o).textContent=$(i).value};
+bindOut('vNivel','vNivelO');bindOut('vAntes','vAntesO');bindOut('vDesp','vDespO');bindOut('cInt','cIntO');bindOut('cExt','cExtO');
+function vStop(){if(!vRun)return;clearInterval(vRun.iv);vRun.stop();const seg=Math.round((performance.now()-vRun.t0)/1000);S.vSeg=Math.min(60,seg);vRun=null;$('vStage').hidden=true;$('vGo').textContent='Empezar 1 minuto';$('vGo').className='btn bp';$('vAfter').hidden=false;$('vDesp').value=$('vAntes').value;$('vDespO').textContent=$('vAntes').value}
+function vStart(){const lv=+$('vNivel').value;$('vAfter').hidden=true;$('vMsg').innerHTML='';$('vStage').hidden=false;const vis=S.canal==='visual';$('vCv').hidden=!vis;$('vFig').hidden=vis;zones('v',2);
+ const stop=vis?dots($('vCv'),lv*10,1+lv*.5,false):(ac()?noise(lv):(toast('Activa el sonido para este estímulo'),()=>{}));
+ vRun={t0:performance.now(),stop,iv:setInterval(()=>{const left=60-Math.floor((performance.now()-vRun.t0)/1000);$('vSec').textContent=left+' s';if(left<=0){bell();vStop()}},250)};
+ $('vGo').textContent='Parar';$('vGo').className='btn bstop'}
+$('vGo').onclick=()=>vRun?vStop():vStart();
+$('vCanal').onclick=e=>{const b=e.target.closest('[data-c]');if(!b||vRun)return;S.canal=b.dataset.c;pressed('vCanal','c',S.canal)};
+$('vSave').onclick=()=>{const rec={ex:'vol',canal:S.canal,nivel:+$('vNivel').value,antes:+$('vAntes').value,despues:+$('vDesp').value,seg:S.vSeg||60};add(rec);$('vAfter').hidden=true;
+ const m=rec.despues<=3&&rec.seg>=55?'Buena señal. La próxima vez puedes probar el nivel '+Math.min(10,rec.nivel+1)+'.':rec.despues>=7?'Quédate en este nivel o baja uno. Acompañarte es más importante que subir.':'Repite este nivel unas cuantas veces antes de subir.';
+ $('vMsg').innerHTML='<div class="result"><p>De '+rec.antes+' a '+rec.despues+'. '+m+'</p></div>'};
+
+/* 5 · termómetro */
+$('cAct').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;S.act=+b.dataset.a;pressed('cAct','a',S.act)};
+$('cSave').onclick=()=>{if(!S.act){toast('Elige primero cómo está tu cuerpo');return}add({ex:'chk',act:S.act,int:+$('cInt').value,ext:+$('cExt').value});S.act=0;pressed('cAct','a',0)};
+
+/* progreso */
+function streak(){const days=new Set(R.map(r=>dayKey(r.t)));const d=new Date();if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);let n=0;while(days.has(dayKey(d))){n++;d.setDate(d.getDate()-1)}return n}
+const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+function renderProg(){const today=dayKey(Date.now()),hoy=R.filter(r=>dayKey(r.t)===today).length;
+ $('stHoy').textContent=hoy+' de 3';$('stRacha').textContent=streak();
+ const lat=R.filter(r=>r.ex==='lat');$('stLat').textContent=lat.length?Math.round(lat[lat.length-1].acc*100)+'%':'–';
+ const vol=R.filter(r=>r.ex==='vol');$('stVol').textContent=vol.length?fmt(avg(vol.map(v=>v.antes)))+' → '+fmt(avg(vol.map(v=>v.despues))):'–';
+ const cnt={};R.forEach(r=>{const k=dayKey(r.t);cnt[k]=(cnt[k]||0)+1});const L=['D','L','M','X','J','V','S'];let h='';
+ for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const c=cnt[dayKey(d)]||0;h+=`<div class="day ${c>=4?'l3':c>=2?'l2':c?'l1':''}" title="${dm(d)}: ${c}">${L[d.getDay()]}</div>`}
+ $('strip').innerHTML=h;
+ $('counts').innerHTML=Object.keys(NAMES).map(k=>`<span>${NAMES[k]}: <b>${R.filter(r=>r.ex===k).length}</b></span>`).join('');
+ Object.keys(NAMES).forEach(k=>{const n=R.filter(r=>r.ex===k).length;$('c-'+k).textContent=n===1?'1 vez':n+' veces'});
+ $('demoBar').hidden=!S.demo;drawChart()}
+function drawChart(){const box=$('chartBox'),svg=$('chart'),pts=R.filter(r=>r.ex==='chk').slice(-20);$('chartEmpty').hidden=pts.length>0;if(!pts.length){svg.innerHTML='';return}
+ const W=box.clientWidth,H=box.clientHeight,l=30,r=12,t=12,b=26,n=pts.length,X=i=>l+(n<2?(W-l-r)/2:i*(W-l-r)/(n-1)),Y=v=>t+(10-v)*(H-t-b)/10;
+ let s='';[0,5,10].forEach(v=>{s+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--gris)">${v}</text>`});
+ const line=(k,c)=>{const d=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p[k]).toFixed(1)).join('');return `<path d="${d}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`+pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p[k])}" r="${n>12?2.5:4}" fill="${c}"/>`).join('')};
+ s+=line('ext','var(--naranja)')+line('int','var(--verde)');
+ const step=W<520?Math.ceil(n/4):Math.ceil(n/8);pts.forEach((p,i)=>{if(i%step===0||i===n-1)s+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--gris)">${dm(p.t)}</text>`});
+ svg.innerHTML=s}
+const ro=new ResizeObserver(drawChart);ro.observe($('chartBox'));
+
+/* resumen */
+function summary(){const ini=$('sIni').value.trim(),com=$('sCom').value.trim();
+ if(!R.length)return 'Ancla interna · resumen para mi psicólogo/a\nTodavía no hay prácticas registradas.';
+ const days=new Set(R.map(r=>dayKey(r.t))),t0=R[0].t,t1=R[R.length-1].t,span=Math.round((new Date(dayKey(t1))-new Date(dayKey(t0)))/864e5)+1;
+ const by=k=>R.filter(r=>r.ex===k),out=['Ancla interna · resumen para mi psicólogo/a'];if(ini)out.push('Iniciales: '+ini.toUpperCase());
+ out.push('Periodo: '+dm(t0)+' a '+dm(t1)+' ('+days.size+(days.size===1?' día':' días')+' con práctica de '+span+')');
+ out.push('Prácticas: Respiración curiosa '+by('resp').length+' ('+by('resp').reduce((s,r)=>s+r.n,0)+' ciclos) · Dentro y fuera '+by('df').length+' · Latido '+by('lat').length+' · Volumen de fuera '+by('vol').length+' · Termómetro '+by('chk').length);
+ out.push('Días seguidos ahora: '+streak());
+ const lat=by('lat');if(lat.length)out.push('Escucha del latido: primera '+Math.round(lat[0].acc*100)+'%, última '+Math.round(lat[lat.length-1].acc*100)+'%');
+ const ch=by('chk');if(ch.length>1){const h=Math.floor(ch.length/2),a=ch.slice(0,h),b=ch.slice(h);out.push('Termómetro (primera mitad → segunda): claridad interna '+fmt(avg(a.map(x=>x.int)))+' → '+fmt(avg(b.map(x=>x.int)))+' · molestia de fuera '+fmt(avg(a.map(x=>x.ext)))+' → '+fmt(avg(b.map(x=>x.ext)))+' · activación '+fmt(avg(a.map(x=>x.act)))+' → '+fmt(avg(b.map(x=>x.act))))}
+ else if(ch.length)out.push('Termómetro: activación '+ch[0].act+', claridad interna '+ch[0].int+', molestia de fuera '+ch[0].ext);
+ const vol=by('vol');if(vol.length){const mx=c=>{const v=vol.filter(x=>x.canal===c&&x.despues<=3);return v.length?Math.max(...v.map(x=>x.nivel)):'–'};out.push('Volumen de fuera: molestia media antes '+fmt(avg(vol.map(v=>v.antes)))+', después '+fmt(avg(vol.map(v=>v.despues)))+' · nivel más alto con molestia final de 3 o menos: sonido '+mx('sonido')+', visual '+mx('visual'))}
+ const df=by('df');if(df.length){const c={};df.forEach(d=>c[d.dif]=(c[d.dif]||0)+1);out.push('Dentro y fuera, dónde cuesta más: '+Object.entries(c).map(([k,v])=>k+' ('+v+')').join(', '))}
+ if(com)out.push('Comentario: '+com);if(S.demo)out.push('(Datos de ejemplo)');return out.join('\n')}
+function renderMsg(){const txt=summary();$('msgBox').textContent=txt;$('waLink').href='https://wa.me/?text='+encodeURIComponent(txt)}
+$('sIni').oninput=renderMsg;$('sCom').oninput=renderMsg;
+$('copyBtn').onclick=()=>{const b=$('copyBtn'),txt=$('msgBox').textContent,ok=()=>{b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar texto',2200)};
+ try{navigator.clipboard.writeText(txt).then(ok,()=>{selBox();b.textContent='Texto seleccionado'})}catch(e){selBox();b.textContent='Texto seleccionado'}};
+function selBox(){const r=document.createRange();r.selectNodeContents($('msgBox'));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+
+/* datos */
+$('saveChk').onchange=e=>{S.save=e.target.checked;try{if(S.save)localStorage.removeItem(KEY+'-off');else{localStorage.setItem(KEY+'-off','1');localStorage.removeItem(KEY)}}catch(x){}if(S.save)persist();toast(S.save?'Tu progreso se guardará en este dispositivo':'Ya no se guarda nada')};
+$('delBtn').onclick=()=>{const b=$('delBtn');if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Pulsa otra vez para borrar';setTimeout(()=>{delete b.dataset.arm;b.textContent='Borrar todo'},3000);return}
+ delete b.dataset.arm;b.textContent='Borrar todo';R=[];S.demo=false;try{localStorage.removeItem(KEY)}catch(e){}renderAll();toast('Todo borrado')};
+function demo(){let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;R=[];const now=Date.now();
+ for(let i=13;i>=0;i--){if(i===9||i===4)continue;const base=now-i*864e5,k=(13-i)/13;const at=h=>{const d=new Date(base);d.setHours(h,Math.floor(rnd()*50),0,0);return +d};
+  R.push({ex:'resp',n:5,t:at(9)});R.push({ex:'chk',act:Math.max(1,Math.min(5,Math.round(4-2*k+rnd()))),int:Math.round(3+4*k+rnd()*1.5),ext:Math.round(7.5-3.5*k+rnd()*1.5),t:at(10)});
+  if(i%2===0)R.push({ex:'vol',canal:i%4?'visual':'sonido',nivel:2+Math.floor(k*4),antes:Math.round(6-k*2+rnd()),despues:Math.round(4.5-k*2.5+rnd()),seg:60,t:at(18)});
+  if(i%3===0){const r=22+Math.floor(rnd()*6);R.push({ex:'lat',e:Math.round(r*(.5+.35*k)),r,acc:.5+.35*k,t:at(19)})}
+  if(i%3===1)R.push({ex:'df',n:8,dif:k<.5?'Dentro':'Fuera',t:at(17)});
+  if(rnd()>.4)R.push({ex:'chk',act:Math.max(1,Math.round(3.5-2*k+rnd())),int:Math.round(3+4*k+rnd()),ext:Math.round(7-3*k+rnd()),t:at(21)})}
+ R.forEach(r=>{if(r.ex==='lat')r.acc=Math.max(0,1-Math.abs(r.r-r.e)/r.r)});R.sort((a,b)=>a.t-b.t);S.demo=true;renderAll()}
+$('demoOn').onclick=demo;$('demoOff').onclick=()=>{R=[];S.demo=false;renderAll()};
+
+/* cuento de Nil */
+const CUENTO=[
+ ['1. Un mono que lo oía todo',['En lo alto de la selva, entre ramas y lianas, vivía una manada de monos. Jugaban, se buscaban los piojos al sol y dormían todos juntos, pegados unos a otros, porque así se sentían seguros.','En esa manada vivía Nil. Nil era un mono como los demás: tenía hambre, tenía sueño, le gustaban los mangos maduros y quería tener amigos. Pero Nil tenía algo especial. Lo oía todo.','Oía las hojas que caían tres árboles más allá. Olía la fruta pasada antes que nadie. La luz del mediodía le pinchaba los ojos, y cuando la manada gritaba toda a la vez, a Nil le parecía que la selva entera se le metía dentro de la cabeza.'],1,0],
+ ['2. Lo de dentro no se oía',['Lo curioso es que Nil, que lo oía todo fuera, oía muy poco dentro. A veces no sabía si tenía frío o calor hasta que temblaba. No notaba el hambre hasta que se enfadaba. Y casi nunca sentía su barriga, ese lugar blandito del centro del cuerpo donde los monos guardan lo que sienten.','Y cuando un mono no se siente por dentro, le pasa una cosa muy rara: aunque esté rodeado de su manada, su cuerpo se siente solo. Y un cuerpo que se siente solo hace lo que haría cualquier mono solo en la selva. Vigilar.','Así que el cuerpo de Nil vigilaba todo el rato. Cada ruido podía ser un tigre. Cada olor podía ser peligro. Cada cambio, aunque fuera pequeño, era una alarma.'],1,0],
+ ['3. Las gafas de alerta',['Era como si Nil llevara puestas unas gafas de alerta. Con esas gafas lo veía todo, absolutamente todo, pero todo lo veía de un solo color: el color de la amenaza.','Si un mono se le acercaba corriendo para jugar, las gafas decían: «¡Cuidado!». Si cambiaban el lugar donde dormían, las gafas decían: «¡Peligro!». Si la manada hacía una fiesta con muchos gritos, las gafas decían: «¡Huye!».','Por eso Nil a veces se iba solo a una rama lejana. Por eso quería que todo fuera siempre igual: el mismo árbol, el mismo camino, el mismo mango a la misma hora. Cuando todo era igual, las gafas descansaban un poco.','Los otros monos no lo entendían. «Nil es raro», decían. «Nil no quiere jugar con nadie.» Pero no era verdad. Nil quería jugar. Lo que pasaba es que su cuerpo estaba demasiado ocupado vigilando.'],1,0],
+ ['4. La vieja Ona',['Un día, Nil estaba escondido en su rama, con las manos en las orejas, después de una tormenta de gritos. Allí lo encontró la vieja Ona, la mona más mayor de la manada.','Ona no le dijo que dejara de ser raro. No le dijo que tenía que ser como los demás. Se sentó a su lado, en silencio, y le preguntó: «¿Dónde está tu barriga, Nil?».','Nil no supo qué contestar. Ona le cogió la mano y se la puso encima, en el centro del cuerpo. «Respira despacio», le dijo, «y quédate aquí con tu mano. No para que el ruido se vaya. Para que tu barriga sepa que no está sola.»','Nil respiró. Notó cómo la barriga subía y bajaba bajo su mano. Era la primera vez que la sentía así, tan cerca. El ruido de la selva seguía allí, pero ya no le tapaba todo.','«Tu cuerpo es como un monito pequeño», le explicó Ona. «Cuando se siente acompañado, vigila menos. Y la mejor compañía que puede tener eres tú.»'],.6,.8],
+ ['5. Quitarse un poco las gafas',['A partir de ese día, Ona le enseñó a Nil algunas cosas.','Le enseñó a respirar con curiosidad: el aire baja desde la garganta al pecho y luego a la barriga, se queda allí un momento, y después sale despacito.','Le enseñó a ir fuera y volver dentro: mirar una mariposa, escuchar un pájaro, y luego volver a la barriga. Fuera y dentro, como un columpio.','Le enseñó su termómetro: parar varias veces al día y preguntarse «¿cómo está mi cuerpo ahora?». Así Nil empezó a darse cuenta antes de que la tormenta llegara.','Y poco a poco, cuando Nil se acompañaba, las gafas se aclaraban. Un mono que corría hacia él podía ser un amigo. Un sitio nuevo podía ser interesante. Un ruido podía ser solo un ruido.'],.4,.9],
+ ['6. El rincón de recargar',['«Nil», le dijo Ona, «tú no vas a convertirte en otro mono. Siempre vas a oír más que los demás. Eso no es un fallo, es tu manera de estar en la selva. Lo que puedes aprender es a cuidarte.»','Juntos buscaron un hueco en el tronco de un árbol viejo, oscuro y silencioso. Su rincón de recargar.','«Cuando notes que tu termómetro sube, no esperes a explotar. Ven aquí un rato, pon la mano en la barriga y recárgate. Después, si quieres, vuelves con la manada.»','Nil aprendió que irse un rato no era huir de los demás. Era cuidar su energía para poder volver.'],.2,.9],
+ ['7. La fiesta de la luna',['Llegó la fiesta de la luna, la noche en que toda la manada canta y salta entre las ramas. Antes, Nil la odiaba. Esta vez fue.','Cuando el ruido subía, ponía la mano en la barriga y respiraba. Cuando su termómetro marcó «muy activado», se fue un rato a su rincón. Y cuando se sintió recargado, volvió.','Un mono joven se sentó a su lado y le preguntó por qué a veces se iba. Nil le explicó que él lo oía todo y que necesitaba recargarse. El mono joven le dijo: «Entonces, cuando te vayas, te espero aquí».','Nil sonrió. No se había convertido en otro mono. Seguía siendo Nil, el mono que lo oía todo. Pero ahora sabía acompañarse. Y por primera vez, en medio de la manada, su cuerpo no se sintió solo.'],.2,1],
+ ['Para conversar',['Después de leer, podéis hablar de esto. No hay respuestas correctas.'],.2,1,['¿Qué cosas de fuera te molestan más: ruidos, luces, olores, gente, cambios?','¿Hay momentos en que no sabes si tienes frío, calor o hambre hasta que ya es mucho?','¿Cuándo crees que te pones las gafas de alerta?','Pon la mano en la barriga como Nil. ¿Qué notas?','¿Dónde podría estar tu rincón de recargar en casa o en el colegio?','¿A quién te gustaría explicarle que a veces necesitas irte un rato?']]
+];
+let kI=0;
+function renderCuento(){const c=CUENTO[kI];$('kTit').textContent=c[0];$('kTxt').innerHTML=c[1].map(p=>'<p>'+p+'</p>').join('')+(c[4]?'<ol>'+c[4].map(q=>'<li>'+q+'</li>').join('')+'</ol>':'');
+ $('kWaves').style.opacity=c[2];$('kBelly').style.opacity=c[3]||.25;$('kPag').textContent=(kI+1)+' de '+CUENTO.length;
+ $('kDots').innerHTML=CUENTO.map((_,i)=>'<i class="'+(i===kI?'on':'')+'"></i>').join('');$('kPrev').disabled=kI===0;$('kPrev').style.visibility=kI?'visible':'hidden';$('kNext').textContent=kI===CUENTO.length-1?'Volver al inicio':'Siguiente'}
+$('kPrev').onclick=()=>{if(kI>0){kI--;renderCuento()}};
+$('kNext').onclick=()=>{kI=kI===CUENTO.length-1?0:kI+1;renderCuento();$('ex-cuento').scrollIntoView({block:'start',behavior:'smooth'})};
+renderCuento();
+
+/* navegación y textos */
+function pressed(cont,attr,val){document.querySelectorAll('#'+cont+' [data-'+attr+']').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[attr]==String(val))))}
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;S.tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('.ex').forEach(x=>x.hidden=x.id!=='ex-'+S.tab)};
+$('sndBtn').onclick=()=>{S.snd=!S.snd;$('sndBtn').setAttribute('aria-pressed',String(S.snd));$('sndBtn').textContent='Sonido: '+(S.snd?'sí':'no')};
+document.querySelector('.aud').onclick=e=>{const b=e.target.closest('[data-aud]');if(!b)return;S.aud=b.dataset.aud;renderTx();persist()};
+function renderTx(){$('heroTxt').textContent=TX[S.aud].hero;$('manadaTxt').textContent=TX[S.aud].man;document.querySelectorAll('[data-aud]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.aud===S.aud)))}
+function renderAll(){renderProg();renderMsg()}
+
+try{if(localStorage.getItem(KEY+'-off')==='1')S.save=false;const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.R)){R=d.R;S.aud=d.aud||'adol'}}catch(e){}
+$('saveChk').checked=S.save;
+pressed('rN','n',S.rN);pressed('vCanal','c',S.canal);document.querySelector('[data-tab="resp"]').setAttribute('aria-pressed','true');
+renderTx();renderAll();
+}
+</script>
+</body>
+</html>
