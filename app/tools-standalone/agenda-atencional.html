@@ -281,13 +281,13 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-
       <div class="ctit">Qué voy a hacer</div>
       <div class="chipsel" role="group" aria-label="Momento del día" id="diaFr"></div>
       <label class="minilbl" for="diaTxt" style="display:block;margin-top:12px;">Escríbelo o díctalo, todo seguido si quieres</label>
-      <textarea id="diaTxt" maxlength="600" rows="2" enterkeyhint="done" placeholder="Ej.: por la mañana me ducho con calma, luego llamo a mi madre y por la tarde salgo a caminar"></textarea>
+      <textarea id="diaTxt" maxlength="600" rows="3" enterkeyhint="enter" placeholder="Ej.: por la mañana me ducho con calma, luego llamo a mi madre y por la tarde salgo a caminar"></textarea>
       <div class="dia-add" style="margin-top:8px;">
         <button type="button" class="btn bs mic" id="diaMic" aria-pressed="false" onclick="dictarDia()"><span aria-hidden="true">🎤</span> Dictar</button>
         <button type="button" class="btn bp" onclick="addLinea()">Añadir</button>
       </div>
       <p id="micAviso" style="display:none;font-size:12px;color:var(--gris);line-height:1.5;margin-top:8px;"></p>
-      <p style="font-size:11.5px;color:var(--gris);line-height:1.5;margin-top:8px;">Si lo dices todo seguido, lo separo en líneas y te propongo el momento del día y la parte de tu vida de cada una. Lo revisas y lo añades.</p>
+      <p style="font-size:11.5px;color:var(--gris);line-height:1.5;margin-top:8px;">Para pasar a otra línea, pulsa Intro, haz una pausa al dictar o di «nueva línea». También puedes decirlo todo seguido: lo separo en líneas y te propongo el momento del día y la parte de tu vida de cada una. Cuando acabes, pulsa «Añadir» y lo revisas.</p>
       <div id="diaProp"></div>
       <div id="diaHabit"></div>
     </div>
@@ -873,7 +873,7 @@ function intuirFr(t){
   FRANJAS.forEach(function(f){ if(!out && FR_KW[f.id].some(function(k){ return n.indexOf(k)>=0; })) out=f.id; });
   return out;
 }
-var RE_CORTE=/[.;!?\n]+|,\s*|\s+(?:y\s+)?(?:luego|despu[eé]s|m[aá]s tarde|entonces|a continuaci[oó]n)\s+|\s+(?=(?:y\s+)?(?:por la (?:ma[ñn]ana|tarde|noche)|al mediod[ií]a|a mediod[ií]a)\b)/i;
+var RE_CORTE=/[.;!?\n]+|\s*\b(?:punto y aparte|nueva l[ií]nea|otra l[ií]nea|siguiente l[ií]nea)\b\s*|,\s*|\s+(?:y\s+)?(?:luego|despu[eé]s|m[aá]s tarde|entonces|a continuaci[oó]n)\s+|\s+(?=(?:y\s+)?(?:por la (?:ma[ñn]ana|tarde|noche)|al mediod[ií]a|a mediod[ií]a)\b)/i;
 /* «y» solo separa si lo que sigue parece una acción; si el trozo queda de una sola palabra
    («café y bollo», «Juan y Pedro») se vuelve a unir. */
 var RE_Y=/\s+y\s+(?=(?:me|te|nos|voy|tengo|quiero|ir[eé]|har[eé]|[a-záéíóúñ]{2,}(?:ar|er|ir|ar[eé]|er[eé]|ir[eé]|o))(?:\s|$))/i;
@@ -1576,7 +1576,7 @@ function importJSON(inp){
 /* init */
 renderDia();
 document.addEventListener('visibilitychange',function(){ if(!document.hidden && curView==='dia' && diaFecha!==todayStr()) renderDia(); });
-document.getElementById('diaTxt').addEventListener('keydown',function(e){ if(e.key==='Enter' && !e.shiftKey && !e.isComposing && e.keyCode!==229){ e.preventDefault(); addLinea(); } });
+/* Intro en el cuadro = salto de línea (cada línea será una actividad). Se añade con el botón «Añadir». */
 var _pb=document.getElementById('planBody');
 if(_pb) _pb.addEventListener('pointerdown', planPointerDown);
 </script>
