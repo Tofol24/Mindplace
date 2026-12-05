@@ -479,7 +479,31 @@
     return `<a class="rec-hero" href="#/tool/recorrido_tec" style="--rh:${col}">
       <span class="rh-ic">🧭</span><span class="rh-b">${cuerpo}<span class="rh-m">${marcas}</span></span>
       <span class="rh-go">${st ? "Seguir" : "Empezar"} →</span></a>
-      <div class="rh-note">Justo debajo tienes tus <b>cuatro herramientas básicas</b>, para tenerlas a mano cada día. El resto es tu <b>caja de apoyo</b>: el recorrido te irá llevando a cada una en su momento.</div>`;
+      <div class="rh-note">Justo debajo tienes tu <b>agenda atencional</b>, para estructurar tu día y tu semana, y tus <b>cuatro herramientas básicas</b>, para tenerlas a mano cada día. El resto es tu <b>caja de apoyo</b>: el recorrido te irá llevando a cada una en su momento.</div>`;
+  }
+
+  // «Estructura tu semana»: la agenda atencional, entre el recorrido y las cuatro
+  // herramientas básicas. Muestra lo de hoy del modo «Mi día» si ya hay algo apuntado.
+  function agendaHTML(){
+    let hoyTxt = "";
+    try{
+      const db = JSON.parse(localStorage.getItem("aprens_agenda_atencional_db")||"null");
+      const d = new Date(), k = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+      const L = db && db.dia && db.dia[k] && Array.isArray(db.dia[k].lineas) ? db.dia[k].lineas : [];
+      if(L.length){ const h = L.filter(l=>l && l.hecha).length; hoyTxt = `Hoy: ${h} de ${L.length} hecho`; }
+    }catch(e){ hoyTxt = ""; }
+    return `<section class="agenda-sec" aria-labelledby="agTit">
+      <div class="hub-sec"><span class="hub-sec-e">🗓️</span><span class="hub-sec-t" id="agTit">Estructura tu semana</span></div>
+      <div class="hub-sec-d">Y estructurarás tu atención desde la plenitud y el sentido.</div>
+      <a class="ag-card" href="#/tool/agenda_atencional">
+        <span class="ag-b">
+          <span class="ag-t">Agenda atencional</span>
+          <span class="ag-d">Apunta lo que vas a hacer hoy, línea a línea, escrito o dictado. Cada cosa conecta con una parte de tu vida y con un para qué, y así se puede hacer con intención, sintiéndote y acompañándote, aunque no apetezca.</span>
+          ${hoyTxt ? `<span class="ag-hoy">${esc(hoyTxt)}</span>` : ""}
+        </span>
+        <span class="ag-go">${hoyTxt ? "Seguir con mi día" : "Empezar mi día"} →</span>
+      </a>
+    </section>`;
   }
 
   // «Tus cuatro herramientas básicas»: las líneas básicas del AIS, a mano justo
@@ -641,7 +665,7 @@
   }
   function montarIndice(){
     // Las cuatro herramientas básicas ya están justo encima del índice: no llevan botón.
-    const secs = Array.from(screen.querySelectorAll(".hub-sec")).filter(s=>!s.closest(".basicas"));
+    const secs = Array.from(screen.querySelectorAll(".hub-sec")).filter(s=>!s.closest(".basicas") && !s.closest(".agenda-sec"));
     if(secs.length < 2) return;
     const nav = document.createElement("nav");
     nav.className = "hub-idx";
@@ -788,6 +812,7 @@
       ${navEdades}
       <h2 class="hub-edad" id="edad-todos">🤲 Para todos <span class="hub-edad-b">siempre abierto</span></h2>
       ${recorridoHoyHTML()}
+      ${agendaHTML()}
       ${basicasHTML()}
       ${porqueHTML()}
       ${aisNucleoHTML()}

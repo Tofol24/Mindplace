@@ -324,6 +324,13 @@ table.t td.r{text-align:center;font-weight:700}
 .bas-go a:first-child{background:var(--bc,var(--verde));border-color:var(--bc,var(--verde));color:#fff}
 .bas-ficha{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 4px 0;font-size:13.5px;color:var(--gris,#555)}
 .bas-ficha a{display:inline-flex;align-items:center;min-height:36px;text-decoration:none;font-size:13px;font-weight:700;color:var(--azul);background:#fff;border:1px solid var(--linea);border-radius:18px;padding:6px 12px}
+.agenda-sec{margin:0 0 20px}
+.ag-card{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;text-decoration:none;color:var(--tinta);background:#fff;border:1px solid var(--linea);border-top:4px solid #446587;border-radius:16px;padding:14px 15px;box-shadow:0 4px 18px rgba(43,38,32,.06)}
+.ag-b{flex:1 1 220px;min-width:0;display:block}
+.ag-t{display:block;font-family:var(--serif);font-size:20px;line-height:1.2;color:#446587;margin-bottom:5px}
+.ag-d{display:block;font-size:13.5px;line-height:1.5;color:#4a443c}
+.ag-hoy{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;color:#2d795b;background:#e6efe2;border-radius:12px;padding:3px 10px}
+.ag-go{flex:1 1 100%;text-align:center;background:#446587;color:#fff;font-weight:700;font-size:14.5px;padding:10px 16px;border-radius:22px}
 .bas-reg{display:inline-block;margin:10px 4px 0;font-size:13px;font-weight:600;color:var(--azul);text-decoration:none}
 
 /* Aviso de privacidad · botón del contador anónimo de uso */
