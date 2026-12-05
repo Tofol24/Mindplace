@@ -2,7 +2,7 @@
    Precache del app-shell → funciona 100% offline tras la primera visita.
    Estrategia: cache-first para el shell; para el resto, red con fallback a caché.
    Sube CACHE al cambiar archivos para forzar actualización. */
-const CACHE = "aprens-v296";
+const CACHE = "aprens-v297";
 // Caché aparte y versionada para las ilustraciones de los cuentos:
 // se llenan bajo demanda al abrir los cuentos y NO se reinstalan con cada
 // actualización global de la app (no entran en SHELL).
@@ -63,11 +63,13 @@ const SHELL = [
   "./tools-standalone/assets/editorial/screening-tec.webp",
   "./tools-standalone/mapa-interno.html",
   "./tools-standalone/assets/editorial/mapa-interno.webp",
+  "./tools-standalone/ancla-interna.html",
   "./tools-standalone/ais-muscular.html",
   "./tools-standalone/assets/editorial/ais-muscular.webp",
   "./tools-standalone/assets/editorial/ais-muscular-posturas.webp",
   "./tools-standalone/herramienta-diaria.html",
   "./tools-standalone/assets/editorial/herramienta-diaria.webp",
+  "./tools-standalone/assets/editorial/divergentes.svg",
   "./tools-standalone/pedalea_desde_dentro_aprens.html",
   "./tools-standalone/entre_punto_y_punto_aprens.html",
   "./tools-standalone/me_activo_yo_aprens.html",
@@ -138,6 +140,7 @@ const SHELL = [
   "./tools-standalone/assets/audio/alerta-guia/07.m4a",
   "./tools-standalone/historia-manada.html",
   "./tools-standalone/historia-control.html",
+  "./tools-standalone/historia-nil.html",
   "./tools-standalone/assets/audio/mono/01.m4a",
   "./tools-standalone/assets/audio/mono/02.m4a",
   "./tools-standalone/assets/audio/mono/03.m4a",

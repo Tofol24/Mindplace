@@ -82,6 +82,10 @@ window.APRENS_TOOLS = [
     desc:"El cuerpo como mapa: cuello, pecho y barriga (interocepción AIS).",
     migrada:true, iframe:"tools-standalone/mapa-interno.html" },
 
+  { id:"ancla_interna", emoji:"⚓", nombre:"Ancla interna",
+    desc:"Notar el cuerpo por dentro para que lo de fuera pese menos: respiración curiosa, dentro y fuera, el latido, volumen de fuera, termómetro y el cuento de Nil (neurodivergencia e hipersensibilidad).",
+    migrada:true, iframe:"tools-standalone/ancla-interna.html" },
+
   { id:"honestidad_emocional", emoji:"🤍", nombre:"Honestidad emocional",
     desc:"Acompañar lo que sientes antes de explicarlo: sentir, describir, suspender el porqué, compartir y elegir (AIS).",
     migrada:true, iframe:"honestidad/index.html" },
@@ -189,6 +193,9 @@ window.APRENS_TOOLS = [
   { id:"historia_control", emoji:"🎬", nombre:"El control y la presencia · animada",
     desc:"El mapa del malestar en versión animada y narrada (voz del dispositivo): buscar el control (sobrepensar) frente a parar y volver al cuerpo.",
     migrada:true, iframe:"tools-standalone/historia-control.html" },
+  { id:"historia_nil", emoji:"🎬", nombre:"Nil, el mono que lo oía todo · animada",
+    desc:"Neurotípicos y divergentes (TEA), en versión animada y narrada (voz del dispositivo): un cuerpo que no se nota por dentro vigila lo de fuera; no es falta de ganas de estar con los demás.",
+    migrada:true, iframe:"tools-standalone/historia-nil.html" },
 
   { id:"llave_de_paso", emoji:"🔧", nombre:"La llave de paso",
     desc:"Para oficios autónomos que trabajan a domicilio (fontanería, instalaciones, reparaciones): entrenar el AIS en los momentos reales de la jornada, antes de bajar de la furgoneta y al volver a subir. Respiración curiosa con anclaje en la barriga, parada de pensamiento, el segundo de antes de contestar al cliente (límites), bandeja para la carga administrativa, y cierre del día antes de entrar en casa con honestidad emocional de tono sereno y abrazo sentido. Informe diario para el psicólogo por WhatsApp.",
