@@ -74,12 +74,14 @@ textarea{min-height:80px;resize:vertical}
 /* temporizador */
 .timer{text-align:center}
 .fase{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--gris)}
-.ring{position:relative;width:230px;height:230px;margin:10px auto}
+.ring{position:relative;width:160px;height:160px;margin:6px 0;flex:none}
+.ring svg{width:100%;height:100%}
+.tvis{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
 .ring svg{transform:rotate(-90deg)}
 .ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.ring .num b{font-size:64px;font-variant-numeric:tabular-nums;color:var(--azul);line-height:1}
+.ring .num b{font-size:48px;font-variant-numeric:tabular-nums;color:var(--azul);line-height:1}
 .ring .num span{font-size:13px;color:var(--gris);margin-top:4px}
-.tnom{font-family:var(--serif);font-size:24px;color:var(--azul);margin:4px 0}
+.tnom{font-family:var(--serif);font-size:22px;color:var(--azul);margin:4px 0}
 .tvar{font-size:15px;margin:0 0 6px}
 .tcue{font-size:14px;color:var(--gris);line-height:1.5;margin:0 0 10px}
 .tnext{font-size:14px;background:var(--fondo);border-radius:12px;padding:10px;margin:10px 0}
@@ -95,6 +97,15 @@ textarea{min-height:80px;resize:vertical}
 .ley{font-size:12px;color:var(--gris);margin-top:10px;line-height:1.6}
 pre.msg{white-space:pre-wrap;font-family:var(--sans);font-size:14px;line-height:1.5;background:var(--fondo);border-radius:12px;padding:14px;margin:0 0 12px}
 .ok-msg{color:var(--verde);font-weight:600;font-size:14px;min-height:20px;margin-top:8px}
+.fig{display:block;margin:0 auto;color:var(--azul)}
+.tfig{width:120px;min-height:120px}
+.foco{background:var(--naranjaLt);border-left:4px solid var(--naranja);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.5;text-align:left;margin:8px 0}
+.adap{font-size:13px;color:#9A4A12;font-weight:600;margin:2px 0}
+.ej .fig{float:right;margin:0 0 6px 10px}
+.ej::after{content:"";display:block;clear:both}
+.hist{list-style:none;padding:0;margin:0}
+.hist li{padding:9px 0;border-bottom:1px solid #EEF1F5;font-size:14px;line-height:1.45}
+.hist li:last-child{border-bottom:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -127,44 +138,121 @@ var NIVELES={
 var PAUSA_RONDA=60;
 
 var CALENT=[
-  {n:'Marcha en el sitio',d:60,c:'Sube las rodillas a tu ritmo y mueve los brazos. Que el cuerpo se vaya despertando.'},
-  {n:'Círculos de brazos',d:30,c:'Hacia delante y luego hacia atrás, amplios y lentos.'},
-  {n:'Círculos de cadera',d:30,c:'Manos en la cintura, dibuja círculos grandes hacia un lado y hacia el otro.'},
-  {n:'Sentadilla suave',d:30,c:'Bajas solo un poco y subes, sin prisa, para ir preparando las piernas.'},
-  {n:'Respira y nota el cuerpo',d:30,c:'Inspira por la nariz y nota cómo se mueve la barriga. ¿Qué notas ahora en las piernas y en los brazos?'}
+  {n:'Marcha en el sitio',f:'marcha',d:60,c:'Sube las rodillas a tu ritmo y mueve los brazos. Que el cuerpo se vaya despertando.'},
+  {n:'Círculos de brazos',f:'brazos',d:30,c:'Hacia delante y luego hacia atrás, amplios y lentos.'},
+  {n:'Círculos de cadera',f:'cadera',d:30,c:'Manos en la cintura, dibuja círculos grandes hacia un lado y hacia el otro.'},
+  {n:'Sentadilla suave',f:'sent',d:30,c:'Bajas solo un poco y subes, sin prisa, para ir preparando las piernas.'},
+  {n:'Respira y nota el cuerpo',f:'respira',d:30,c:'Inspira por la nariz y nota cómo se mueve la barriga. ¿Qué notas ahora en las piernas y en los brazos?'}
 ];
 var VUELTA=[
-  {n:'Estira la parte delantera del muslo',d:30,c:'De pie, cerca de una pared para apoyarte, lleva el talón hacia el glúteo. 15 s cada pierna.'},
-  {n:'Estira el pecho en el marco de una puerta',d:30,c:'Antebrazo apoyado en el marco y gira suave el cuerpo hacia el otro lado. 15 s cada lado.'},
-  {n:'Postura de descanso',d:30,c:'De rodillas, siéntate sobre los talones y lleva los brazos estirados hacia delante, con la frente hacia el suelo.'},
-  {n:'Respiración curiosa',d:30,c:'Quédate quieta un momento. Nota la respiración en la barriga, el calor del cuerpo, el corazón. Solo observa, sin cambiar nada.'}
+  {n:'Estira la parte delantera del muslo',f:'cuadri',d:30,c:'De pie, cerca de una pared para apoyarte, lleva el talón hacia el glúteo. 15 s cada pierna.'},
+  {n:'Estira el pecho en el marco de una puerta',f:'pecho',d:30,c:'Antebrazo apoyado en el marco y gira suave el cuerpo hacia el otro lado. 15 s cada lado.'},
+  {n:'Postura de descanso',f:'nino',d:30,c:'De rodillas, siéntate sobre los talones y lleva los brazos estirados hacia delante, con la frente hacia el suelo.'},
+  {n:'Respiración curiosa',f:'respira',d:30,c:'Quédate quieta un momento. Nota la respiración en la barriga, el calor del cuerpo, el corazón. Solo observa, sin cambiar nada.'}
 ];
 var EJ=[
   {id:'sent',n:'Sentadilla',ic:'🪑',musc:'Piernas y glúteos',
    v:{suave:'Sentarte y levantarte de una silla sin ayudarte con las manos.',medio:'Sentadilla libre, bajando como si fueras a sentarte.',mas:'Sentadilla con pausa de 2 segundos abajo.'},
    c:['Pies a la anchura de las caderas.','Lleva la cadera hacia atrás, como para sentarte.','Las rodillas siguen la dirección de los pies.','Sube empujando el suelo con todo el pie.'],
+   foco:'Lleva la atención a los muslos y a los glúteos: nota cómo trabajan cuando subes.',z:'rodilla',
    q:'sentadilla tecnica principiantes en casa'},
   {id:'flex',n:'Flexiones',ic:'💪',musc:'Pecho, hombros y brazos',
    v:{suave:'Flexiones contra la pared.',medio:'Flexiones con las manos en una mesa firme o en la encimera.',mas:'Flexiones en el suelo con las rodillas apoyadas.'},
    c:['Manos un poco más abiertas que los hombros.','El cuerpo en línea, como una tabla.','Baja despacio y empuja para volver.'],
+   foco:'Atención en el pecho y en los brazos: nota el empuje cuando te alejas de la pared o del suelo.',z:'muneca',
    q:'flexiones en pared inclinadas principiantes'},
   {id:'puente',n:'Puente de glúteo',ic:'🌉',musc:'Glúteos y parte de atrás de las piernas',
    v:{suave:'Puente con los dos pies apoyados.',medio:'Puente con pausa de 2 segundos arriba.',mas:'Puente alternando: un pie apoyado y la otra pierna estirada.'},
    c:['Boca arriba, rodillas dobladas y pies en el suelo.','Sube la cadera apretando los glúteos.','Baja despacio, vértebra a vértebra.'],
+   foco:'Atención en los glúteos: nota cómo se aprietan arriba y cómo se sueltan al bajar.',z:'espalda',
    q:'puente de gluteo ejercicio tecnica'},
   {id:'zanc',n:'Zancada hacia atrás',ic:'🚶',musc:'Piernas y equilibrio',
    v:{suave:'Zancada corta agarrada al respaldo de una silla.',medio:'Zancada hacia atrás sin apoyo, alternando piernas.',mas:'Zancada alternando y bajando en 3 segundos.'},
    c:['Da un paso largo hacia atrás.','Baja la rodilla de atrás hacia el suelo, sin llegar a tocarlo.','Vuelve empujando con la pierna de delante.'],
+   foco:'Atención en la pierna de delante y en el equilibrio: nota el pie bien apoyado en el suelo.',z:'rodilla',
    q:'zancada hacia atras principiantes tecnica'},
   {id:'nad',n:'Nadador boca abajo',ic:'🏊',musc:'Espalda y postura',
    v:{suave:'Boca abajo, levanta un brazo y la pierna contraria, y alterna.',medio:'Levanta los dos brazos y las dos piernas a la vez, 2 segundos arriba.',mas:'Brazos y piernas arriba y haz pequeños movimientos de nadar.'},
    c:['La mirada hacia el suelo, el cuello largo.','Sube poco: lo importante es el control, no la altura.','Respira durante todo el movimiento.'],
+   foco:'Atención en la espalda: nota cómo se activa a lo largo de la columna, sin forzar el cuello.',z:'espalda',
    q:'ejercicio superman espalda principiantes'},
   {id:'plan',n:'Plancha',ic:'🧱',musc:'Abdomen y zona media',
    v:{suave:'Plancha de pie con las manos en la pared.',medio:'Plancha con antebrazos y rodillas en el suelo.',mas:'Plancha completa con antebrazos y puntas de los pies.'},
    c:['Codos debajo de los hombros.','Abdomen firme, como si fueras a toser.','Si te cuesta, para unos segundos y vuelve a empezar.'],
+   foco:'Atención en la barriga: nota el abdomen firme y la respiración que sigue entrando y saliendo.',z:'muneca espalda',
    q:'plancha abdominal principiantes rodillas'}
 ];
+EJ.forEach(function(e){e.f=e.id;});
+
+/* Molestias: qué cambia en cada ejercicio si algo molesta hoy */
+var MOLESTIAS={rodilla:'Rodilla',muneca:'Muñeca u hombro',espalda:'Espalda'};
+var ADAPT={
+  sent:{rodilla:{v:'Sentarte y levantarte de una silla, bajando solo hasta donde no moleste.'}},
+  zanc:{rodilla:{n:'Elevación de talones',f:'talones',v:'De pie, agarrada al respaldo de una silla, sube de puntillas y baja despacio.',
+    c:'Sube en dos segundos y baja en tres. El peso repartido en los dos pies.',foco:'Atención en los gemelos: nota cómo se activan al subir y cómo se alargan al bajar.'}},
+  flex:{muneca:{v:'Flexiones contra la pared, con los puños cerrados o solo hasta donde no moleste.'}},
+  plan:{muneca:{v:'Plancha de pie con los antebrazos apoyados en la pared.'},espalda:{v:'Plancha de pie con los antebrazos apoyados en la pared.'}},
+  nad:{espalda:{n:'Gato y vaca',f:'gato',v:'A cuatro patas, redondea la espalda y después déjala caer suave, al ritmo de la respiración.',
+    c:'Movimiento lento y cómodo, sin buscar el máximo.',foco:'Atención en la columna: nota cómo se mueve vértebra a vértebra con la respiración.'}},
+  puente:{espalda:{v:'Puente con los dos pies apoyados, subiendo solo un poco y sin arquear la espalda.'}}
+};
+function ejHoy(e,nivel,mol){
+  var o={id:e.id,n:e.n,f:e.f,v:e.v[nivel],c:e.c.join(' '),foco:e.foco,adap:''};
+  var por=[];
+  (mol||[]).forEach(function(m){var a=ADAPT[e.id]&&ADAPT[e.id][m];if(!a)return;
+    for(var k in a)o[k]=a[k];por.push(MOLESTIAS[m].toLowerCase());});
+  if(por.length)o.adap='Adaptado por molestia en '+por.join(' y ');
+  return o;
+}
+
+/* ================= Figuras animadas =================
+   Muñeco de líneas en 120×120. Cada postura: cabeza, hombro, piernas (pie-rodilla-cadera-rodilla-pie)
+   y brazos (mano-codo-hombro-codo-mano). Con dos posturas se anima de una a otra. */
+var POSES={
+  sent:[{h:[58,17],l:[[58,106],[60,84],[58,62],[60,84],[58,106]],a:[[84,40],[72,36],[58,30],[72,36],[84,40]]},
+        {h:[68,40],l:[[58,106],[72,82],[44,78],[72,82],[58,106]],a:[[94,54],[80,52],[66,52],[80,52],[94,54]]}],
+  flex:[{h:[96,56],l:[[14,104],[34,92],[54,78],[34,92],[14,104]],a:[[88,106],[87,84],[86,62],[87,84],[88,106]]},
+        {h:[98,82],l:[[14,104],[34,100],[56,94],[34,100],[14,104]],a:[[88,106],[76,96],[88,88],[76,96],[88,106]]}],
+  puente:[{h:[14,96],l:[[94,106],[80,84],[60,102],[80,84],[94,106]],a:[[56,106],[42,104],[26,100],[42,104],[56,106]]},
+          {h:[14,96],l:[[94,106],[82,80],[60,80],[82,80],[94,106]],a:[[56,106],[42,104],[26,100],[42,104],[56,106]]}],
+  zanc:[{h:[58,17],l:[[60,106],[60,84],[58,62],[56,84],[56,106]],a:[[66,62],[70,48],[58,30],[70,48],[66,62]]},
+        {h:[58,38],l:[[80,106],[80,84],[58,82],[46,102],[30,106]],a:[[66,82],[70,68],[58,50],[70,68],[66,82]]}],
+  nad:[{h:[18,96],l:[[106,104],[86,103],[64,102],[86,103],[106,104]],a:[[4,103],[16,102],[30,100],[16,102],[4,103]]},
+       {h:[18,90],l:[[106,92],[86,98],[64,102],[86,98],[106,92]],a:[[4,88],[16,93],[30,96],[16,93],[4,88]]}],
+  plan:[{h:[96,74],l:[[14,102],[34,95],[54,88],[34,95],[14,102]],a:[[102,104],[88,104],[86,80],[88,104],[102,104]]},
+        {h:[96,73],l:[[14,102],[34,94],[54,86],[34,94],[14,102]],a:[[102,104],[88,104],[86,79],[88,104],[102,104]]}],
+  marcha:[{h:[58,17],l:[[56,106],[58,84],[58,62],[72,70],[70,90]],a:[[50,58],[48,44],[58,30],[68,44],[72,56]]},
+          {h:[58,17],l:[[70,90],[72,70],[58,62],[58,84],[56,106]],a:[[72,56],[68,44],[58,30],[48,44],[50,58]]}],
+  brazos:[{h:[60,17],l:[[48,106],[52,84],[60,62],[68,84],[72,106]],a:[[34,8],[40,20],[60,30],[80,20],[86,8]]},
+          {h:[60,17],l:[[48,106],[52,84],[60,62],[68,84],[72,106]],a:[[28,44],[38,36],[60,30],[82,36],[92,44]]}],
+  cadera:[{h:[60,17],l:[[48,106],[50,84],[54,62],[68,84],[72,106]],a:[[50,62],[42,48],[60,30],[78,48],[60,62]]},
+          {h:[60,17],l:[[48,106],[52,84],[66,62],[70,84],[72,106]],a:[[60,62],[42,48],[60,30],[78,48],[70,62]]}],
+  talones:[{h:[58,17],l:[[56,106],[58,84],[58,62],[58,84],[56,106]],a:[[82,62],[76,46],[58,30],[76,46],[82,62]]},
+           {h:[58,11],l:[[58,100],[58,78],[58,56],[58,78],[58,100]],a:[[82,62],[76,42],[58,24],[76,42],[82,62]]}],
+  gato:[{h:[94,70],l:[[22,104],[28,104],[34,76],[28,104],[22,104]],a:[[84,104],[84,90],[82,76],[84,90],[84,104]],sp:[58,68]},
+        {h:[94,74],l:[[22,104],[28,104],[34,76],[28,104],[22,104]],a:[[84,104],[84,90],[82,76],[84,90],[84,104]],sp:[58,84]}],
+  respira:[{h:[60,17],l:[[48,106],[52,84],[60,62],[68,84],[72,106]],a:[[56,58],[46,46],[60,30],[74,46],[64,58]]}],
+  cuadri:[{h:[58,17],l:[[58,106],[58,84],[58,62],[50,82],[62,74]],a:[[94,40],[84,36],[58,30],[60,50],[62,72]]}],
+  pecho:[{h:[60,17],l:[[52,106],[54,84],[60,62],[66,84],[68,106]],a:[[36,26],[38,40],[60,30],[78,46],[74,60]]}],
+  nino:[{h:[86,96],l:[[22,106],[44,104],[28,90],[44,104],[22,106]],a:[[112,104],[96,104],[76,90],[96,104],[112,104]]}]
+};
+var MOV_RED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pts(a){return a.map(function(p){return p[0]+','+p[1];}).join(' ');}
+function fig(k,tam,lbl){
+  var P=POSES[k]||POSES.respira,A=P[0],B=P[1],anim=B&&!MOV_RED;
+  var dur=(k==='plan'||k==='gato'||k==='respira')?'4s':'2.4s';
+  function an(attr,va,vb){return anim?'<animate attributeName="'+attr+'" values="'+va+';'+vb+';'+va+'" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="'+dur+'" repeatCount="indefinite"/>':'';}
+  function tronco(p){return pts(p.sp?[p.a[2],p.sp,p.l[2]]:[p.a[2],p.l[2]]);}
+  var st='fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"';
+  var g='<line x1="6" y1="110" x2="114" y2="110" stroke="#C9D3E0" stroke-width="3" stroke-dasharray="3 6"/>'+
+    '<polyline '+st+' points="'+pts(A.l)+'">'+(B?an('points',pts(A.l),pts(B.l)):'')+'</polyline>'+
+    '<polyline '+st+' points="'+tronco(A)+'">'+(B?an('points',tronco(A),tronco(B)):'')+'</polyline>'+
+    '<polyline '+st+' points="'+pts(A.a)+'">'+(B?an('points',pts(A.a),pts(B.a)):'')+'</polyline>'+
+    '<circle r="9" fill="#A8771F" cx="'+A.h[0]+'" cy="'+A.h[1]+'">'+(B?an('cx',A.h[0],B.h[0])+an('cy',A.h[1],B.h[1]):'')+'</circle>';
+  if(k==='respira')g+='<circle cx="60" cy="54" r="6" fill="#B85F22" opacity=".5">'+(MOV_RED?'':'<animate attributeName="r" values="4;10;4" dur="5s" repeatCount="indefinite"/>')+'</circle>';
+  tam=tam||120;
+  return '<svg class="fig" width="'+tam+'" height="'+tam+'" viewBox="0 0 120 120" '+(lbl?'role="img" aria-label="'+esc(lbl)+'"':'aria-hidden="true"')+'>'+g+'</svg>';
+}
 
 /* ================= Estado ================= */
 function pad(n){return (n<10?'0':'')+n;}
@@ -183,7 +271,8 @@ if(!C.quien)C.quien='mi madre';
 if(!C.tareas)C.tareas=TAREAS_DEF.slice(0,3);
 if(!C.planB)C.planB='20:00';
 if(!NIVELES[C.nivel])C.nivel='suave';
-if(C.rondas!==2&&C.rondas!==3)C.rondas=2;
+if([1,2,3].indexOf(C.rondas)<0)C.rondas=2;
+if(!Array.isArray(C.molestias))C.molestias=[];
 if(C.voz==null)C.voz=true;
 if(!C.valores)C.valores=[];
 function guardar(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -323,15 +412,21 @@ function duracion(nv,r){
 }
 VISTAS.fuerza=function(){
   var nivs=Object.keys(NIVELES).map(function(k){return '<button type="button" class="chip" aria-pressed="'+(C.nivel===k)+'" data-nivel="'+k+'" onclick="setNivel(\''+k+'\')">'+NIVELES[k].n+'</button>';}).join('');
-  var rs=[2,3].map(function(r){return '<button type="button" class="chip" aria-pressed="'+(C.rondas===r)+'" data-rondas="'+r+'" onclick="setRondas('+r+')">'+r+' vueltas</button>';}).join('');
-  var lista=EJ.map(function(e){return '<li><b>'+e.n+'</b>: '+esc(e.v[C.nivel])+'</li>';}).join('');
+  var rs=[1,2,3].map(function(r){return '<button type="button" class="chip" aria-pressed="'+(C.rondas===r)+'" data-rondas="'+r+'" onclick="setRondas('+r+')">'+(r===1?'Versión corta · 1 vuelta':r+' vueltas')+'</button>';}).join('');
+  var lista=EJ.map(function(e){var o=ejHoy(e,C.nivel,C.molestias);return '<li><b>'+esc(o.n)+'</b>: '+esc(o.v)+(o.adap?' <span class="adap">('+esc(o.adap.toLowerCase())+')</span>':'')+'</li>';}).join('');
+  var mol=Object.keys(MOLESTIAS).map(function(k){return '<button type="button" class="chip" aria-pressed="'+(C.molestias.indexOf(k)>=0)+'" data-mol="'+k+'" onclick="togMol(\''+k+'\')">'+MOLESTIAS[k]+'</button>';}).join('');
+  var sug=sugerencia();
   return '<section class="card">'+
     '<h2>Fuerza en casa</h2>'+
     '<p>No se trata de cambiar el cuerpo ni de castigarlo. Se trata de tener más energía, sentir las piernas y los brazos más fuertes y comprobar que puedes cumplir con lo que te propones.</p>'+
     '<p class="ctit">Nivel</p><div class="chips" role="group" aria-label="Nivel">'+nivs+'</div>'+
     '<p class="sm mut">'+NIVELES[C.nivel].d+'. Empieza por Suave; cuando te resulte fácil dos sesiones seguidas, sube.</p>'+
+    (sug?'<div class="nota v">'+sug+'</div>':'')+
     '<p class="ctit" style="margin-top:14px">Vueltas al circuito</p><div class="chips" role="group" aria-label="Vueltas">'+rs+'</div>'+
     '<div class="nota a"><b>Duración aproximada: '+duracion(C.nivel,C.rondas)+' minutos.</b> Calentamiento de 3 minutos, el circuito de 6 ejercicios y 2 minutos para volver a la calma.'+(duracion(C.nivel,C.rondas)>20?' Con 3 vueltas pasa un poco de los 20 minutos: elígelo los días que te notes con energía.':'')+'</div>'+
+    '<p class="sm mut">Los días de poca energía, la versión corta dura unos 10 minutos. Mejor 10 minutos que ninguno.</p>'+
+    '<p class="ctit" style="margin-top:14px">¿Te molesta algo hoy?</p><div class="chips" role="group" aria-label="Molestias de hoy">'+mol+'</div>'+
+    '<p class="sm mut">Si marcas una zona, los ejercicios que la cargan se cambian por una versión más suave. Si es dolor, y no una simple molestia, mejor no entrenar hoy y comentarlo.</p>'+
     '<ol style="padding-left:20px;font-size:14px;line-height:1.6;margin:0 0 6px">'+lista+'</ol>'+
     '</section>'+
     '<section class="card">'+
@@ -345,25 +440,37 @@ VISTAS.fuerza=function(){
 };
 function setNivel(k){C.nivel=k;guardar();repintar('[data-nivel='+k+']');}
 function setRondas(r){C.rondas=r;guardar();repintar('[data-rondas="'+r+'"]');}
+function togMol(k){var i=C.molestias.indexOf(k);if(i>=0)C.molestias.splice(i,1);else C.molestias.push(k);guardar();repintar('[data-mol='+k+']');}
+function sesionesFuerza(){
+  var out=[];Object.keys(S.dias).sort().forEach(function(k){(S.dias[k].fuerza||[]).forEach(function(f){out.push({k:k,f:f});});});return out;
+}
+function sugerencia(){
+  var todas=sesionesFuerza(),h=todas.slice(-2),ult=todas[todas.length-1];
+  if(ult&&ult.f.esfuerzo!=null&&ult.f.esfuerzo>=8)return 'La última sesión te costó mucho. '+(C.nivel==='suave'?'Puedes mantener este nivel o elegir la versión corta':'Puedes mantener el nivel o bajar uno')+': lo importante es volver.';
+  if(C.nivel!=='mas'&&h.length===2&&h.every(function(x){return x.f.nivel===C.nivel&&x.f.completa&&x.f.rondas>=2&&x.f.esfuerzo!=null&&x.f.esfuerzo<=4;}))
+    return 'Las dos últimas sesiones en este nivel te han resultado fáciles. Puedes probar el nivel siguiente.';
+  return '';
+}
 
 /* ---- Fuerza: sesión guiada ---- */
 var RUN=null,TICK=null,WAKE=null,ACTX=null;
 function pasos(){
   var L=NIVELES[C.nivel],R=C.rondas,P=[];
-  CALENT.forEach(function(e,i){P.push({k:'cal',n:e.n,d:e.d,c:e.c,et:'Calentamiento · '+(i+1)+' de '+CALENT.length});});
+  CALENT.forEach(function(e,i){P.push({k:'cal',n:e.n,f:e.f,d:e.d,c:e.c,et:'Calentamiento · '+(i+1)+' de '+CALENT.length});});
   for(var r=1;r<=R;r++){
     EJ.forEach(function(e,i){
-      P.push({k:'ej',n:e.n,v:e.v[C.nivel],c:e.c.join(' '),d:L.w,et:'Vuelta '+r+' de '+R+' · ejercicio '+(i+1)+' de '+EJ.length,ej:e.id});
+      var o=ejHoy(e,C.nivel,C.molestias);
+      P.push({k:'ej',n:o.n,f:o.f,v:o.v,c:o.c,foco:o.foco,adap:o.adap,d:L.w,et:'Vuelta '+r+' de '+R+' · ejercicio '+(i+1)+' de '+EJ.length,ej:o.id});
       if(i<EJ.length-1)P.push({k:'des',n:'Descansa',d:L.r,et:'Descanso'});
     });
     if(r<R)P.push({k:'des',n:'Descanso largo',d:PAUSA_RONDA,et:'Bebe un poco de agua'});
   }
-  VUELTA.forEach(function(e,i){P.push({k:'vc',n:e.n,d:e.d,c:e.c,et:'Vuelta a la calma · '+(i+1)+' de '+VUELTA.length});});
+  VUELTA.forEach(function(e,i){P.push({k:'vc',n:e.n,f:e.f,d:e.d,c:e.c,et:'Vuelta a la calma · '+(i+1)+' de '+VUELTA.length});});
   return P;
 }
 function empezar(){
   C.voz=$('#voz').checked;guardar();
-  RUN={dia:clave(),P:pasos(),i:-1,fin:0,resto:0,pausa:false,ult:-1,hechos:{},ini:Date.now(),antes:{animo:+$('#preAnimo').value,energia:+$('#preEnergia').value}};
+  RUN={dia:clave(),nivel:C.nivel,rondas:C.rondas,mol:C.molestias.slice(),P:pasos(),i:-1,fin:0,resto:0,pausa:false,ult:-1,hechos:{},ini:Date.now(),antes:{animo:+$('#preAnimo').value,energia:+$('#preEnergia').value}};
   try{ACTX=ACTX||new (window.AudioContext||window.webkitAudioContext)();if(ACTX.state==='suspended')ACTX.resume();}catch(e){ACTX=null;}
   pedirWake();
   VIEW='sesion';render();siguiente();
@@ -395,7 +502,7 @@ function irA(idx){
   var p=RUN.P[RUN.i];RUN.fin=Date.now()+p.d*1000;RUN.ult=-1;RUN.pausa=false;
   pitido(p.k==='des'?520:880,250);
   if(p.k==='des'){var nx=RUN.P[RUN.i+1];decir(p.n+'. Ahora viene: '+(nx?nx.n:'')+'.');}
-  else decir(p.n+'. '+(p.v||''));
+  else decir(p.n+'. '+(p.v||'')+(p.foco?' '+p.foco:''));
   pintarSesion();
 }
 function anterior(){
@@ -432,10 +539,11 @@ VISTAS.sesion=function(){
   return '<section class="card timer" id="tm">'+
     '<div class="fase" id="tFase"></div>'+
     '<div class="bar" aria-hidden="true"><i id="tBar"></i></div>'+
-    '<div class="ring"><svg width="230" height="230" viewBox="0 0 230 230" aria-hidden="true"><circle cx="115" cy="115" r="100" fill="none" stroke="#EEF1F5" stroke-width="14"/><circle id="tArc" cx="115" cy="115" r="100" fill="none" stroke="#1B4F8C" stroke-width="14" stroke-linecap="round" stroke-dasharray="628.3" stroke-dashoffset="0"/></svg>'+
-    '<div class="num"><b id="tNum" aria-hidden="true">0</b><span>segundos</span></div></div>'+
+    '<div class="tvis"><div class="ring"><svg width="230" height="230" viewBox="0 0 230 230" aria-hidden="true"><circle cx="115" cy="115" r="100" fill="none" stroke="#EEF1F5" stroke-width="14"/><circle id="tArc" cx="115" cy="115" r="100" fill="none" stroke="#1B4F8C" stroke-width="14" stroke-linecap="round" stroke-dasharray="628.3" stroke-dashoffset="0"/></svg>'+
+    '<div class="num"><b id="tNum" aria-hidden="true">0</b><span>segundos</span></div></div><div class="tfig" id="tFig"></div></div>'+
     '<div class="tnom" id="tNom" aria-live="polite"></div>'+
-    '<p class="tvar" id="tVar"></p><p class="tcue" id="tCue"></p>'+
+    '<p class="adap" id="tAdap"></p>'+
+    '<p class="tvar" id="tVar"></p><div class="foco" id="tFoco" hidden></div><p class="tcue" id="tCue"></p>'+
     '<div class="tnext" id="tNext"></div>'+
     '<div class="row"><button class="btn bs" type="button" onclick="anterior()" aria-label="Volver al ejercicio anterior">⏮ Atrás</button>'+
     '<button class="btn bp" type="button" id="bPausa" onclick="pausar()">⏸ Pausa</button>'+
@@ -450,8 +558,12 @@ function pintarSesion(){
   $('#tFase').textContent=p.et;
   $('#tNom').textContent=p.n;
   var v=$('#tVar'),c=$('#tCue');
-  if(p.k==='des'&&nx){v.textContent='Ahora viene: '+nx.n;c.textContent=nx.v||nx.c||'';}
+  var q=(p.k==='des'&&nx)?nx:p;
+  if(p.k==='des'&&nx){v.textContent='Ahora viene: '+nx.n+(nx.v?'. '+nx.v:'');c.textContent='';}
   else{v.textContent=p.v||'';c.textContent=p.c||'';}
+  $('#tFig').innerHTML=q.f?fig(q.f,120,'Dibujo de: '+q.n):'';
+  $('#tAdap').textContent=q.adap||'';
+  var fo=$('#tFoco');fo.hidden=!(p.k==='ej'&&p.foco);fo.textContent=p.k==='ej'&&p.foco?'🧭 '+p.foco:'';
   $('#tNext').textContent=nx?(p.k==='des'?'Prepárate y respira.':'Después: '+nx.n+(nx.k==='des'?' ('+nx.d+' s)':'')):'Último paso de la sesión.';
   $('#tArc').setAttribute('stroke',p.k==='des'?'#2E7D5E':'#1B4F8C');
   $('#tBar').style.width=Math.round(RUN.i/RUN.P.length*100)+'%';
@@ -469,31 +581,43 @@ VISTAS.post=function(){
   var r=RUN&&RUN.res;if(!r)return VISTAS.fuerza();
   return '<section class="card hero">'+
     '<h2>'+(r.completa?'Sesión hecha':'Has hecho una parte, y cuenta')+'</h2>'+
-    '<p>'+r.hechos+' de '+r.total+' ejercicios · unos '+r.min+' minutos · nivel '+NIVELES[C.nivel].n+'.</p>'+
+    '<p>'+r.hechos+' de '+r.total+' ejercicios · unos '+r.min+' minutos · nivel '+NIVELES[RUN.nivel].n+'.</p>'+
     '<p class="sm mut">Fíjate en cómo estás ahora comparado con antes de empezar. Esa diferencia es la que te ayuda a volver la próxima vez.</p>'+
     rango('postAnimo','Ánimo ahora (0 a 10)',RUN.antes.animo)+
     rango('postEnergia','Energía ahora (0 a 10)',RUN.antes.energia)+
     rango('esfuerzo','¿Cuánto esfuerzo te ha supuesto? (0 nada · 10 máximo)',5)+
+    '<p class="f">¿Qué notas ahora en el cuerpo? <span class="mut sm">(puedes marcar varias)</span></p>'+
+    '<div class="chips" role="group" aria-label="Lo que notas en el cuerpo">'+SENS.map(function(x){return '<button type="button" class="chip" aria-pressed="false" data-sens="'+esc(x)+'" onclick="togChip(this)">'+esc(x)+'</button>';}).join('')+'</div>'+
+    '<p class="sm mut">Para un momento y lleva la atención adentro: ¿dónde has notado más el esfuerzo? Notarlo también es parte del entrenamiento.</p>'+
+    '<p class="f">¿Qué ejercicio te ha costado más?</p>'+
+    '<div class="chips" role="group" aria-label="El que más ha costado">'+costaron().map(function(x){return '<button type="button" class="chip" aria-pressed="false" data-costo="'+esc(x)+'" onclick="unChip(this)">'+esc(x)+'</button>';}).join('')+'</div>'+
     '<label class="f" for="postNota">¿Algo que quieras apuntar?</label><textarea id="postNota" placeholder="Qué ha ido bien, qué ha costado, si algo ha molestado…"></textarea>'+
     '<button class="btn bv bw" type="button" style="margin-top:14px" onclick="guardarSesion()">Guardar la sesión</button>'+
     '</section>';
 };
+var SENS=['Más despierta','Calor','Fuerza','Ligereza','Tranquilidad','Cansancio','Tensión'];
+function costaron(){var v={},o=[];RUN.P.forEach(function(p){if(p.k==='ej'&&!v[p.n]){v[p.n]=1;o.push(p.n);}});return o;}
+function togChip(b){b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));}
+function unChip(b){var on=b.getAttribute('aria-pressed')!=='true';b.parentNode.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed',String(on));}
 function guardarSesion(auto){
   if(!RUN||!RUN.res)return;
   var r=RUN.res,d=dia(RUN.dia);
   function num(id,def){var el=$(id);return el?+el.value:def;}
-  d.fuerza.push({h:new Date().toTimeString().slice(0,5),nivel:C.nivel,rondas:C.rondas,hechos:r.hechos,total:r.total,min:r.min,completa:r.completa,
-    animoA:RUN.antes.animo,energiaA:RUN.antes.energia,animoD:num('#postAnimo',RUN.antes.animo),energiaD:num('#postEnergia',RUN.antes.energia),esfuerzo:num('#esfuerzo',null),nota:($('#postNota')?$('#postNota').value.trim():'')});
+  d.fuerza.push({h:new Date().toTimeString().slice(0,5),nivel:RUN.nivel,rondas:RUN.rondas,hechos:r.hechos,total:r.total,min:r.min,completa:r.completa,
+    animoA:RUN.antes.animo,energiaA:RUN.antes.energia,animoD:num('#postAnimo',RUN.antes.animo),energiaD:num('#postEnergia',RUN.antes.energia),esfuerzo:num('#esfuerzo',null),mol:RUN.mol,
+    sens:[].map.call(document.querySelectorAll('[data-sens][aria-pressed=true]'),function(b){return b.getAttribute('data-sens');}),
+    costo:(document.querySelector('[data-costo][aria-pressed=true]')||{getAttribute:function(){return '';}}).getAttribute('data-costo'),nota:($('#postNota')?$('#postNota').value.trim():'')});
   guardar();RUN=null;if(!auto)go('enviar');
 }
 
 /* ---- Ejercicios ---- */
 VISTAS.ejercicios=function(){
-  return '<section class="card"><h2>Los ejercicios</h2><p class="sm">Seis ejercicios con el peso de tu cuerpo, sin material. Cada uno tiene tres niveles. Los vídeos abren YouTube en otra pestaña, solo como ejemplo de cómo se hace.</p></section>'+
+  return '<section class="card"><h2>Los ejercicios</h2><p class="sm">Seis ejercicios con el peso de tu cuerpo, sin material. Cada uno tiene tres niveles y una consigna de atención: mientras lo haces, lleva la atención a la zona que trabaja. Los vídeos abren YouTube en otra pestaña, solo como ejemplo de cómo se hace.</p></section>'+
     '<section class="card">'+EJ.map(function(e){
-      return '<article class="ej"><h3><span aria-hidden="true">'+e.ic+'</span> '+e.n+'</h3><span class="tag">'+e.musc+'</span>'+
+      return '<article class="ej">'+fig(e.f,96,'Dibujo de: '+e.n)+'<h3>'+e.n+'</h3><span class="tag">'+e.musc+'</span>'+
         '<p class="var"><b>Suave:</b> '+esc(e.v.suave)+'</p><p class="var"><b>Medio:</b> '+esc(e.v.medio)+'</p><p class="var"><b>Más:</b> '+esc(e.v.mas)+'</p>'+
         '<ul>'+e.c.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>'+
+        '<div class="foco">🧭 '+esc(e.foco)+'</div>'+
         '<a href="'+yt(e.q)+'" target="_blank" rel="noopener noreferrer">▶ Ver vídeos de ejemplo<span class="sr"> de '+e.n+' (se abre en YouTube)</span></a></article>';
     }).join('')+'</section>';
 };
@@ -510,7 +634,7 @@ VISTAS.semana=function(){
   var s=resumenSemana(),hoy=clave();
   var celdas=s.dias.map(function(d){
     var m=d.n===4?'☀️':(d.n>0?d.n+'/4':(d.pb?'🌙':'·'));
-    var lab=DIAS_SEM[d.i]+' '+d.dd+': mañana '+d.n+' de 4'+(d.pb?', plan de la tarde hecho':'')+(d.f?', '+d.f+' sesión de fuerza':'');
+    var lab=DIAS_SEM[d.i]+' '+d.dd+': mañana '+d.n+' de 4'+(d.pb?', plan de la tarde hecho':'')+(d.f?', '+d.f+(d.f===1?' sesión de fuerza':' sesiones de fuerza'):'');
     return '<div class="dia'+(d.k===hoy?' hoy':'')+'" role="listitem" aria-label="'+lab+'"><b aria-hidden="true">'+DIAS_SEM[d.i]+'</b><span aria-hidden="true">'+d.dd+'</span><div class="m" aria-hidden="true">'+m+'</div><div class="m" aria-hidden="true">'+(d.f?'🏋️':'')+'</div></div>';
   }).join('');
   var msg=s.fuerza>=2?'Ya llevas las sesiones de fuerza de la semana. Lo que venga ahora es extra.':(s.fuerza===1?'Una sesión de fuerza hecha. Con una más llegas al objetivo.':'Esta semana aún no hay sesión de fuerza. Elige un día y una hora concretos.');
@@ -520,8 +644,19 @@ VISTAS.semana=function(){
     '<section class="card"><p class="ctit">Resumen</p>'+
     '<p>Mañanas de lunes a viernes con 3 o 4 pasos: <b>'+s.mananas+' de 5</b><br>Planes de la tarde: <b>'+s.planB+'</b><br>Sesiones de fuerza: <b>'+s.fuerza+'</b> (objetivo 2 o 3)</p>'+
     '<div class="nota v">'+msg+'</div>'+
+    historial()+
     '<p class="sm mut">No buscamos una semana perfecta. Buscamos que, cada vez, sea un poco más fácil volver al primer paso.</p></section>';
 };
+
+function historial(){
+  var h=sesionesFuerza();if(!h.length)return '';
+  var sub=0,n=0;h.forEach(function(x){if(x.f.animoD!=null&&x.f.animoA!=null){sub+=x.f.animoD-x.f.animoA;n++;}});
+  var media=n?Math.round(sub/n*10)/10:0;
+  var li=h.slice(-6).reverse().map(function(x){var f=x.f;
+    return '<li><b>'+esc(fechaLarga(x.k))+'</b> · '+(NIVELES[f.nivel]?NIVELES[f.nivel].n:'')+(f.completa?'':' · parcial')+'<br><span class="mut">Ánimo '+f.animoA+' → '+f.animoD+' · Energía '+f.energiaA+' → '+f.energiaD+'</span></li>';}).join('');
+  return '<p class="ctit" style="margin-top:16px">Mis últimas sesiones de fuerza</p><ul class="hist">'+li+'</ul>'+
+    (n>=2?'<div class="nota a">'+(media>=0.5?'De media, tu ánimo sube '+String(media).replace('.',',')+' puntos después de entrenar. Es la prueba de que la acción va antes que las ganas.':(media>-0.5?'De momento el ánimo se mantiene parecido antes y después. Sigue apuntándolo: a veces el cambio tarda unas semanas en verse.':'De media, el ánimo baja un poco después de entrenar. Coméntalo en consulta: quizá convenga bajar el nivel o cambiar el momento del día.'))+'</div>':'');
+}
 
 /* ---- Para qué ---- */
 VISTAS.para=function(){
@@ -554,15 +689,18 @@ function textoHoy(){
   if(d.fuerza.length){
     L.push('');
     d.fuerza.forEach(function(f){
-      L.push('Fuerza ('+f.h+'): '+(f.completa?'sesión completa':'sesión parcial')+' · '+f.hechos+'/'+f.total+' ejercicios · '+f.min+' min · nivel '+NOMBRES_NIVEL[f.nivel]+', '+f.rondas+' vueltas');
+      L.push('Fuerza ('+f.h+'): '+(f.completa?'sesión completa':'sesión parcial')+' · '+f.hechos+'/'+f.total+' ejercicios · '+f.min+' min · nivel '+NOMBRES_NIVEL[f.nivel]+', '+f.rondas+(f.rondas===1?' vuelta':' vueltas'));
       L.push('Ánimo '+f.animoA+' → '+f.animoD+' · Energía '+f.energiaA+' → '+f.energiaD+(f.esfuerzo!=null?' · Esfuerzo '+f.esfuerzo+'/10':''));
+      if(f.mol&&f.mol.length)L.push('Molestias: '+f.mol.map(function(m){return MOLESTIAS[m]||m;}).join(', ')+' (ejercicios adaptados)');
+      if(f.sens&&f.sens.length)L.push('Después noto: '+f.sens.join(', '));
+      if(f.costo)L.push('Lo que más ha costado: '+f.costo);
       if(f.nota)L.push('Nota: '+f.nota);
     });
   }
   if(d.nota){L.push('');L.push('Nota del día: '+d.nota);}
   var s=resumenSemana();
   L.push('');
-  L.push('Esta semana: '+s.mananas+'/5 mañanas · '+s.fuerza+' sesiones de fuerza'+(s.planB?' · '+s.planB+' planes de la tarde':''));
+  L.push('Esta semana: '+s.mananas+'/5 mañanas · '+s.fuerza+(s.fuerza===1?' sesión de fuerza':' sesiones de fuerza')+(s.planB?' · '+s.planB+(s.planB===1?' plan de la tarde':' planes de la tarde'):''));
   L.push('');
   L.push('(Enviado desde mi app de acompañamiento APRENS)');
   return L.join('\n');
