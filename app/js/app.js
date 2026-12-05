@@ -41,17 +41,20 @@
         { emoji:"📗", nombre:"Guia per a clubs (català)", desc:"«Esport de base: salut i rendiment». La mateixa guia, en català.", url:"assets/pdf/guia-clubs-esport-aprens.pdf" },
         { emoji:"🤝", nombre:"Propuesta para clubes", desc:"Una página con lo que incluye, la cuota por temporada, el piloto gratuito y las ayudas.", url:"assets/pdf/proposta-clubs-aprens-es.pdf" }
       ] },
+    { emoji:"♾️", label:"Divergentes", id:"sec-divergentes", atajo:"♾️ Divergentes", img:"tools-standalone/assets/editorial/divergentes.svg",
+      desc:"Para personas con TEA y sus familias. Entender por qué lo de fuera pesa tanto (más intensidad fuera, menos claridad dentro y un cuerpo que vigila) y entrenar el ancla interna. No se trata de dejar de ser quien eres, sino de aprender a acompañarte, conocer tu termómetro y saber dónde recargarte.",
+      ids:["ancla_interna","historia_nil"] },
     { emoji:"🎒", label:"Estar contigo y volver a salir", edad:"adol", desc:"Pensadas para tu edad: estar contigo cuando todo va rápido, volver a salir con tu gente paso a paso y responder con calma cuando te pican.",
       ids:["estoy_aqui_conmigo","mision_barrio","escudo_ironia"] },
     { emoji:"🧸", label:"Jugar, contar y probar", edad:"peques", desc:"Juegos, cuentos y escaleras para niñas y niños, para hacer con madre y padre.",
       ids:["cuentos_nil","cuento_familia","exploradora_valiente","mision_barrio","escudo_ironia","escalera_comidas","rincon_calma"] },
     { emoji:"🏡", label:"Acompañar desde casa", edad:"familias", desc:"Pautas para madres y padres: acompañar en casa la regulación de vuestros hijos e hijas, los tipos de familia y sus preguntas sobre quiénes son.",
-      ids:["peques_desbordamiento","tiempo_limite","ritual_calma","cuento_familia","identidad_sin_prisa"] },
+      ids:["peques_desbordamiento","tiempo_limite","ritual_calma","cuento_familia","identidad_sin_prisa","ancla_interna"] },
     { emoji:"📊", label:"Autoevaluación y seguimiento", desc:"Ver cómo evolucionas (L/D/C) y registrar tu semana.",
       img:"tools-standalone/assets/editorial/herramienta-diaria.webp",
       ids:["screening_tec","brujula_valores","agenda_atencional","tracker_ais","tracker_tec"] },
-    { emoji:"🎬", label:"Las historias, animadas", edad:"todos", desc:"Las tres reflexiones base en versión animada y narrada, de un minuto cada una. Son las mismas de «Empieza por aquí», en vídeo, para verlas con calma o compartirlas.",
-      ids:["historia_animada","historia_manada","historia_control"] },
+    { emoji:"🎬", label:"Las historias, animadas", edad:"todos", desc:"Las tres reflexiones base en versión animada y narrada, de un minuto cada una (las mismas de «Empieza por aquí»), y la historia de Nil sobre neurotípicos y divergentes. Para verlas con calma o compartirlas.",
+      ids:["historia_animada","historia_manada","historia_control","historia_nil"] },
     { emoji:"🖼️", label:"Para llevar contigo", edad:"todos", desc:"Convierte una frase en el fondo de pantalla de tu móvil.",
       ids:["fondos_frases"] }
   ];
